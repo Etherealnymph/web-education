@@ -290,13 +290,19 @@ class Handler(SimpleHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8123)
+    parser.add_argument("--open", action="store_true", help="在默认浏览器中打开主站")
     parser.add_argument("--build-catalog", action="store_true", help="生成静态课件目录")
     args = parser.parse_args()
     if args.build_catalog:
         write_json(MATERIALS / "catalog.json", catalog())
         return
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
-        print(f"http://127.0.0.1:{server.server_port}/web-education/courses/", flush=True)
+        base = f"http://127.0.0.1:{server.server_port}"
+        print(base + "/web-projects/", flush=True)
+        print(base + "/web-education/courses/", flush=True)
+        if args.open:
+            import webbrowser
+            webbrowser.open(base + "/web-projects/")
         try:
             server.serve_forever()
         except KeyboardInterrupt:
