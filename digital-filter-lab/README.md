@@ -1,5 +1,7 @@
 # 数字滤波实验室
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/digital-filter-lab/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/digital-filter-lab/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 在浏览器里对比原始信号和滤波结果，同时查看时域波形、FFT 频谱和幅频响应。

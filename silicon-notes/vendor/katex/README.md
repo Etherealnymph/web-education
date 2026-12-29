@@ -1,5 +1,9 @@
 # Vendored KaTeX 0.19.1
 
+<p align="center">
+  <a href="README_cn.md"><img src="../../../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_en.md"><img src="../../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
 Source: official [`katex@0.19.1`](https://www.npmjs.com/package/katex/v/0.19.1), repository [KaTeX/KaTeX](https://github.com/KaTeX/KaTeX).
 
 Package archive: `https://registry.npmjs.org/katex/-/katex-0.19.1.tgz`

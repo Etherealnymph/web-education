@@ -1,42 +1,83 @@
+<a name="top"></a>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/number-sense-trainer/"><img src="../.github/readme/guanlan.svg" alt="数感训练场" width="106"></a>
+</p>
+
+<h1 align="center">数感训练场</h1>
+
+<p align="center">
+  <strong>用还原算式、24 点和心算冲刺练习数感。</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../.github/readme/cn-on.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/number-sense-trainer/"><img src="../.github/readme/open-cn.svg" alt="打开网站"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-education"><img src="https://img.shields.io/github/stars/Etherealnymph/web-education?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-education/number-sense-trainer/"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E8%A7%81%E8%AF%B4%E6%98%8E-8653a4" alt="见说明"></a>
+</p>
+
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2f6feb?style=flat-square)](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-JavaScript-f1e05a?style=flat-square)
-
-# Number Sense Trainer · 数感训练场
-
-**Recognize π/2 in 1.5708, make 24 with four cards, and collect 36 stars along a mountain trail.**
-
-**从 1.5708 猜出 π/2，试着用四张牌凑出 24，再去山径收集 36 颗星。**
-
-[![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
-
-**English** · [简体中文](README_CN.md) · [README index](README.md) · [All projects](../README.md)
-
-<a href="docs/screenshot.png"><img src="docs/screenshot.png" alt="Number Sense Trainer screenshot" width="880"></a>
+[本仓目录](../README_CN.md) &nbsp;·&nbsp; [四站总览](https://github.com/Etherealnymph/web-projects/blob/main/README_CN.md) &nbsp;·&nbsp; [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html) &nbsp;·&nbsp; [工程文件](https://github.com/Etherealnymph/web-education/tree/main/number-sense-trainer) &nbsp;·&nbsp; [⭐ Star](#stars)
 
 </div>
 
-## Quick links · 快速入口
+[简体中文](README_CN.md) · [English](README_EN.md)
 
-| | |
-| --- | --- |
-| Project portal · 项目总入口 | [etherealnymph.github.io/web-projects/index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
-| Live page · 在线页面 | [https://etherealnymph.github.io/web-education/number-sense-trainer/index.html](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) |
-| English | [README_EN.md](README_EN.md) |
-| 简体中文 | [README_CN.md](README_CN.md) |
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/number-sense-trainer/"><img src="docs/screenshot.png" alt="数感训练场 · 界面预览" width="860"></a><br>
+  <sub>数感训练场 · 界面预览</sub>
+</p>
 
-### English
+先不计时做一道还原原式，换一种思路试第二遍，再进每日挑战。记录由当前浏览器保存。
 
-Try seven modes, a daily challenge and a personal review queue. Open the standalone [HTML file](index.html) or build it here with `node build.js`.
+English · Try reconstructing an expression without a timer. Solve it a second way before taking the daily challenge. Progress stays in this browser.
 
-[Mobile view](docs/mobile.png) · [Trail at night](docs/trail.png) · [Music and effects (WAV)](docs/preview.wav)
+<a name="children"></a>
 
-### 简体中文
+## 子项目与独立入口
 
-七种训练模式，搭配每日挑战与错题重练。可以直接打开[独立 HTML 文件](index.html)，也可以在本目录运行 `node build.js` 重新生成。
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **数感训练场 · 界面模板** | 对照训练模式、计分区和计时控件的布局。运行时请使用构建好的首页。 | [中文](guides/shell/README_cn.md) · [EN](guides/shell/README_en.md) | [打开](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) |
 
-[手机界面](docs/mobile.png) · [夜间地图](docs/trail.png) · [试听音乐和音效（WAV）](docs/preview.wav)
+<a name="stars"></a>
 
----
+## ⭐ Star 趋势与认可
 
-**Contact · 联系方式:** Etherealnymph
+如果这个项目对你有用，欢迎[⭐ 给 web-education 点 Star](https://github.com/Etherealnymph/web-education)。
+
+下图和头像来自主站 web-projects，统计范围为整个仓库。 [本仓库趋势](https://www.star-history.com/#Etherealnymph/web-education&Date) · [本仓库贡献者](https://github.com/Etherealnymph/web-education/graphs/contributors)
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="主站仓库 Star 历史">
+    </picture>
+  </a>
+</p>
+
+### 感谢贡献者
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="观澜主站贡献者"></a>
+</p>
+
+[贡献记录](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [提交反馈](https://github.com/Etherealnymph/web-education/issues) · [项目维护者](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 许可证
+
+本目录未声明统一的开源许可证。复用前请核对各文件的授权，未注明的部分请先联系作者。
+
+[↑ 回到顶部](#top)

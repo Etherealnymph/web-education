@@ -1,5 +1,9 @@
 # 晶圆工坊 · 配电、试衣与过门验收
 
+<p align="center">
+  <a href="README_cn.md"><img src="../../../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_en.md"><img src="../../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
 [进入实验](../../index.html) · [操作与器件说明](../../README.md) · [上版设备动作检查](../20261223-motion/README.md) · [原站功能对应](../20261222-fab/README.md)
 
 ## 先看实机录像

@@ -1,5 +1,7 @@
 # 集成电路学院师资资料库
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/ic-faculty/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/ic-faculty/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 按姓名、研究方向、课程或招生专业查找电子科技大学集成电路科学与工程学院教师。

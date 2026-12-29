@@ -1,5 +1,7 @@
 # 光的散射实验室
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/light-scattering-lab/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/light-scattering-lab/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 对比瑞利散射、米氏散射和几何光学条件下的光场分布。

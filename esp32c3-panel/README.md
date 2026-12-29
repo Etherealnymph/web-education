@@ -1,5 +1,7 @@
 # ESP32C3 控制面板
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/esp32c3-panel/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/esp32c3-panel/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 浏览器中的 ESP32C3 交互演示，包含灯光、GPIO、莫尔斯码和设备连接界面。

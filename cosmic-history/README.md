@@ -1,5 +1,7 @@
 # 太阳系起源与演化
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/cosmic-history/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/cosmic-history/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 沿时间轴观察太阳系的形成过程，结合画面阅读各阶段的物理解释。

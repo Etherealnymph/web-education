@@ -1,5 +1,7 @@
 # 题目放映（一题一屏）
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/math-competition/web/)
+
 把 `../01_题目全集.md` 的 **230 道题**做成**一题一屏**的全屏放映页，可直接当 PPT 用。
 
 > 其中 22 题来自 `../docs/`：4 份模拟卷 PDF（卷一／四／五／六）与「全国赛非数学类·模拟检测卷第三套」的 18 张长图；
@@ -56,3 +58,11 @@ python _work/build_web.py
 会重新生成 `web/index.html`（并刷新 `web/vendor/katex/`）。
 生成脚本依赖本机 VS Code 的 Marp 扩展里自带的 KaTeX 字体（路径写在脚本顶部 `KATEX_SRC`），
 若换了机器，把该路径改成本地 `katex/dist` 即可。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **竞赛公式排版<br>`web/vendor/katex`** | 放映页通过本地 KaTeX 渲染题目和解答中的公式。 | [中文](vendor/katex/README_cn.md) · [EN](vendor/katex/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/math-competition/web/vendor/katex) |

@@ -1,5 +1,7 @@
 # 晶圆工坊 · WaferLab
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/hemt/)
+
 [进入洁净室](index.html) · [从合闸到第一片加工](outputs/20261223-suite/switch-and-shower.webm) · [奶龙三维试衣镜](outputs/20261223-suite/dragon-studio.webm) · [新版验收记录](outputs/20261223-suite/README.md) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 直接打开 `hemt/index.html`，首次进入是第一人称。先合上更衣柜右侧的红色总闸，再拨动白色照明开关，也可以点击任务卡上的 **打开配电箱**。想看完整演示，点击左上角的 **GaN HEMT** 选择器件，再点 **全程旁观**。系统会从断电状态开始送电，一路走到分析电脑。
@@ -111,3 +113,17 @@
 - 默认自动画质会在帧率持续偏低时降低移动画面的分辨率，并简化墙面和机柜光照。停步、暂停或选用高画质会恢复精细光照。器件放大图和界面文字独立绘制。
 - [首次加载实测](outputs/20261226-startup/README.md)包含空缓存计时、限速条件和加载途中操作检查。
 - [配电与试衣镜验收](outputs/20261223-suite/README.md)、[旁观与视角验收](outputs/20261223-motion/README.md)及[完整实验验收](outputs/20261222-fab/README.md)收录测试命令、示例报告及截图。原始 RF018 模型只在重新生成或核对数据时需要。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **WaferLab · GaN HEMT · 工程工具<br>`tools`** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](tools/README_cn.md) · [EN](tools/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/hemt/tools) |
+| **WaferLab · GaN HEMT · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/hemt/tests) |
+| **WaferLab · GaN HEMT · 20261223-motion<br>`outputs/20261223-motion`** | 对照该批实机截图与验证记录，检查场景和界面变化。 | [中文](outputs/20261223-motion/README_cn.md) · [EN](outputs/20261223-motion/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/hemt/outputs/20261223-motion) |
+| **WaferLab · GaN HEMT · 20261226-startup<br>`outputs/20261226-startup`** | 对照该批实机截图与验证记录，检查场景和界面变化。 | [中文](outputs/20261226-startup/README_cn.md) · [EN](outputs/20261226-startup/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/hemt/outputs/20261226-startup) |
+| **WaferLab · GaN HEMT · 20261223-suite<br>`outputs/20261223-suite`** | 对照该批实机截图与验证记录，检查场景和界面变化。 | [中文](outputs/20261223-suite/README_cn.md) · [EN](outputs/20261223-suite/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/hemt/outputs/20261223-suite) |
+| **WaferLab · GaN HEMT · 20261222-fab<br>`outputs/20261222-fab`** | 对照该批实机截图与验证记录，检查场景和界面变化。 | [中文](outputs/20261222-fab/README_cn.md) · [EN](outputs/20261222-fab/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/hemt/outputs/20261222-fab) |
+| **晶圆工坊 · GaN HEMT · 直流特性数据** | 对照直流数据文件与站内曲线，查阅页面使用的多语言标签。 | [中文](data/README_cn.md) · [EN](data/README_en.md) | [打开](https://etherealnymph.github.io/web-education/hemt/) |

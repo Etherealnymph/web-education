@@ -1,5 +1,9 @@
 # 晶圆工坊首次加载
 
+<p align="center">
+  <a href="README_cn.md"><img src="../../../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_en.md"><img src="../../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
 [返回实验室](../../index.html) · [手机加载时的操作界面](early-mobile.jpg) · [三维接入后](ready-mobile.jpg) · [桌面平面图](early-desktop.jpg) · [从加工存档接续](saved-ald.jpg)
 
 ## 空缓存测量

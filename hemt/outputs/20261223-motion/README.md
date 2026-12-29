@@ -1,5 +1,9 @@
 # 晶圆工坊 · 自动旁观与风淋室验收
 
+<p align="center">
+  <a href="README_cn.md"><img src="../../../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_en.md"><img src="../../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
 [打开实验室](../../index.html)　[操作说明](../../README.md)
 
 ## 两段旁观录像

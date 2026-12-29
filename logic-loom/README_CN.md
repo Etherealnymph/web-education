@@ -1,18 +1,48 @@
+<a name="top"></a>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/logic-loom/"><img src="../.github/readme/guanlan.svg" alt="逻辑织机" width="106"></a>
+</p>
+
+<h1 align="center">逻辑织机</h1>
+
+<p align="center">
+  <strong>从一个 NAND 门搭到能执行程序的 LL-8 处理器。</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../.github/readme/cn-on.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/logic-loom/"><img src="../.github/readme/open-cn.svg" alt="打开网站"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-education"><img src="https://img.shields.io/github/stars/Etherealnymph/web-education?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-education/logic-loom/"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E8%A7%81%E8%AF%B4%E6%98%8E-8653a4" alt="见说明"></a>
+</p>
+
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2f6feb?style=flat-square)](https://etherealnymph.github.io/web-education/logic-loom/) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-SVG%20%7C%20JavaScript-f1e05a?style=flat-square)
-
-# 逻辑织机
-
-**从 NAND 门开始，一关一关搭出能执行汇编程序的 8 位 CPU。**
-
-[![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
-
-[English](README_EN.md) · **简体中文** · [README 索引](README.md) · [全部项目](../README.md)
-
-<a href="docs/screenshot.png"><img src="docs/screenshot.png" alt="逻辑织机 截图" width="880"></a>
+[本仓目录](../README_CN.md) &nbsp;·&nbsp; [四站总览](https://github.com/Etherealnymph/web-projects/blob/main/README_CN.md) &nbsp;·&nbsp; [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html) &nbsp;·&nbsp; [工程文件](https://github.com/Etherealnymph/web-education/tree/main/logic-loom) &nbsp;·&nbsp; [子项目](#children) · [⭐ Star](#stars)
 
 </div>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/logic-loom/"><img src="docs/screenshot.png" alt="逻辑织机 · 界面预览" width="860"></a><br>
+  <sub>逻辑织机 · 界面预览</sub>
+</p>
+
+## 从这里开始
+
+先用 NAND 接出反相器，用输入组合验证输出。把通过测试的模块存起来，搭半加器时继续用。
+
+[原项目说明](README.md) · [芯片工作台](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+
+<details>
+<summary>详细说明、操作与工程结构</summary>
 
 ## 项目简介
 
@@ -26,14 +56,6 @@
 - 同步时钟语义：寄存器与 RAM 在边沿同时更新；清零优先于使能。
 - 芯片库可保存可复用的组合子电路，并检查递归与缺失依赖。
 - 每关自动保存、工程 JSON 导入导出、键盘操作与减少动态效果支持。
-
-## 网页入口
-
-| 入口 | 链接 |
-| --- | --- |
-| 项目总入口 | [etherealnymph.github.io/web-projects/index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
-| 直接页面 | [https://etherealnymph.github.io/web-education/logic-loom/](https://etherealnymph.github.io/web-education/logic-loom/) |
-| 本地 | 在根目录起服务（`python -m http.server 8000`），打开 `http://localhost:8000/logic-loom/`；ES Module 不能用 `file://` 打开。 |
 
 ## 项目结构
 
@@ -50,40 +72,51 @@ logic-loom/
 └─ package.json
 ```
 
-原详细说明：[README_ORIGINAL.md](README_ORIGINAL.md)。
+原详细说明：[工程参考 · Implementation notes](README.md#reference)。
 
 ## 边界与说明
 
 - 连线上的虚线动画只是信号状态的视觉提示，不是模拟的物理传播延迟。
 
-## 其他项目
+</details>
 
-| 项目 | README | 网页 |
-| --- | --- | --- |
-| **Analog Atlas** / 硅海图谱 | [README](../analog-atlas/README.md) | [打开](https://etherealnymph.github.io/web-education/analog-atlas/) |
-| **Bilingual Dictionary** / 中英双语词典 | [README](../bilingual-dictionary/README.md) | [打开](https://etherealnymph.github.io/web-education/bilingual-dictionary/) |
-| **Blog Platform** / 博客平台 | [README](https://github.com/Etherealnymph/web-projects/blob/main/blog-platform/README.md) | — *(需服务端)* |
-| **Circuit Lab** / 观澜电路 | [README](../circuit-lab/README.md) | [打开](https://etherealnymph.github.io/web-education/circuit-lab/) |
-| **Field Drift** / 场海 | [README](../field-drift/README.md) | [打开](https://etherealnymph.github.io/web-education/field-drift/) |
-| **Fourier Contour** / 圆上之圆 | [README](../fourier-contour/README.md) | [打开](https://etherealnymph.github.io/web-education/fourier-contour/) |
-| **GM/ID Studio** / GM/ID 设计工作台 | [README](../gm-id-studio/README.md) | [打开](https://etherealnymph.github.io/web-education/gm-id-studio/dist/GM-ID-Studio.html) |
-| **Insight Space** / 体悟集 | [README](https://github.com/Etherealnymph/web-projects/blob/main/insight-space/README.md) | [打开](https://etherealnymph.github.io/web-projects/insight-space/) |
-| **Life Guide** / 高性价比人生指南 | [README](https://github.com/Etherealnymph/web-projects/blob/main/life-guide/README.md) | [打开](https://etherealnymph.github.io/web-projects/life-guide/) |
-| **Math Competition** / 大学生数学竞赛 | [README](../math-competition/README.md) | [打开](https://etherealnymph.github.io/web-education/math-competition/web/) |
-| **Mini World** / 迷你世界 | [README](https://github.com/Etherealnymph/web-games/blob/main/mini-world/README.md) | [打开](https://etherealnymph.github.io/web-games/mini-world/) |
-| **Number Sense Trainer** / 数感训练场 | [README](../number-sense-trainer/README.md) | [打开](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) |
-| **Semiconductor Devices** / 半导体物理与器件 | [README](../semiconductor-devices/README.md) | [打开](https://etherealnymph.github.io/web-education/semiconductor-devices/) |
-| **Silicon Notes** / 硅间札记 | [README](../silicon-notes/README.md) | [打开](https://etherealnymph.github.io/web-education/silicon-notes/) |
-| **Tidal Soundscape** / 潮汐声景 | [README](https://github.com/Etherealnymph/web-projects/blob/main/soundscape/README.md) | [打开](https://etherealnymph.github.io/web-projects/soundscape/) |
-| **SPICE RF Calculator** / TSMC RF 器件计算器 | [README](../spice-rf-calculator/README.md) | [打开](https://etherealnymph.github.io/web-education/spice-rf-calculator/spice-rf-calculator.html) |
-| **Stock Trading Simulator** / 股市训练场 | [README](https://github.com/Etherealnymph/web-projects/blob/main/stock-trading-simulator/README.md) | [打开](https://etherealnymph.github.io/web-projects/stock-trading-simulator/stock-trading-simulator.html) |
-| **Stock Quote API** / A 股行情后端 | [README](https://github.com/Etherealnymph/web-projects/blob/main/stock-quote-api/README.md) | — *(需服务端)* |
+<a name="children"></a>
 
+## 子项目与独立入口
 
-更多单页实验、游戏与工具见[仓库根 README](../README.md)。
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **Logic Loom · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/logic-loom/tests) |
 
-## 作者
+<a name="stars"></a>
 
-**Etherealnymph**
+## ⭐ Star 趋势与认可
 
-更多项目：[web-projects](https://github.com/Etherealnymph/web-projects) · [项目总入口](https://etherealnymph.github.io/web-projects/index.html#projects)
+如果这个项目对你有用，欢迎[⭐ 给 web-education 点 Star](https://github.com/Etherealnymph/web-education)。
+
+下图和头像来自主站 web-projects，统计范围为整个仓库。 [本仓库趋势](https://www.star-history.com/#Etherealnymph/web-education&Date) · [本仓库贡献者](https://github.com/Etherealnymph/web-education/graphs/contributors)
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="主站仓库 Star 历史">
+    </picture>
+  </a>
+</p>
+
+### 感谢贡献者
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="观澜主站贡献者"></a>
+</p>
+
+[贡献记录](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [提交反馈](https://github.com/Etherealnymph/web-education/issues) · [项目维护者](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 许可证
+
+本目录未声明统一的开源许可证。复用前请核对各文件的授权，未注明的部分请先联系作者。
+
+[↑ 回到顶部](#top)

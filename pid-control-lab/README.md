@@ -1,5 +1,7 @@
 # 控制算法可视化实验室
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/pid-control-lab/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/pid-control-lab/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 比较 18 种控制算法的原理、响应和适用场景。

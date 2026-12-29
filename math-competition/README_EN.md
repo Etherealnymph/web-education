@@ -1,18 +1,55 @@
+<a name="top"></a>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/math-competition/web/"><img src="https://raw.githubusercontent.com/Etherealnymph/web-projects/main/portal/assets/downloads/paper.png" alt="University Mathematics Competition" width="106"></a>
+</p>
+
+<h1 align="center">University Mathematics Competition</h1>
+
+<p align="center">
+  <strong>Compare a photographed problem with its typeset statement, solution and notes.</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../.github/readme/en-on.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/math-competition/web/"><img src="../.github/readme/open-en.svg" alt="Open website"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-education"><img src="https://img.shields.io/github/stars/Etherealnymph/web-education?style=flat" alt="GitHub Stars"></a>
+  <a href="https://github.com/Etherealnymph/web-projects/releases"><img src="https://img.shields.io/github/downloads/Etherealnymph/web-projects/total?color=13866f" alt="All main repository release downloads"></a>
+  <a href="https://etherealnymph.github.io/web-education/math-competition/web/"><img src="https://img.shields.io/badge/Platform-Web%20%2B%20PDF-067998" alt="Web + PDF"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-See%20notes-8653a4" alt="See notes"></a>
+</p>
+
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2f6feb?style=flat-square)](https://etherealnymph.github.io/web-education/math-competition/web/) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-KaTeX%20%7C%20JavaScript-008080?style=flat-square)
-
-# Math Competition
-
-**208 competition problems with worked solutions, margin notes and a one-problem-per-screen projector.**
-
-[![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
-
-**English** · [简体中文](README_CN.md) · [README index](README.md) · [All projects](../README.md)
-
-<a href="docs/screenshot.png"><img src="docs/screenshot.png" alt="Math Competition screenshot" width="880"></a>
+[Site index](../README_EN.md) &nbsp;·&nbsp; [All sites](https://github.com/Etherealnymph/web-projects/blob/main/README_EN.md) &nbsp;·&nbsp; [Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html) &nbsp;·&nbsp; [Files](https://github.com/Etherealnymph/web-education/tree/main/math-competition) &nbsp;·&nbsp; [Get files](#packages) &nbsp;·&nbsp; [Subprojects](#children) · [⭐ Star](#stars)
 
 </div>
+
+<a name="packages"></a>
+
+## Downloads
+
+[PDF 1](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E6%B5%8B%E8%AF%95%E4%B8%80.pdf) · [PDF 4](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E6%B5%8B%E8%AF%95%E5%9B%9B.pdf) · [PDF 5](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E6%B5%8B%E8%AF%95%E4%BA%94.pdf) · [PDF 6](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E9%A2%98%E5%85%AD.pdf)
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/math-competition/web/"><img src="docs/screenshot.png" alt="University Mathematics Competition · Preview" width="860"></a><br>
+  <sub>University Mathematics Competition · Preview</sub>
+</p>
+
+## Start here
+
+Choose a topic and solve one problem before revealing the solution. Press M in the viewer for the index or download the four practice papers.
+
+[Problem 28](https://etherealnymph.github.io/web-education/math-competition/web/#p028) · [Presenter shortcuts](web/README_en.md) · [Project notes](README.md)
+
+<details>
+<summary>Detailed guide and project structure</summary>
 
 ## Overview
 
@@ -26,14 +63,6 @@ Everything here came from 295 photos of 22 lectures, de-duplicated into 208 prob
 - 24 sections including mock papers; every problem has a shareable anchor such as `#p028`.
 - Revision companion: exam format, topic distribution, eight-week plan, 14-day sprint and formula sheet.
 - Works fully offline; keep `vendor/katex/` next to `index.html`.
-
-## Live entry
-
-| Entry | Link |
-| --- | --- |
-| Project portal | [etherealnymph.github.io/web-projects/index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
-| Direct page | [https://etherealnymph.github.io/web-education/math-competition/web/](https://etherealnymph.github.io/web-education/math-competition/web/) |
-| Local | Open `math-competition/web/index.html`, or serve the root and open `http://127.0.0.1:8123/math-competition/web/`. |
 
 ## Project structure
 
@@ -53,34 +82,45 @@ math-competition/
 
 - 34 photos were blurred or reflective; uncertain characters are marked `[?]` and should be checked against the original image.
 
-## Other projects
+</details>
 
-| Project | README | Live page |
-| --- | --- | --- |
-| **Analog Atlas** / 硅海图谱 | [README](../analog-atlas/README.md) | [Open](https://etherealnymph.github.io/web-education/analog-atlas/) |
-| **Bilingual Dictionary** / 中英双语词典 | [README](../bilingual-dictionary/README.md) | [Open](https://etherealnymph.github.io/web-education/bilingual-dictionary/) |
-| **Blog Platform** / 博客平台 | [README](https://github.com/Etherealnymph/web-projects/blob/main/blog-platform/README.md) | — *(server-side)* |
-| **Circuit Lab** / 观澜电路 | [README](../circuit-lab/README.md) | [Open](https://etherealnymph.github.io/web-education/circuit-lab/) |
-| **Field Drift** / 场海 | [README](../field-drift/README.md) | [Open](https://etherealnymph.github.io/web-education/field-drift/) |
-| **Fourier Contour** / 圆上之圆 | [README](../fourier-contour/README.md) | [Open](https://etherealnymph.github.io/web-education/fourier-contour/) |
-| **GM/ID Studio** / GM/ID 设计工作台 | [README](../gm-id-studio/README.md) | [Open](https://etherealnymph.github.io/web-education/gm-id-studio/dist/GM-ID-Studio.html) |
-| **Insight Space** / 体悟集 | [README](https://github.com/Etherealnymph/web-projects/blob/main/insight-space/README.md) | [Open](https://etherealnymph.github.io/web-projects/insight-space/) |
-| **Life Guide** / 高性价比人生指南 | [README](https://github.com/Etherealnymph/web-projects/blob/main/life-guide/README.md) | [Open](https://etherealnymph.github.io/web-projects/life-guide/) |
-| **Logic Loom** / 逻辑织机 | [README](../logic-loom/README.md) | [Open](https://etherealnymph.github.io/web-education/logic-loom/) |
-| **Mini World** / 迷你世界 | [README](https://github.com/Etherealnymph/web-games/blob/main/mini-world/README.md) | [Open](https://etherealnymph.github.io/web-games/mini-world/) |
-| **Number Sense Trainer** / 数感训练场 | [README](../number-sense-trainer/README.md) | [Open](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) |
-| **Semiconductor Devices** / 半导体物理与器件 | [README](../semiconductor-devices/README.md) | [Open](https://etherealnymph.github.io/web-education/semiconductor-devices/) |
-| **Silicon Notes** / 硅间札记 | [README](../silicon-notes/README.md) | [Open](https://etherealnymph.github.io/web-education/silicon-notes/) |
-| **Tidal Soundscape** / 潮汐声景 | [README](https://github.com/Etherealnymph/web-projects/blob/main/soundscape/README.md) | [Open](https://etherealnymph.github.io/web-projects/soundscape/) |
-| **SPICE RF Calculator** / TSMC RF 器件计算器 | [README](../spice-rf-calculator/README.md) | [Open](https://etherealnymph.github.io/web-education/spice-rf-calculator/spice-rf-calculator.html) |
-| **Stock Trading Simulator** / 股市训练场 | [README](https://github.com/Etherealnymph/web-projects/blob/main/stock-trading-simulator/README.md) | [Open](https://etherealnymph.github.io/web-projects/stock-trading-simulator/stock-trading-simulator.html) |
-| **Stock Quote API** / A 股行情后端 | [README](https://github.com/Etherealnymph/web-projects/blob/main/stock-quote-api/README.md) | — *(server-side)* |
+<a name="children"></a>
 
+## Subprojects and entry points
 
-More single-page labs, games and tools are listed in the [repository README](../README.md).
+| Project | Description | README | Entry |
+| --- | --- | --- | --- |
+| **University Mathematics Competition · Project tools** | Locate the scripts for resource preparation, builds and checks. Review input and output paths before running them. | [中文](_work/README_cn.md) · [EN](_work/README_en.md) | [Files](https://github.com/Etherealnymph/web-education/tree/main/math-competition/_work) |
 
-## Author
+<a name="stars"></a>
 
-**Etherealnymph**
+## ⭐ Star history & acknowledgements
 
-More projects: [web-projects](https://github.com/Etherealnymph/web-projects) · [portal](https://etherealnymph.github.io/web-projects/index.html#projects)
+If this project helped you, [⭐ Star web-education on GitHub](https://github.com/Etherealnymph/web-education).
+
+The chart and portraits below cover the main web-projects repository. [This repository’s history](https://www.star-history.com/#Etherealnymph/web-education&Date) · [Local contributors](https://github.com/Etherealnymph/web-education/graphs/contributors)
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="Star history of the main repository">
+    </picture>
+  </a>
+</p>
+
+### Thanks to the contributors
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="Guanlan contributors"></a>
+</p>
+
+[Contributors](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [Report an issue](https://github.com/Etherealnymph/web-education/issues) · [Maintainer](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 License
+
+This directory has no blanket open-source license. Check individual file notices and ask the author before reusing material without stated terms.
+
+[↑ Back to top](#top)

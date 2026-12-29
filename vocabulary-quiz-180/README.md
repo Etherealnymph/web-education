@@ -1,5 +1,7 @@
 # 词汇选择题 · 180 题
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/vocabulary-quiz-180/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/vocabulary-quiz-180/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 按顺序或随机练习英语词汇，可单独整理和复习错题。

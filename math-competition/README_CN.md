@@ -1,18 +1,55 @@
+<a name="top"></a>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/math-competition/web/"><img src="https://raw.githubusercontent.com/Etherealnymph/web-projects/main/portal/assets/downloads/paper.png" alt="大学生数学竞赛" width="106"></a>
+</p>
+
+<h1 align="center">大学生数学竞赛</h1>
+
+<p align="center">
+  <strong>从题目原图出发，逐步对照公式、解答和评注。</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../.github/readme/cn-on.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/math-competition/web/"><img src="../.github/readme/open-cn.svg" alt="打开网站"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-education"><img src="https://img.shields.io/github/stars/Etherealnymph/web-education?style=flat" alt="GitHub Stars"></a>
+  <a href="https://github.com/Etherealnymph/web-projects/releases"><img src="https://img.shields.io/github/downloads/Etherealnymph/web-projects/total?color=13866f" alt="主站 Releases 总下载量"></a>
+  <a href="https://etherealnymph.github.io/web-education/math-competition/web/"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Web%20%2B%20PDF-067998" alt="Web + PDF"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E8%A7%81%E8%AF%B4%E6%98%8E-8653a4" alt="见说明"></a>
+</p>
+
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2f6feb?style=flat-square)](https://etherealnymph.github.io/web-education/math-competition/web/) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-KaTeX%20%7C%20JavaScript-008080?style=flat-square)
-
-# 大学生数学竞赛
-
-**208 道竞赛题，配完整解答、评注与一题一屏的放映页。**
-
-[![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
-
-[English](README_EN.md) · **简体中文** · [README 索引](README.md) · [全部项目](../README.md)
-
-<a href="docs/screenshot.png"><img src="docs/screenshot.png" alt="大学生数学竞赛 截图" width="880"></a>
+[本仓目录](../README_CN.md) &nbsp;·&nbsp; [四站总览](https://github.com/Etherealnymph/web-projects/blob/main/README_CN.md) &nbsp;·&nbsp; [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html) &nbsp;·&nbsp; [工程文件](https://github.com/Etherealnymph/web-education/tree/main/math-competition) &nbsp;·&nbsp; [下载文件](#packages) &nbsp;·&nbsp; [子项目](#children) · [⭐ Star](#stars)
 
 </div>
+
+<a name="packages"></a>
+
+## 下载
+
+[PDF 1](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E6%B5%8B%E8%AF%95%E4%B8%80.pdf) · [PDF 4](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E6%B5%8B%E8%AF%95%E5%9B%9B.pdf) · [PDF 5](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E6%B5%8B%E8%AF%95%E4%BA%94.pdf) · [PDF 6](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E9%A2%98%E5%85%AD.pdf)
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/math-competition/web/"><img src="docs/screenshot.png" alt="大学生数学竞赛 · 界面预览" width="860"></a><br>
+  <sub>大学生数学竞赛 · 界面预览</sub>
+</p>
+
+## 从这里开始
+
+先按专题选题，独立做完再展开解答。放映页按 M 查看目录，也可以下载四份模拟卷离线练习。
+
+[第 28 题](https://etherealnymph.github.io/web-education/math-competition/web/#p028) · [放映快捷键](web/README_cn.md) · [原项目说明](README.md)
+
+<details>
+<summary>详细说明、操作与工程结构</summary>
 
 ## 项目简介
 
@@ -26,14 +63,6 @@
 - 24 个分区（含模拟卷）；每道题都有可分享的锚点，例如 `#p028`。
 - 复习文档包含赛制、考点分布、8 周计划、14 天冲刺与公式速查。
 - 完全离线；`index.html` 与 `vendor/katex/` 必须放在同一目录。
-
-## 网页入口
-
-| 入口 | 链接 |
-| --- | --- |
-| 项目总入口 | [etherealnymph.github.io/web-projects/index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
-| 直接页面 | [https://etherealnymph.github.io/web-education/math-competition/web/](https://etherealnymph.github.io/web-education/math-competition/web/) |
-| 本地 | 直接打开 `math-competition/web/index.html`，或在根目录起服务后打开 `http://127.0.0.1:8123/math-competition/web/`。 |
 
 ## 项目结构
 
@@ -53,34 +82,45 @@ math-competition/
 
 - 有 34 张照片偏模糊 / 反光，题面中不确定的字符用 `[?]` 标注，建议对照原图复核。
 
-## 其他项目
+</details>
 
-| 项目 | README | 网页 |
-| --- | --- | --- |
-| **Analog Atlas** / 硅海图谱 | [README](../analog-atlas/README.md) | [打开](https://etherealnymph.github.io/web-education/analog-atlas/) |
-| **Bilingual Dictionary** / 中英双语词典 | [README](../bilingual-dictionary/README.md) | [打开](https://etherealnymph.github.io/web-education/bilingual-dictionary/) |
-| **Blog Platform** / 博客平台 | [README](https://github.com/Etherealnymph/web-projects/blob/main/blog-platform/README.md) | — *(需服务端)* |
-| **Circuit Lab** / 观澜电路 | [README](../circuit-lab/README.md) | [打开](https://etherealnymph.github.io/web-education/circuit-lab/) |
-| **Field Drift** / 场海 | [README](../field-drift/README.md) | [打开](https://etherealnymph.github.io/web-education/field-drift/) |
-| **Fourier Contour** / 圆上之圆 | [README](../fourier-contour/README.md) | [打开](https://etherealnymph.github.io/web-education/fourier-contour/) |
-| **GM/ID Studio** / GM/ID 设计工作台 | [README](../gm-id-studio/README.md) | [打开](https://etherealnymph.github.io/web-education/gm-id-studio/dist/GM-ID-Studio.html) |
-| **Insight Space** / 体悟集 | [README](https://github.com/Etherealnymph/web-projects/blob/main/insight-space/README.md) | [打开](https://etherealnymph.github.io/web-projects/insight-space/) |
-| **Life Guide** / 高性价比人生指南 | [README](https://github.com/Etherealnymph/web-projects/blob/main/life-guide/README.md) | [打开](https://etherealnymph.github.io/web-projects/life-guide/) |
-| **Logic Loom** / 逻辑织机 | [README](../logic-loom/README.md) | [打开](https://etherealnymph.github.io/web-education/logic-loom/) |
-| **Mini World** / 迷你世界 | [README](https://github.com/Etherealnymph/web-games/blob/main/mini-world/README.md) | [打开](https://etherealnymph.github.io/web-games/mini-world/) |
-| **Number Sense Trainer** / 数感训练场 | [README](../number-sense-trainer/README.md) | [打开](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) |
-| **Semiconductor Devices** / 半导体物理与器件 | [README](../semiconductor-devices/README.md) | [打开](https://etherealnymph.github.io/web-education/semiconductor-devices/) |
-| **Silicon Notes** / 硅间札记 | [README](../silicon-notes/README.md) | [打开](https://etherealnymph.github.io/web-education/silicon-notes/) |
-| **Tidal Soundscape** / 潮汐声景 | [README](https://github.com/Etherealnymph/web-projects/blob/main/soundscape/README.md) | [打开](https://etherealnymph.github.io/web-projects/soundscape/) |
-| **SPICE RF Calculator** / TSMC RF 器件计算器 | [README](../spice-rf-calculator/README.md) | [打开](https://etherealnymph.github.io/web-education/spice-rf-calculator/spice-rf-calculator.html) |
-| **Stock Trading Simulator** / 股市训练场 | [README](https://github.com/Etherealnymph/web-projects/blob/main/stock-trading-simulator/README.md) | [打开](https://etherealnymph.github.io/web-projects/stock-trading-simulator/stock-trading-simulator.html) |
-| **Stock Quote API** / A 股行情后端 | [README](https://github.com/Etherealnymph/web-projects/blob/main/stock-quote-api/README.md) | — *(需服务端)* |
+<a name="children"></a>
 
+## 子项目与独立入口
 
-更多单页实验、游戏与工具见[仓库根 README](../README.md)。
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **University Mathematics Competition · 工程工具** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](_work/README_cn.md) · [EN](_work/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/math-competition/_work) |
 
-## 作者
+<a name="stars"></a>
 
-**Etherealnymph**
+## ⭐ Star 趋势与认可
 
-更多项目：[web-projects](https://github.com/Etherealnymph/web-projects) · [项目总入口](https://etherealnymph.github.io/web-projects/index.html#projects)
+如果这个项目对你有用，欢迎[⭐ 给 web-education 点 Star](https://github.com/Etherealnymph/web-education)。
+
+下图和头像来自主站 web-projects，统计范围为整个仓库。 [本仓库趋势](https://www.star-history.com/#Etherealnymph/web-education&Date) · [本仓库贡献者](https://github.com/Etherealnymph/web-education/graphs/contributors)
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="主站仓库 Star 历史">
+    </picture>
+  </a>
+</p>
+
+### 感谢贡献者
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="观澜主站贡献者"></a>
+</p>
+
+[贡献记录](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [提交反馈](https://github.com/Etherealnymph/web-education/issues) · [项目维护者](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 许可证
+
+本目录未声明统一的开源许可证。复用前请核对各文件的授权，未注明的部分请先联系作者。
+
+[↑ 回到顶部](#top)

@@ -1,5 +1,7 @@
 # 模拟 IC 大创招募
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/recruitment/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/recruitment/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 查看电子科技大学 2027 年模拟 IC 大创方向、学习路线和报名入口。

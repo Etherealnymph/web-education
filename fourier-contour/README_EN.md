@@ -1,18 +1,48 @@
+<a name="top"></a>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/fourier-contour/"><img src="../.github/readme/guanlan.svg" alt="Fourier Contour" width="106"></a>
+</p>
+
+<h1 align="center">Fourier Contour</h1>
+
+<p align="center">
+  <strong>Take an outline apart into rotating circles and watch them draw it back.</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../.github/readme/en-on.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/fourier-contour/"><img src="../.github/readme/open-en.svg" alt="Open website"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-education"><img src="https://img.shields.io/github/stars/Etherealnymph/web-education?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-education/fourier-contour/"><img src="https://img.shields.io/badge/Platform-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-See%20notes-8653a4" alt="See notes"></a>
+</p>
+
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2f6feb?style=flat-square)](https://etherealnymph.github.io/web-education/fourier-contour/) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-JavaScript-f1e05a?style=flat-square)
-
-# Fourier Contour
-
-**Draw any outline with epicycles — and turn images into editable Fourier parameter documents.**
-
-[![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
-
-**English** · [简体中文](README_CN.md) · [README index](README.md) · [All projects](../README.md)
-
-<a href="docs/screenshot.png"><img src="docs/screenshot.png" alt="Fourier Contour screenshot" width="880"></a>
+[Site index](../README_EN.md) &nbsp;·&nbsp; [All sites](https://github.com/Etherealnymph/web-projects/blob/main/README_EN.md) &nbsp;·&nbsp; [Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html) &nbsp;·&nbsp; [Files](https://github.com/Etherealnymph/web-education/tree/main/fourier-contour) &nbsp;·&nbsp; [Subprojects](#children) · [⭐ Star](#stars)
 
 </div>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/fourier-contour/"><img src="docs/screenshot.png" alt="Fourier Contour · Preview" width="860"></a><br>
+  <sub>Fourier Contour · Preview</sub>
+</p>
+
+## Start here
+
+Slow down a multi-contour example and follow the tip of each chain. Try an image with a hole and inspect the extracted outlines.
+
+[Earlier edition](https://etherealnymph.github.io/web-education/fourier-contour/legacy.html) · [Project notes](README.md)
+
+<details>
+<summary>Detailed guide and project structure</summary>
 
 ## Overview
 
@@ -26,14 +56,6 @@ A two-way tool: feed it a Fourier parameter document and watch a pen trace the w
 - Keyboard shortcuts: Space, arrow keys; three prepared examples included.
 - Zero dependencies, zero build, zero backend: double-click `index.html`.
 
-## Live entry
-
-| Entry | Link |
-| --- | --- |
-| Project portal | [etherealnymph.github.io/web-projects/index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
-| Direct page | [https://etherealnymph.github.io/web-education/fourier-contour/](https://etherealnymph.github.io/web-education/fourier-contour/) |
-| Local | Double-click `fourier-contour/index.html`, or serve the root and open `http://127.0.0.1:8123/fourier-contour/`. |
-
 ## Project structure
 
 ```text
@@ -46,36 +68,49 @@ fourier-contour/
 └─ README.md / README_EN.md / README_CN.md
 ```
 
-Original detailed notes (Chinese): [README_ORIGINAL.md](README_ORIGINAL.md).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
 
-## Other projects
+</details>
 
-| Project | README | Live page |
-| --- | --- | --- |
-| **Analog Atlas** / 硅海图谱 | [README](../analog-atlas/README.md) | [Open](https://etherealnymph.github.io/web-education/analog-atlas/) |
-| **Bilingual Dictionary** / 中英双语词典 | [README](../bilingual-dictionary/README.md) | [Open](https://etherealnymph.github.io/web-education/bilingual-dictionary/) |
-| **Blog Platform** / 博客平台 | [README](https://github.com/Etherealnymph/web-projects/blob/main/blog-platform/README.md) | — *(server-side)* |
-| **Circuit Lab** / 观澜电路 | [README](../circuit-lab/README.md) | [Open](https://etherealnymph.github.io/web-education/circuit-lab/) |
-| **Field Drift** / 场海 | [README](../field-drift/README.md) | [Open](https://etherealnymph.github.io/web-education/field-drift/) |
-| **GM/ID Studio** / GM/ID 设计工作台 | [README](../gm-id-studio/README.md) | [Open](https://etherealnymph.github.io/web-education/gm-id-studio/dist/GM-ID-Studio.html) |
-| **Insight Space** / 体悟集 | [README](https://github.com/Etherealnymph/web-projects/blob/main/insight-space/README.md) | [Open](https://etherealnymph.github.io/web-projects/insight-space/) |
-| **Life Guide** / 高性价比人生指南 | [README](https://github.com/Etherealnymph/web-projects/blob/main/life-guide/README.md) | [Open](https://etherealnymph.github.io/web-projects/life-guide/) |
-| **Logic Loom** / 逻辑织机 | [README](../logic-loom/README.md) | [Open](https://etherealnymph.github.io/web-education/logic-loom/) |
-| **Math Competition** / 大学生数学竞赛 | [README](../math-competition/README.md) | [Open](https://etherealnymph.github.io/web-education/math-competition/web/) |
-| **Mini World** / 迷你世界 | [README](https://github.com/Etherealnymph/web-games/blob/main/mini-world/README.md) | [Open](https://etherealnymph.github.io/web-games/mini-world/) |
-| **Number Sense Trainer** / 数感训练场 | [README](../number-sense-trainer/README.md) | [Open](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) |
-| **Semiconductor Devices** / 半导体物理与器件 | [README](../semiconductor-devices/README.md) | [Open](https://etherealnymph.github.io/web-education/semiconductor-devices/) |
-| **Silicon Notes** / 硅间札记 | [README](../silicon-notes/README.md) | [Open](https://etherealnymph.github.io/web-education/silicon-notes/) |
-| **Tidal Soundscape** / 潮汐声景 | [README](https://github.com/Etherealnymph/web-projects/blob/main/soundscape/README.md) | [Open](https://etherealnymph.github.io/web-projects/soundscape/) |
-| **SPICE RF Calculator** / TSMC RF 器件计算器 | [README](../spice-rf-calculator/README.md) | [Open](https://etherealnymph.github.io/web-education/spice-rf-calculator/spice-rf-calculator.html) |
-| **Stock Trading Simulator** / 股市训练场 | [README](https://github.com/Etherealnymph/web-projects/blob/main/stock-trading-simulator/README.md) | [Open](https://etherealnymph.github.io/web-projects/stock-trading-simulator/stock-trading-simulator.html) |
-| **Stock Quote API** / A 股行情后端 | [README](https://github.com/Etherealnymph/web-projects/blob/main/stock-quote-api/README.md) | — *(server-side)* |
+<a name="children"></a>
 
+## Subprojects and entry points
 
-More single-page labs, games and tools are listed in the [repository README](../README.md).
+| Project | Description | README | Entry |
+| --- | --- | --- | --- |
+| **Fourier Contour Classic** | Compare the earlier rotating components with the current multi-contour drawing tool. | [中文](guides/legacy/README_cn.md) · [EN](guides/legacy/README_en.md) | [Open](https://etherealnymph.github.io/web-education/fourier-contour/legacy.html) |
+| **Fourier Contour · Project tools<br>`tools`** | Locate the scripts for resource preparation, builds and checks. Review input and output paths before running them. | [中文](tools/README_cn.md) · [EN](tools/README_en.md) | [Files](https://github.com/Etherealnymph/web-education/tree/main/fourier-contour/tools) |
+| **Fourier Contour · Contour reconstruction engine** | Follow a sample curve through the Fourier calculations and vary the number of terms to compare the reconstructed shape. | [中文](assets/README_cn.md) · [EN](assets/README_en.md) | [Open](https://etherealnymph.github.io/web-education/fourier-contour/) |
 
-## Author
+<a name="stars"></a>
 
-**Etherealnymph**
+## ⭐ Star history & acknowledgements
 
-More projects: [web-projects](https://github.com/Etherealnymph/web-projects) · [portal](https://etherealnymph.github.io/web-projects/index.html#projects)
+If this project helped you, [⭐ Star web-education on GitHub](https://github.com/Etherealnymph/web-education).
+
+The chart and portraits below cover the main web-projects repository. [This repository’s history](https://www.star-history.com/#Etherealnymph/web-education&Date) · [Local contributors](https://github.com/Etherealnymph/web-education/graphs/contributors)
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="Star history of the main repository">
+    </picture>
+  </a>
+</p>
+
+### Thanks to the contributors
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="Guanlan contributors"></a>
+</p>
+
+[Contributors](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [Report an issue](https://github.com/Etherealnymph/web-education/issues) · [Maintainer](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 License
+
+This directory has no blanket open-source license. Check individual file notices and ask the author before reusing material without stated terms.
+
+[↑ Back to top](#top)

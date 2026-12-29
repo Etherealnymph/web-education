@@ -1,18 +1,48 @@
+<a name="top"></a>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/analog-atlas/"><img src="favicon.svg" alt="硅海图谱" width="106"></a>
+</p>
+
+<h1 align="center">硅海图谱</h1>
+
+<p align="center">
+  <strong>把振荡器、基准源和锁相环放在同一张拓扑图谱上。</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../.github/readme/cn-on.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/analog-atlas/"><img src="../.github/readme/open-cn.svg" alt="打开网站"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-education"><img src="https://img.shields.io/github/stars/Etherealnymph/web-education?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-education/analog-atlas/"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E8%A7%81%E8%AF%B4%E6%98%8E-8653a4" alt="见说明"></a>
+</p>
+
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2f6feb?style=flat-square)](https://etherealnymph.github.io/web-education/analog-atlas/) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-JavaScript%20%7C%20ES%20Modules-f1e05a?style=flat-square)
-
-# 硅海图谱
-
-**无需构建的模拟电路设计空间浏览器：环形 / LC 振荡器、电压基准与电荷泵 PLL。**
-
-[![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
-
-[English](README_EN.md) · **简体中文** · [README 索引](README.md) · [全部项目](../README.md)
-
-<a href="docs/screenshot.png"><img src="docs/screenshot.png" alt="硅海图谱 截图" width="880"></a>
+[本仓目录](../README_CN.md) &nbsp;·&nbsp; [四站总览](https://github.com/Etherealnymph/web-projects/blob/main/README_CN.md) &nbsp;·&nbsp; [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html) &nbsp;·&nbsp; [工程文件](https://github.com/Etherealnymph/web-education/tree/main/analog-atlas) &nbsp;·&nbsp; [子项目](#children) · [⭐ Star](#stars)
 
 </div>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-education/analog-atlas/"><img src="docs/screenshot.png" alt="硅海图谱 · 界面预览" width="860"></a><br>
+  <sub>硅海图谱 · 界面预览</sub>
+</p>
+
+## 从这里开始
+
+先对照两种环形振荡器的拓扑与参数，选定一组设计值后导出网表。
+
+[原项目说明](README.md) · [芯片工作台](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+
+<details>
+<summary>详细说明、操作与工程结构</summary>
 
 ## 项目简介
 
@@ -26,14 +56,6 @@
 - PLL 工作台：C₁∥(R+C₂) 无源滤波器综合、开环增益与相位、闭环相位传递、RK4 相位阶跃响应，并给出超调与 2% 稳定时间。
 - 可导出 SPICE 网表、扫描 CSV 与 JSON 设计快照；支持明暗主题、键盘图表读数与手机布局。
 - 通过同源 `ethereal.workspace.handoff.v1` 把通用教学网表交给观澜电路，资料不会上传。
-
-## 网页入口
-
-| 入口 | 链接 |
-| --- | --- |
-| 项目总入口 | [etherealnymph.github.io/web-projects/index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
-| 直接页面 | [https://etherealnymph.github.io/web-education/analog-atlas/](https://etherealnymph.github.io/web-education/analog-atlas/) |
-| 本地 | 在仓库根目录执行 `python -m http.server 8123`，打开 `http://127.0.0.1:8123/analog-atlas/`。 |
 
 ## 项目结构
 
@@ -52,41 +74,53 @@ analog-atlas/
 └─ tests/                  # node:test suites for models and UI
 ```
 
-原详细说明：[README_ORIGINAL.md](README_ORIGINAL.md)。
+原详细说明：[工程参考 · Implementation notes](README.md#reference)。
 
 ## 边界与说明
 
 - 没有载入任何代工厂 PDK。`tsmc180nmrf` 只是预留的接入目标；默认供电、µnCox、阈值与温度系数是教学参数，不是工艺数据。
 - 用户提供的工艺配置会标记为 `mode: user-supplied`，只表示由用户提供，不代表已验证或已授权。
 
-## 其他项目
+</details>
 
-| 项目 | README | 网页 |
-| --- | --- | --- |
-| **Bilingual Dictionary** / 中英双语词典 | [README](../bilingual-dictionary/README.md) | [打开](https://etherealnymph.github.io/web-education/bilingual-dictionary/) |
-| **Blog Platform** / 博客平台 | [README](https://github.com/Etherealnymph/web-projects/blob/main/blog-platform/README.md) | — *(需服务端)* |
-| **Circuit Lab** / 观澜电路 | [README](../circuit-lab/README.md) | [打开](https://etherealnymph.github.io/web-education/circuit-lab/) |
-| **Field Drift** / 场海 | [README](../field-drift/README.md) | [打开](https://etherealnymph.github.io/web-education/field-drift/) |
-| **Fourier Contour** / 圆上之圆 | [README](../fourier-contour/README.md) | [打开](https://etherealnymph.github.io/web-education/fourier-contour/) |
-| **GM/ID Studio** / GM/ID 设计工作台 | [README](../gm-id-studio/README.md) | [打开](https://etherealnymph.github.io/web-education/gm-id-studio/dist/GM-ID-Studio.html) |
-| **Insight Space** / 体悟集 | [README](https://github.com/Etherealnymph/web-projects/blob/main/insight-space/README.md) | [打开](https://etherealnymph.github.io/web-projects/insight-space/) |
-| **Life Guide** / 高性价比人生指南 | [README](https://github.com/Etherealnymph/web-projects/blob/main/life-guide/README.md) | [打开](https://etherealnymph.github.io/web-projects/life-guide/) |
-| **Logic Loom** / 逻辑织机 | [README](../logic-loom/README.md) | [打开](https://etherealnymph.github.io/web-education/logic-loom/) |
-| **Math Competition** / 大学生数学竞赛 | [README](../math-competition/README.md) | [打开](https://etherealnymph.github.io/web-education/math-competition/web/) |
-| **Mini World** / 迷你世界 | [README](https://github.com/Etherealnymph/web-games/blob/main/mini-world/README.md) | [打开](https://etherealnymph.github.io/web-games/mini-world/) |
-| **Number Sense Trainer** / 数感训练场 | [README](../number-sense-trainer/README.md) | [打开](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) |
-| **Semiconductor Devices** / 半导体物理与器件 | [README](../semiconductor-devices/README.md) | [打开](https://etherealnymph.github.io/web-education/semiconductor-devices/) |
-| **Silicon Notes** / 硅间札记 | [README](../silicon-notes/README.md) | [打开](https://etherealnymph.github.io/web-education/silicon-notes/) |
-| **Tidal Soundscape** / 潮汐声景 | [README](https://github.com/Etherealnymph/web-projects/blob/main/soundscape/README.md) | [打开](https://etherealnymph.github.io/web-projects/soundscape/) |
-| **SPICE RF Calculator** / TSMC RF 器件计算器 | [README](../spice-rf-calculator/README.md) | [打开](https://etherealnymph.github.io/web-education/spice-rf-calculator/spice-rf-calculator.html) |
-| **Stock Trading Simulator** / 股市训练场 | [README](https://github.com/Etherealnymph/web-projects/blob/main/stock-trading-simulator/README.md) | [打开](https://etherealnymph.github.io/web-projects/stock-trading-simulator/stock-trading-simulator.html) |
-| **Stock Quote API** / A 股行情后端 | [README](https://github.com/Etherealnymph/web-projects/blob/main/stock-quote-api/README.md) | — *(需服务端)* |
+<a name="children"></a>
 
+## 子项目与独立入口
 
-更多单页实验、游戏与工具见[仓库根 README](../README.md)。
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **Analog Atlas · 示例数据** | 从样例文件理解工程使用的数据格式。 | [中文](examples/README_cn.md) · [EN](examples/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/analog-atlas/examples) |
+| **Analog Atlas · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-education/tree/main/analog-atlas/tests) |
 
-## 作者
+<a name="stars"></a>
 
-**Etherealnymph**
+## ⭐ Star 趋势与认可
 
-更多项目：[web-projects](https://github.com/Etherealnymph/web-projects) · [项目总入口](https://etherealnymph.github.io/web-projects/index.html#projects)
+如果这个项目对你有用，欢迎[⭐ 给 web-education 点 Star](https://github.com/Etherealnymph/web-education)。
+
+下图和头像来自主站 web-projects，统计范围为整个仓库。 [本仓库趋势](https://www.star-history.com/#Etherealnymph/web-education&Date) · [本仓库贡献者](https://github.com/Etherealnymph/web-education/graphs/contributors)
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="主站仓库 Star 历史">
+    </picture>
+  </a>
+</p>
+
+### 感谢贡献者
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="观澜主站贡献者"></a>
+</p>
+
+[贡献记录](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [提交反馈](https://github.com/Etherealnymph/web-education/issues) · [项目维护者](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 许可证
+
+本目录未声明统一的开源许可证。复用前请核对各文件的授权，未注明的部分请先联系作者。
+
+[↑ 回到顶部](#top)

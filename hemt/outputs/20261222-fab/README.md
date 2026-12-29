@@ -1,5 +1,9 @@
 # 晶圆工坊 2.0 验收记录
 
+<p align="center">
+  <a href="README_cn.md"><img src="../../../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_en.md"><img src="../../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
 [进入实验室](../../index.html) · [操作、价格与模型说明](../../README.md) · [GAA 生长演示](gaa-stack.webm) · [RF PMOS 示例数据](example-rf-pmos.csv)
 
 ## 复查路线

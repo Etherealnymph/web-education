@@ -1,5 +1,7 @@
 # EMC 滤波器实验室
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/emc-filter-lab/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/emc-filter-lab/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 利用电流路径动画和滤波器仿真区分共模、差模干扰。

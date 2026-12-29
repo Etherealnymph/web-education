@@ -1,5 +1,7 @@
 # EcoSphere · 生态系统模拟器
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/ecosystem-simulator/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/ecosystem-simulator/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 在温带森林、近海生态和热带草原之间切换，观察食物网与种群变化。

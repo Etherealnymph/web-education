@@ -1,5 +1,7 @@
 # 半导体器件虚拟实验室
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-education/pn-junction-lab/)
+
 [打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/pn-junction-lab/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
 
 通过载流子动画、工作区和核心公式观察半导体器件的工作过程。

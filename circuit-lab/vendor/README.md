@@ -1,5 +1,9 @@
 # Vendored ngspice WebAssembly
 
+<p align="center">
+  <a href="README_cn.md"><img src="../../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_en.md"><img src="../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
 Pinned package `@o.z/ngspice-wasm@0.0.0`, npm tarball shasum `d8b356f3dcb8365348fc3d72663a8fad9b93aedd`. The embedded engine identifies itself as ngspice-46, build 2026-05-27.
 
 The original JavaScript wrapper did not export its internal `callMain`, although the compiled CLI is present. The sole wrapper change inserts `Module["callMain"]=callMain;` immediately before `preInit();run();`. Binary bytes are unchanged. `tools/prepare-vendor.mjs` reproducibly applies this edit to the pinned npm package and copies both license files. Engine input/output is handled in `js/engine.mjs`.
