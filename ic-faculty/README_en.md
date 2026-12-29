@@ -39,7 +39,7 @@
 
 Search for a research topic, narrow by title and compare up to four profiles. The directory is a snapshot. Check current details with the school.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

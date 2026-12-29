@@ -39,7 +39,7 @@
 
 Read the 2027 project descriptions and compare prerequisites and roles. Earlier calls are archived. Refer to the university for current deadlines.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

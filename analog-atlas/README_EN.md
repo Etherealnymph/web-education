@@ -39,7 +39,7 @@
 
 Compare two ring oscillator topologies and their parameters. Choose one set of design values and export the netlist.
 
-[Project notes](README.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[Project notes](README_CN.md#reference) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -74,7 +74,7 @@ analog-atlas/
 └─ tests/                  # node:test suites for models and UI
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 ## Boundaries and notes
 

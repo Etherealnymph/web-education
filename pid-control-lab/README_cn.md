@@ -39,7 +39,27 @@
 
 在实时仿真中选择 PID，先只动一个增益。记录上升过程、峰值与稳态误差，再换一种控制器比较。
 
-[原项目说明](README.md)
+[原项目说明](#reference)
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+[打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/pid-control-lab/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
+
+比较 18 种控制算法的原理、响应和适用场景。
+
+## 开始使用
+
+1. 从「实时仿真对比」开始，选择 PID 控制，调整单个参数并观察响应曲线。
+2. 结合「横向对比一览」选择另一种算法，比较上升速度、超调和稳态表现。
+
+## 使用说明
+
+算法详解按经典、现代、非线性、自适应、智能、优化及学习控制分组。
+
+</details>
 
 <a name="stars"></a>
 

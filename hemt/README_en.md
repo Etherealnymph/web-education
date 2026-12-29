@@ -39,7 +39,7 @@
 
 Follow the prompts through gowning, the air shower and sample pickup. Note the order of cleaning and lithography, then review the measurements at the workstation.
 
-[Project notes](README.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[Project notes](README_cn.md#reference) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 <a name="children"></a>
 

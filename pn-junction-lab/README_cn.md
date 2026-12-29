@@ -39,7 +39,27 @@
 
 选 NPN 型 BJT，记下电子和空穴的运动方向。改变偏置后，对照工作区标签和公式中的参数。
 
-[原项目说明](README.md)
+[原项目说明](#reference)
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+[打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/pn-junction-lab/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
+
+通过载流子动画、工作区和核心公式观察半导体器件的工作过程。
+
+## 开始使用
+
+1. 选择 NPN BJT，观察电子和空穴的运动方向，记录当前工作区域。
+2. 改变偏置条件，比较工作区和公式中的参数，再展开寄生电容、寄生电阻的说明。
+
+## 使用说明
+
+动画用于理解器件机理，实际电路设计还需核对器件模型。
+
+</details>
 
 <a name="stars"></a>
 

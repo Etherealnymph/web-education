@@ -39,7 +39,7 @@
 
 Choose a PN junction or MOSFET plot. Estimate the readings before revealing the solution and note which clues identify the operating region.
 
-[Project notes](README.md)
+[Project notes](README_CN.md#reference)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -65,10 +65,10 @@ semiconductor-devices/
 ├─ data/                   # question bank (KaTeX-ready JS data)
 ├─ vendor/katex/           # bundled formula rendering
 ├─ docs/screenshot.png
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 ## Boundaries and notes
 

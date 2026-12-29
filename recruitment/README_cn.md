@@ -39,7 +39,27 @@
 
 从 2027 年项目页打开方向说明，对照前置知识和分工要求。历史招募归档可供回顾，申报时间以学校通知为准。
 
-[原项目说明](README.md)
+[原项目说明](#reference)
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+[打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/recruitment/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
+
+查看电子科技大学 2027 年模拟 IC 大创方向、学习路线和报名入口。
+
+## 开始使用
+
+1. 对照带隙基准、低功耗比较器和片上热保护三个方向，阅读感兴趣的学习路线。
+2. 选为首选后核对报名内容。需要修改时使用「修改或重新提交」。
+
+## 使用说明
+
+历史题目从「查看历史招募归档」进入。仅浏览项目时无需提交表单。
+
+</details>
 
 <a name="stars"></a>
 

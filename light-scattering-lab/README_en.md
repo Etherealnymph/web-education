@@ -39,7 +39,7 @@
 
 Compare the field and polar plot for Rayleigh and Mie scattering. Hold particle size constant and vary the wavelength to inspect the cross section.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

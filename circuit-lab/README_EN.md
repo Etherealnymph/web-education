@@ -39,7 +39,7 @@
 
 Run a transient analysis on an RC example. Double the resistance and compare the charging curve with the dashed trace from the previous run.
 
-[Project notes](README.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[Project notes](README_CN.md#reference) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -70,7 +70,7 @@ circuit-lab/
 └─ tests/                  # node:test + browser smoke tests
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 ## Boundaries and notes
 

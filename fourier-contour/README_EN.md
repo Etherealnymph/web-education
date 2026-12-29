@@ -39,7 +39,7 @@
 
 Slow down a multi-contour example and follow the tip of each chain. Try an image with a hole and inspect the extracted outlines.
 
-[Earlier edition](https://etherealnymph.github.io/web-education/fourier-contour/legacy.html) · [Project notes](README.md)
+[Earlier edition](https://etherealnymph.github.io/web-education/fourier-contour/legacy.html) · [Project notes](README_CN.md#reference)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -65,10 +65,10 @@ fourier-contour/
 ├─ docs/                   # screenshot, previews and parameter-format spec
 ├─ tools/                  # helper scripts
 ├─ package.json
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 </details>
 

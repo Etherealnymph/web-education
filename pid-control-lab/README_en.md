@@ -39,7 +39,7 @@
 
 Select PID in the simulator and adjust a single gain. Note the rise, peak and steady-state error before comparing another controller.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

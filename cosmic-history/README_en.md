@@ -39,7 +39,7 @@
 
 Start at the molecular cloud and open the physics notes for each stage. Vary one parameter, then reset to compare the scenes.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

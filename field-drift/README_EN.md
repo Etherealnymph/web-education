@@ -49,7 +49,7 @@
 
 Lock a cross-section and overlay field lines and vectors. Compare both charges at the same initial velocity, then revisit the effect in the physics lab.
 
-[Physics lab](https://etherealnymph.github.io/web-education/field-drift/lab.html) · [Project notes](README.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[Physics lab](https://etherealnymph.github.io/web-education/field-drift/lab.html) · [Project notes](README_EN.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 <details>
 <summary>Detailed guide and project structure</summary>

@@ -41,6 +41,8 @@
 
 </details>
 
+[工程参考（英文）](README_en.md#reference)
+
 <a name="stars"></a>
 
 ## ⭐ Star 趋势与认可

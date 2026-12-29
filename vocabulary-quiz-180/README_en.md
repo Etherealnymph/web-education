@@ -39,7 +39,7 @@
 
 Complete a short set and add uncertain words to the review list. Shuffle the list, then export it to carry your mistakes to another browser.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

@@ -46,7 +46,7 @@
 
 先按专题选题，独立做完再展开解答。放映页按 M 查看目录，也可以下载四份模拟卷离线练习。
 
-[第 28 题](https://etherealnymph.github.io/web-education/math-competition/web/#p028) · [放映快捷键](web/README_cn.md) · [原项目说明](README.md)
+[第 28 题](https://etherealnymph.github.io/web-education/math-competition/web/#p028) · [放映快捷键](web/README_cn.md) · [原项目说明](README_CN.md)
 
 <details>
 <summary>详细说明、操作与工程结构</summary>
@@ -69,13 +69,13 @@
 ```text
 math-competition/
 ├─ web/index.html            # projector entry (230 slides)
-├─ web/README.md             # slide shortcuts and usage
+├─ web/README_cn.md             # slide shortcuts and usage
 ├─ 00_照片时间排序清单.md      # photo timeline
 ├─ 01_题目全集.md              # all 208 problems + solutions
 ├─ 02_大学生数学竞赛复习文档.md  # revision plan
 ├─ docs/                     # mock papers, photos and screenshot
 ├─ _work/                    # rename map and intermediate artefacts
-└─ README.md / README_EN.md / README_CN.md
+└─ README_CN.md / README_EN.md / README_CN.md
 ```
 
 ## 边界与说明

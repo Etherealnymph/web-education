@@ -39,7 +39,27 @@
 
 输入一个研究方向，用职称缩小范围，最多并排比较四份资料。收录内容为快照，招生信息请核对学院最新公告。
 
-[原项目说明](README.md)
+[原项目说明](#reference)
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+[打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/ic-faculty/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
+
+按姓名、研究方向、课程或招生专业查找电子科技大学集成电路科学与工程学院教师。
+
+## 开始使用
+
+1. 输入研究方向，结合职称筛选缩小范围，再展开教师资料。
+2. 把候选教师加入横向对比，一次最多选择 4 位。使用「清空对比」可重新选择。
+
+## 使用说明
+
+资料来自页面收录的快照。联系导师前请核对学院发布的最新招生信息。
+
+</details>
 
 <a name="stars"></a>
 

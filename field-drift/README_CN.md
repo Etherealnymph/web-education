@@ -49,7 +49,7 @@
 
 先固定观察截面，再叠加场线与矢量。保持初速度相同，比较两种电荷的轨迹，到物理实验室复现现象。
 
-[物理实验室](https://etherealnymph.github.io/web-education/field-drift/lab.html) · [原项目说明](README.md) · [芯片工作台](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[物理实验室](https://etherealnymph.github.io/web-education/field-drift/lab.html) · [原项目说明](README_CN.md) · [芯片工作台](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 <details>
 <summary>详细说明、操作与工程结构</summary>

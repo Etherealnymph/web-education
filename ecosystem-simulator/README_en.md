@@ -39,7 +39,7 @@
 
 Record the starting populations in the temperate forest. Change only temperature, watch at 2× speed, then reset and compare the coastal ecosystem.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

@@ -39,7 +39,27 @@
 
 从分子云开始，在各阶段展开物理过程。一次只改一个模拟参数，恢复默认值后比较两次画面。
 
-[原项目说明](README.md)
+[原项目说明](#reference)
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+[打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/cosmic-history/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
+
+沿时间轴观察太阳系的形成过程，结合画面阅读各阶段的物理解释。
+
+## 开始使用
+
+1. 选择一个演化阶段，点「了解物理过程」查看说明。
+2. 在参数模拟区一次只改一项参数，观察画面变化，再用「恢复默认参数」回到起点。
+
+## 使用说明
+
+页面使用在线样式资源，建议联网打开。
+
+</details>
 
 <a name="stars"></a>
 

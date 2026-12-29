@@ -39,7 +39,7 @@
 
 Start a retrospective with one measurement and link it to the lab note. Compare the entries and turn the key variable into a recall card.
 
-[Project notes](README.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[Project notes](README_CN.md#reference) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -70,10 +70,10 @@ silicon-notes/
 ├─ tools/
 ├─ vendor/                 # pinned local SDKs
 ├─ docs/                   # guides + screenshot
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 ## Boundaries and notes
 

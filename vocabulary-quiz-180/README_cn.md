@@ -39,7 +39,27 @@
 
 答完一小组题，把不确定的词加入错题库。随机复习后导出记录，换浏览器时可导入。
 
-[原项目说明](README.md)
+[原项目说明](#reference)
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+[打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/vocabulary-quiz-180/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
+
+按顺序或随机练习英语词汇，可单独整理和复习错题。
+
+## 开始使用
+
+1. 点「开始/刷新」，选择答案后提交。使用上一题、下一题或随机一题切换。
+2. 遇到不熟悉的词可加入错题库。换设备前先导出错题，再从新设备导入。
+
+## 使用说明
+
+清空本次统计前可先查看练习结果。
+
+</details>
 
 <a name="stars"></a>
 

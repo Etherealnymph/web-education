@@ -1,5 +1,5 @@
 import io
-p="web/README.md"; t=io.open(p,encoding="utf-8").read()
+p="web/README_cn.md"; t=io.open(p,encoding="utf-8").read()
 t=t.replace("把 `../01_题目全集.md` 的 208 道题做成**一题一屏**的全屏放映页，可直接当 PPT 用。",
 "把 `../01_题目全集.md` 的 **230 道题**做成**一题一屏**的全屏放映页，可直接当 PPT 用。\n\n> 其中 22 题来自 `../docs/`：4 份模拟卷 PDF（卷一／四／五／六）与「全国赛非数学类·模拟检测卷第三套」的 18 张长图；\n> 目录页（`M`）里这些都带「模拟卷」标识。")
 t=t.replace("| `O` | 题目总览（可按题号、关键字筛选，点卡片跳转） |",

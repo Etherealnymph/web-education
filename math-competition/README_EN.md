@@ -46,7 +46,7 @@
 
 Choose a topic and solve one problem before revealing the solution. Press M in the viewer for the index or download the four practice papers.
 
-[Problem 28](https://etherealnymph.github.io/web-education/math-competition/web/#p028) · [Presenter shortcuts](web/README_en.md) · [Project notes](README.md)
+[Problem 28](https://etherealnymph.github.io/web-education/math-competition/web/#p028) · [Presenter shortcuts](web/README_en.md) · [Project notes](README_EN.md)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -69,13 +69,13 @@ Everything here came from 295 photos of 22 lectures, de-duplicated into 208 prob
 ```text
 math-competition/
 ├─ web/index.html            # projector entry (230 slides)
-├─ web/README.md             # slide shortcuts and usage
+├─ web/README_en.md             # slide shortcuts and usage
 ├─ 00_照片时间排序清单.md      # photo timeline
 ├─ 01_题目全集.md              # all 208 problems + solutions
 ├─ 02_大学生数学竞赛复习文档.md  # revision plan
 ├─ docs/                     # mock papers, photos and screenshot
 ├─ _work/                    # rename map and intermediate artefacts
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
 ## Boundaries and notes

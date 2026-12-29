@@ -39,7 +39,7 @@
 
 Choose an NPN BJT and note the directions of electron and hole motion. Change the bias and compare the region label with the formula parameters.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

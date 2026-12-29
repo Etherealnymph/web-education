@@ -43,6 +43,8 @@
 
 </details>
 
+[Detailed project notes (Chinese)](README_cn.md#reference)
+
 <a name="stars"></a>
 
 ## ⭐ Star history & acknowledgements

@@ -46,7 +46,7 @@
 
 Press F for full screen, G to jump and T for notes and photos. Append #p028 to share problem 28.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

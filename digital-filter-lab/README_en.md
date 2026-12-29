@@ -39,7 +39,7 @@
 
 Use the simulated input and record the bypass trace. Switch to FIR or IIR, move the cutoff and pause to compare the passband and stopband.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

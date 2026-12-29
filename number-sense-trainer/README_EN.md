@@ -39,7 +39,7 @@
 
 Try reconstructing an expression without a timer. Solve it a second way before taking the daily challenge. Progress stays in this browser.
 
-[Project notes](README.md)
+[Project notes](README_EN.md)
 
 <details>
 <summary>Detailed guide and project structure</summary>

@@ -39,7 +39,7 @@
 
 Set CH1 to SINE and CH2 to SQUARE. Press AUTO, freeze the traces and measure a period. Open WaveScope to inspect peaks beyond the fundamental.
 
-[WaveScope FFT](https://etherealnymph.github.io/web-education/ds-2000/fft.html) · [Project notes](README.md)
+[WaveScope FFT](https://etherealnymph.github.io/web-education/ds-2000/fft.html) · [Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

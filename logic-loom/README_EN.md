@@ -39,7 +39,7 @@
 
 Wire a NAND gate as an inverter and check the outputs for both inputs. Save the tested module for reuse as you work toward a half adder.
 
-[Project notes](README.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[Project notes](README_CN.md#reference) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -72,7 +72,7 @@ logic-loom/
 └─ package.json
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 ## Boundaries and notes
 

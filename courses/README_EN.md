@@ -39,7 +39,7 @@
 
 Choose a subject and follow a term into a related experiment. Resume from the course page later. Creating courses and uploading slides require the local server.
 
-[Project notes](README.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[Project notes](README_CN.md#reference) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 Run from this project directory
 

@@ -39,7 +39,27 @@
 
 选温带森林，记下初始种群。只改变温度，用 2 倍速看曲线，再重置对照近海生态。
 
-[原项目说明](README.md)
+[原项目说明](#reference)
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+[打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/ecosystem-simulator/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
+
+在温带森林、近海生态和热带草原之间切换，观察食物网与种群变化。
+
+## 开始使用
+
+1. 选择一个场景，先记录默认温度、降水量、资源量和总种群。
+2. 只改变一项环境因子，切换 2× 或 4×，对照种群曲线和食物网。重置后再试其他条件。
+
+## 使用说明
+
+滚轮可缩放场景，拖动可旋转视角。页面从网络加载图表等资源。
+
+</details>
 
 <a name="stars"></a>
 

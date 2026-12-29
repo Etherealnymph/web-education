@@ -39,7 +39,7 @@
 
 Switch between pure differential and common mode. Follow the arrows on both wires, then change the load and compare the same filter.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

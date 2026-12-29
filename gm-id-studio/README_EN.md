@@ -39,7 +39,7 @@
 
 Choose a point on the VGS sweep and note gm/Id. Hold it fixed while comparing gm·ro across channel lengths.
 
-[Project notes](README.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[Project notes](README_CN.md#reference) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -69,10 +69,10 @@ gm-id-studio/
 ├─ preview.jpg
 ├─ docs/screenshot.jpg
 ├─ Start-GM-ID-Studio.bat    # Windows launcher
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 ## Boundaries and notes
 

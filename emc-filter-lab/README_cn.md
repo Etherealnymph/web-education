@@ -39,7 +39,27 @@
 
 在纯差模与纯共模之间切换，观察两根导线上的箭头。到仿真区更换负载，比较同一滤波器的表现。
 
-[原项目说明](README.md)
+[原项目说明](#reference)
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+[打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/emc-filter-lab/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
+
+利用电流路径动画和滤波器仿真区分共模、差模干扰。
+
+## 开始使用
+
+1. 依次选择「纯差模」「纯共模」「混合信号」，比较两条导线上电流的方向和回流路径。
+2. 在仿真实验台切换轻载、标准和恶劣条件，观察结果后点「重置」。
+
+## 使用说明
+
+页面包含器件作用讲解。需要对照概念时，可查看「四员大将」一节。
+
+</details>
 
 <a name="stars"></a>
 

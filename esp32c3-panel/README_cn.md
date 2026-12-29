@@ -39,7 +39,27 @@
 
 切换三色灯，再观察 GPIO 2、3、4 的面板状态。把短文本转为莫尔斯码并反向核对。操作只在模拟设备上生效。
 
-[原项目说明](README.md)
+[原项目说明](#reference)
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+[打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/esp32c3-panel/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
+
+浏览器中的 ESP32C3 交互演示，包含灯光、GPIO、莫尔斯码和设备连接界面。
+
+## 开始使用
+
+1. 在面板中切换红、绿、蓝三种灯光，观察状态，再试试 GPIO 2、3、4。
+2. 打开莫尔斯码工具，先把短文本转换成电码，再反向转换核对结果。
+
+## 使用说明
+
+页面使用模拟设备状态和地址。界面中的连接与读写操作不会向实体开发板发送指令。
+
+</details>
 
 <a name="stars"></a>
 

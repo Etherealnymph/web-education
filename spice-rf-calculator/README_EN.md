@@ -39,7 +39,7 @@
 
 Set geometry and temperature, then record the default corner. Switch only the process corner and compare the operating point and small-signal values.
 
-[Project notes](README.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[Project notes](README_EN.md) · [Chip workbench](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 <details>
 <summary>Detailed guide and project structure</summary>

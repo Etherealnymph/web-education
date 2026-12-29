@@ -39,7 +39,7 @@
 
 选一门课程，从术语进入相应实验。返回后从上次进度继续。新建课程和上传课件需要本地课程服务。
 
-[原项目说明](README.md) · [芯片工作台](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[原项目说明](#reference) · [芯片工作台](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 在工程目录中运行
 
@@ -95,6 +95,23 @@ python serve.py --port 8123
 | **半导体与模拟集成电路** | 把器件物理、模型和模拟电路的设计指标联系起来。 | [中文](semiconductor/README_cn.md) · [EN](semiconductor/README_en.md) | [打开](https://etherealnymph.github.io/web-education/courses/semiconductor/index.html) |
 | **信号、测量与控制** | 在时域和频域读波形，用实验观察反馈系统。 | [中文](signals/README_cn.md) · [EN](signals/README_en.md) | [打开](https://etherealnymph.github.io/web-education/courses/signals/index.html) |
 | **单课程阅读页** | 通过课程中心选择课程，查看该课的术语和课件。 | [中文](guides/course/README_cn.md) · [EN](guides/course/README_en.md) | [打开](https://etherealnymph.github.io/web-education/courses/index.html) |
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+从七个学科进入课程、题库和实验。要新建课程、上传课件或编辑术语，请在仓库根目录启动本地服务。
+
+Explore seven subject areas, review exercises and reopen saved experiments. To add courses, upload slides or edit terminology, start the local server from the repository root.
+
+```bash
+python courses/serve.py
+```
+
+[本地课程中心 / Local course center](http://127.0.0.1:8123/courses/) · [网页源码 / Page source](index.html) · [本地服务 / Server](serve.py) · [课件清单 / Catalog](materials/catalog.json)
+
+</details>
 
 <a name="stars"></a>
 

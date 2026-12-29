@@ -39,7 +39,7 @@
 
 Look up the same term in both languages. Narrow by field and part of speech, compare related words and listen to the two pronunciations.
 
-[Project notes](README.md)
+[Project notes](README_EN.md)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -66,7 +66,7 @@ bilingual-dictionary/
 ├─ data-validator.js                      # entry-schema validation
 ├─ smoke-test.js                          # Node smoke test
 ├─ docs/                                  # notes + screenshot
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
 ## Boundaries and notes

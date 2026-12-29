@@ -39,7 +39,7 @@
 
 Toggle the RGB lights and inspect GPIO 2, 3 and 4. Encode a short phrase in Morse and decode it again. The controls only affect the simulated board.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

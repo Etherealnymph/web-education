@@ -39,7 +39,27 @@
 
 从瑞利散射切到米氏散射，对照光场与极坐标图。固定粒径，只改变波长，观察散射截面。
 
-[原项目说明](README.md)
+[原项目说明](#reference)
+
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+[打开项目](index.html) · [在线访问](https://etherealnymph.github.io/web-education/light-scattering-lab/) · [返回观澜](https://etherealnymph.github.io/web-projects/index.html)
+
+对比瑞利散射、米氏散射和几何光学条件下的光场分布。
+
+## 开始使用
+
+1. 点击「开始探索」，选定散射类型，调节粒子尺寸并观察二维光场与极坐标图。
+2. 保持粒子尺寸不变，改变入射波长，对照散射截面曲线。
+
+## 使用说明
+
+「为什么天空是蓝色的」和「生活中的散射现象」提供了对应的观察案例。
+
+</details>
 
 <a name="stars"></a>
 

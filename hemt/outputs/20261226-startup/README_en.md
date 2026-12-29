@@ -32,6 +32,8 @@
 
 [Source folder](https://github.com/Etherealnymph/web-education/tree/main/hemt/outputs/20261226-startup)
 
+[Detailed project notes (Chinese)](README_cn.md#reference)
+
 <a name="stars"></a>
 
 ## ⭐ Star history & acknowledgements

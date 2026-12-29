@@ -39,7 +39,7 @@
 
 选定器件尺寸和温度，记录默认工艺角的结果。只切换工艺角，对照工作点和小信号参数。
 
-[原项目说明](README.md) · [芯片工作台](https://etherealnymph.github.io/web-projects/portal/workbench.html)
+[原项目说明](README_CN.md) · [芯片工作台](https://etherealnymph.github.io/web-projects/portal/workbench.html)
 
 <details>
 <summary>详细说明、操作与工程结构</summary>

@@ -39,7 +39,7 @@
 
 用中英文分别检索同一个术语，按领域和词性筛选。对照相关词，再听英美两种发音。
 
-[原项目说明](README.md)
+[原项目说明](README_CN.md)
 
 <details>
 <summary>详细说明、操作与工程结构</summary>
@@ -66,7 +66,7 @@ bilingual-dictionary/
 ├─ data-validator.js                      # entry-schema validation
 ├─ smoke-test.js                          # Node smoke test
 ├─ docs/                                  # notes + screenshot
-└─ README.md / README_EN.md / README_CN.md
+└─ README_CN.md / README_EN.md / README_CN.md
 ```
 
 ## 边界与说明
