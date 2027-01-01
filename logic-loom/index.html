@@ -1,6 +1,35 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102626"><meta name="description" content="从第一根导线到一颗真正运行程序的 CPU。在逻辑织机中连接逻辑门、验证电路、封装芯片，搭建你的数字世界。"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ink%22%20gradientUnits%3D%22userSpaceOnUse%22%20x2%3D%22108.91089%22%20y2%3D%2289.10891%22%3E%3Cstop%20stop-color%3D%22%23009AE4%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%236C78D2%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239F50A3%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22url%28%23ink%29%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M21%2021L79%2079M21%2079L79%2021M11%2021a10%2010%200%201%200%2020%200a10%2010%200%201%200-20%200M11%2079a10%2010%200%201%200%2020%200a10%2010%200%201%200-20%200M69%2021a10%2010%200%201%200%2020%200a10%2010%200%201%200-20%200M69%2079a10%2010%200%201%200%2020%200a10%2010%200%201%200-20%200%22/%3E%3C/svg%3E"><title>逻辑织机 · Logic Loom</title><link rel="stylesheet" href="style.css"><script defer src="../courses/glossary.js" data-course="computing"></script>
+<script data-game-controls>
+// Prevent long-press text handles and image callouts on gameplay controls.
+// Keep editable regions, explicit dragging and game-specific handlers intact.
+(() => {
+  const targets = 'button,summary,canvas,a[role],a.btn,label,[role="button"],[role="tab"],[role="switch"],[role="slider"],' +
+    'input[type="button"],input[type="submit"],input[type="reset"],input[type="image"],input[type="range"],' +
+    '[data-action],[data-key]:not(article),[data-dir],[data-hold],[data-move],[onclick],' +
+    '.btn,.touch-btn,.joystick,.dpad,.stick,.pad,#pad,#stick,#joystick';
+  const controls = ':is(' + targets + '):not(html,body)';
+  const editable = 'input:not([type="button"],[type="submit"],[type="reset"],[type="image"],[type="range"]),' +
+    'textarea,select,[contenteditable]:not([contenteditable="false"]),[data-allow-selection]';
+  const style = document.createElement('style');
+  style.textContent =
+    controls + ',' + controls + ' *{' +
+    '-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}' +
+    controls + ' :is(img,svg):not([draggable="true"]){-webkit-user-drag:none}' +
+    controls + ':is(' + editable + '),' + controls + ' :is(' + editable + '),' + controls + ' :is(' + editable + ') *{' +
+    '-webkit-touch-callout:default!important;-webkit-user-select:text!important;user-select:text!important}';
+  document.head.appendChild(style);
+  function guard(event) {
+    const target = event.target.nodeType === 1 ? event.target : event.target.parentElement;
+    if (!target || target.closest(editable) || !target.closest(controls)) return;
+    if (event.type === 'dragstart' && target.closest('[draggable="true"]')) return;
+    if (event.cancelable) event.preventDefault();
+  }
+  for (const type of ['selectstart', 'contextmenu', 'dragstart'])
+    document.addEventListener(type, guard, true);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#workspace">跳至电路工作台</a>
