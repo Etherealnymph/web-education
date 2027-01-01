@@ -100,6 +100,9 @@
     if(value)$('#resumeBtn').focus({preventScroll:true});
   }
   function banner(title,headline,note,index,length,seconds,score,streak){
+    $('.vista').classList.remove('physics-scene');
+    $('#physicsArt').hidden=true;
+    $('#physicsArt').replaceChildren();
     $('#qProgress').textContent=length?'第 '+index+' / '+length+' 题':title;
     $('#steps').innerHTML=Array.from({length},(_,i)=>'<i class="'+(i+1<index?'past':i+1===index?'current':'')+'"></i>').join('');
     $('#qTier').textContent=title;
@@ -127,6 +130,7 @@
   }
   function validQuestion(q){
     if(!q || typeof q!=='object')return false;
+    if(q.kind==='physics')return !!window.Physics.get(q);
     if(q.kind==='cards')return typeof q.answer==='string' && Array.isArray(q.values) &&
       q.values.length===4 && q.values.every(n=>Number.isInteger(n)&&n>0&&n<=13);
     if(typeof q.expr!=='string')return false;
@@ -138,6 +142,15 @@
       q.options.length<=4 && q.options.every(x=>typeof x==='string') && q.options.includes(q.answer);
   }
   function normalize(){
+    const book=profile.physics||{};
+    profile.physics={};
+    for(const {id,variants} of window.Physics.catalog){
+      const item=book[id];
+      if(item&&Number.isSafeInteger(item.plays)&&item.plays>=1&&Number.isInteger(item.best)&&
+        item.best>=0&&item.best<=100&&Number.isInteger(item.last)&&variants[item.last]){
+        profile.physics[id]={plays:item.plays,best:item.best,last:item.last,hit:item.hit===true,predicted:item.predicted===true};
+      }
+    }
     profile.mistakes=Array.isArray(profile.mistakes)?profile.mistakes.filter(validQuestion).slice(0,60):[];
     profile.stars=Array.isArray(profile.stars)?Array.from(profile.stars.slice(0,12),n=>Number.isInteger(n)&&n>=0&&n<=3?n:0):[];
     if(!profile.modes||typeof profile.modes!=='object')profile.modes={};
@@ -708,14 +721,18 @@
     list.innerHTML = logs.slice(0, 60).map(function (e) {
       var okCls = e.ok ? 'ok' : 'no';
       var title = e.ok ? '✓ 答对' : (e.revealed ? '✗ 看了答案' : '✗ 未解出');
+      const scene=window.Physics.get(e.question);
+      if(scene) title=e.revealed?'看了答案':e.ok?'✓ 命中':'未命中';
+      const review=scene?'<details class="phy-log"><summary>回看题目和解法</summary><p>'+
+        esc(scene.body+(scene.alt?' '+scene.alt:''))+'</p><p>'+esc(scene.why)+'</p></details>':'';
       return '<div class="log-item ' + okCls + '">' +
         '<div class="top"><span class="expr">' + esc(e.shown || '') + '</span><span>' + title + (e.score ? ' +' + Number(e.score) : '') + '</span></div>' +
-        '<div class="expr">' + esc(e.target || '') + '</div>' +
+        '<div class="expr">' + (scene?'参考 ':'') + esc(e.target || '') + '</div>' +
         '<div class="meta">' + esc(e.tierName || '') + ' · 你的答案 ' + esc(e.userExpr || '—') +
         ' · ' + (e.seconds ? Number(e.seconds).toFixed(1) + 's' : '—') +
         (e.wrongs ? ' · 错 ' + Number(e.wrongs) + ' 次' : '') +
         (e.hints && e.hints.length ? ' · 提示 ' + Number(e.hints.length) + ' 次' : '') +
-        ' · ' + dateText(e.ts) + '</div></div>';
+        ' · ' + dateText(e.ts) + '</div>' + review + '</div>';
     }).join('');
   }
 
@@ -753,6 +770,7 @@
   /* ---------------- 模式切换 ---------------- */
   function setMode(mode, action) {
     if(manualPause)pause(false);
+    const previous=S.mode;
     if(action==='daily'||action==='review')mode=action;
     syncClock(mode);
     $('#dailyBtn').setAttribute('aria-pressed',String(mode==='daily'));
@@ -770,6 +788,10 @@
       else classicHeader();
     }else if(basic) window.MiniGames.enter(mode);
     else window.Arcade.enter(mode,action);
+    $('#sideTabs [data-tab="atlas"]').hidden=mode!=='physics';
+    $('#sideTabs [data-tab="hint"]').hidden=mode==='physics';
+    if(mode==='physics'&&previous!==mode)switchTab('atlas');
+    if(mode!=='physics'&&$('#tab-atlas').classList.contains('active'))switchTab('calc');
     if(mode!=='classic'&& $('#tab-hint').classList.contains('active'))switchTab('calc');
     $('#sideTabs [data-tab="hint"]').disabled=mode!=='classic';
     runCalc();
@@ -797,7 +819,10 @@
         ['第一步','答对第一题',profile.solved>0],['小步快跑','单局连续答对 5 题',profile.bestStreak>=5],
         ['多面手','在 5 种训练中得分',Object.keys(profile.modes).length>=5],['登山家','通过 6 道山径关卡',profile.stars.filter(Boolean).length>=6],
         ['再来一次','重练并解决一道错题',profile.recovered>0],['每日一练','完成一次每日挑战',!!profile.daily],
-        ['满天星','山径闯关收集 36 颗星',profile.stars.reduce((a,b)=>a+b,0)>=36],['万分俱乐部','累计总分达到 10000',S.totalScore>=10000]
+        ['满天星','山径闯关收集 36 颗星',profile.stars.reduce((a,b)=>a+b,0)>=36],['万分俱乐部','累计总分达到 10000',S.totalScore>=10000],
+        ['火眼金睛','5 道不同的物理题拿到至少 95 分',Object.values(profile.physics).filter(item=>item.best>=95).length>=5],
+        ['举一反三','猜对 5 道不同物理题的追问',Object.values(profile.physics).filter(item=>item.predicted).length>=5],
+        ['万物有数','物理直觉的 8 个主题都命中过',new Set(window.Physics.catalog.filter(q=>profile.physics[q.id]?.hit).map(q=>q.topic)).size===8]
       ];
   }
   let previousAwards;
@@ -805,11 +830,11 @@
     const current=awards().filter(a=>a[2]).map(a=>a[0]);
     const unlocked=reset?[]:current.filter(name=>!previousAwards.has(name));
     previousAwards=new Set(current);
-    $('#awardsBtn').title='成就手册 · '+current.length+' / 8';
+    $('#awardsBtn').title='成就手册 · '+current.length+' / '+awards().length;
     if(unlocked.length)toast('★　解锁成就　'+unlocked.join(' · '),'earned');
   }
   function showQuestion(){
-    if(matchMedia('(max-width:1000px)').matches && $('.vista').getBoundingClientRect().top<0)
+    if((matchMedia('(max-width:1000px)').matches||$('.physics-scene')) && $('.vista').getBoundingClientRect().top<0)
       $('.vista').scrollIntoView({block:'start'});
   }
   function bindCamp(){
@@ -990,6 +1015,10 @@
     });
 
     setMode('classic');
+    if(location.hash==='#physics')setMode('physics');
+    window.addEventListener('hashchange',()=>{
+      if(location.hash==='#physics'&&S.mode!=='physics')setMode('physics');
+    });
   }
 
   // 供小游戏模块复用

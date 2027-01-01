@@ -1,0 +1,232 @@
+/* 物理直觉沿用营地配色。题图与题干占据同一块主舞台。 */
+.brand>svg{width:48px;height:48px;flex:none}
+.modes button{padding-inline:clamp(8px,1.04vw,14px)}
+.physics-scene{--sky:#124f55;--edge:#163f4c;--halo:#297d75}
+.physics-scene[data-topic=fields],.physics-scene[data-topic=waves]{--sky:#114855;--edge:#153650;--halo:#206b83}
+.physics-scene[data-topic=space],.physics-scene[data-topic=micro]{--sky:#183b56;--edge:#1b284a;--halo:#465579}
+.physics-scene .landscape{opacity:.16;filter:none}
+.physics-scene:before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 79% 61%,var(--halo),transparent 63%),linear-gradient(125deg,var(--sky),var(--edge))}
+.physics-scene .horizon{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(230px,1fr);padding:18px 26px 22px;gap:10px 12px;align-items:center;grid-template-rows:auto 1fr}
+.physics-scene .quest-head{grid-column:1/-1}
+.physics-scene .peak{align-items:flex-start;text-align:left;padding:12px 0 20px 8px;gap:12px}
+.physics-scene #qTier{font-size:14px;color:#ffe29d}
+.physics-scene #qTarget.target{font-size:clamp(24px,2.3vw,34px);font-weight:750;line-height:1.33;text-wrap:balance;letter-spacing:.01em}
+.physics-scene #qNote{font-size:16px;line-height:1.78;letter-spacing:.018em;color:#f3fcf6;text-wrap:pretty}
+#physicsArt{position:relative}
+#physicsArt>svg{display:block;width:100%;margin:auto;max-height:205px;overflow:visible}
+.phy-zoom{position:absolute;inset:0;width:100%;cursor:zoom-in;border-radius:12px}
+.phy-zoom .ic{position:absolute;right:0;top:0;width:29px;height:29px;padding:5px;border-radius:8px;background:#05293755;color:#e5fff8}
+.phy-zoom:hover .ic,.phy-zoom:focus-visible .ic{background:#092b37;color:white}
+#physicsZoom{width:min(800px,96vw)}
+#zoomArt{background:radial-gradient(ellipse at 50% 60%,#216866,#103a4c);border-radius:14px;padding:10px}
+#zoomArt svg{width:100%;display:block;max-height:64vh}
+#zoomPrompt{font-size:16px;line-height:1.75}
+.phy-guides{animation:fade .35s ease-out}
+.phy-form,.phy-result,.phy-summary{--secondary:#506a63;overflow-wrap:anywhere}
+[data-theme=dark] :is(.phy-form,.phy-result,.phy-summary){--secondary:var(--muted)}
+.phy-tools,.phy-entry,.phy-scale-head,.phy-lead,.phy-lab,.phy-factors,.phy-book-head,.atlas-tools,.version-block{display:flex;align-items:center;gap:11px}
+.phy-tools{flex-wrap:wrap;margin-bottom:18px;gap:9px}
+.phy-tools .plain{min-height:40px;font-size:14px;padding:7px 11px}
+.phy-tools .phy-book{color:var(--accent)}
+.phy-tools .phy-hint{margin-left:auto;background:var(--peach);color:var(--warm)}
+.phy-reveal{color:var(--secondary)}
+.phy-form select,.phy-summary select,.atlas-tools select{background:var(--key);color:var(--text);border-radius:10px;border:1px solid var(--line-strong);padding:9px 12px;min-height:42px;font-size:14px;cursor:pointer;font-weight:600}
+select.phy-route{color:var(--accent);background:var(--tint);border-color:transparent}
+.phy-form .phy-clue{padding:12px 15px;margin-bottom:15px;border-radius:10px;background:var(--peach);color:var(--warm);font-size:14px}
+.phy-entry{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+.phy-entry #phyInput,.phy-entry #phyUnit,.phy-entry .btn{height:52px}
+#phyInput{font:600 21px var(--mono)}
+#phyInput::placeholder{font:14px "Microsoft YaHei",sans-serif}
+#phyUnit{min-width:106px;font-size:17px;font-family:var(--mono)}
+#phySubmit{padding-inline:26px;font-size:16px}
+#phyReadout{margin:9px 0 16px;font-size:13px;min-height:20px;color:var(--secondary);font-variant-numeric:tabular-nums}
+#phyReadout.phy-error{color:var(--bad);font-weight:600}
+.phy-scale{padding:12px 16px 17px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.phy-scale-head b{font-size:14px;color:var(--accent);margin-right:auto}
+.phy-scale-head button{min-width:66px;font:600 14px var(--mono)}
+#phyScientific{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;margin-top:10px}
+#phyFactor{font:600 15px var(--mono);overflow-wrap:anywhere}
+#phyExponent{width:68px;padding:6px 4px;font-size:16px;text-align:center}
+#phySign,#phyDone{min-height:38px;min-width:38px;padding:5px 8px}
+#phySign{font-size:19px}
+#phyPower[aria-expanded=true]{background:var(--tint);color:var(--accent)}
+.phy-ruler{position:relative;padding:0 13px 19px;margin-top:10px}
+#phyRange{height:31px;margin:0;width:100%;cursor:pointer;position:relative;background:none;appearance:none;display:block;z-index:1;touch-action:pan-y}
+#phyRange::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:var(--line-strong)}
+#phyRange::-moz-range-track{height:5px;border-radius:8px;background:var(--line-strong)}
+#phyRange::-webkit-slider-thumb{appearance:none;background:var(--accent);width:20px;height:20px;border:3px solid var(--key);box-shadow:0 1px 6px #174d4650;margin-top:-7.5px;border-radius:50%}
+#phyRange::-moz-range-thumb{background:var(--accent);width:15px;height:15px;border:3px solid var(--key);box-shadow:0 1px 6px #174d4650;border-radius:50%}
+#phyRange.empty::-webkit-slider-thumb{background:var(--key);border-color:var(--accent)}
+#phyRange.empty::-moz-range-thumb{background:var(--key);border-color:var(--accent)}
+.phy-ticks{position:absolute;left:23px;right:23px;top:2px;height:26px;pointer-events:none;color:var(--secondary);border-right:1px solid var(--line-strong);background:repeating-linear-gradient(to right,var(--line-strong) 0 1px,transparent 1px calc(100% / var(--divisions))),repeating-linear-gradient(to right,var(--line-strong) 0 1px,transparent 1px calc(100% / (var(--divisions)*5))) center/100% 12px no-repeat}
+.phy-ticks span,.phy-meter span{position:absolute;transform:translateX(-50%);top:100%;white-space:nowrap;font:600 13px/22px var(--mono)}
+.phy-rule,.phy-summary .muted,.phy-result .muted{color:var(--secondary)}
+.phy-rule{margin-top:15px;font-size:13px}
+.phy-result{animation:fade .23s ease-out;scroll-margin-block:12px}
+.phy-lead{gap:15px;scroll-margin-top:14px}
+.phy-points{position:relative;width:76px;height:76px;border-radius:50%;background:conic-gradient(currentColor var(--points),var(--line) 0);display:flex;align-items:center;justify-content:center;flex:none;isolation:isolate;color:var(--warm)}
+.phy-points:before{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--card);z-index:-1}
+.phy-points strong{font:700 26px var(--mono)}
+.phy-points span{font-size:12px;margin:7px 0 0 2px}
+.phy-lead h3{font-size:20px}
+.phy-lead p{margin-top:4px;color:var(--secondary)}
+.phy-next{margin-left:auto;min-height:46px;min-width:120px;font-size:16px;flex:none}
+.phy-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 12px}
+.phy-values>div{border-radius:12px;padding:11px 16px;background:var(--paper);display:grid;gap:3px;align-content:start;font-size:13px}
+.phy-values>div+div{background:var(--tint);color:var(--accent)}
+.phy-values strong{font:700 clamp(18px,1.65vw,24px)/1.4 var(--mono)}
+.phy-meter{position:relative;margin:24px 33px 42px;background:var(--line-strong);height:6px;border-radius:6px;color:var(--secondary)}
+.phy-meter .phy-hit-zone{position:absolute;background:var(--ok);border-radius:6px;left:50%;transform:translateX(-50%);height:100%}
+.phy-meter:before{content:'';position:absolute;left:50%;height:17px;width:2px;background:var(--accent);transform:translate(-1px,-6px)}
+.phy-meter span{top:12px;font-size:12px;font-family:inherit}
+.phy-pin{position:absolute;background:var(--warm);width:18px;height:18px;border-radius:50%;transform:translate(-50%,-6px);box-shadow:0 0 0 3px var(--card);color:var(--card);font:700 18px/16px var(--mono);text-align:center}
+.phy-why{font-size:15px;line-height:1.8}
+.phy-why b{color:var(--accent);margin-right:12px}
+.phy-why a{color:var(--accent);margin-left:9px;font-size:13px;text-underline-offset:3px;display:inline-block}
+.phy-lab{flex-wrap:wrap;margin-top:17px;padding-top:15px;border-top:1px dashed var(--line-strong);font-size:13px}
+.phy-lab>span{font-weight:650}
+.phy-factors{gap:4px}
+.phy-factors button{border:1px solid var(--line-strong);border-radius:8px;font:600 14px var(--mono);padding:8px;min-width:43px}
+.phy-factors button[aria-pressed=true],.phy-factors button:hover{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+.phy-lab output{font-weight:700;color:var(--accent);margin-left:auto;font-variant-numeric:tabular-nums}
+.phy-lab p,.phy-follow{width:100%;font-size:14px;line-height:1.75}
+.phy-ask{color:var(--warm);border-color:transparent;background:var(--peach);min-height:38px}
+.phy-options{display:flex;flex-wrap:wrap;gap:8px;margin-block:9px}
+.phy-options button{font-family:var(--mono);flex:1 1 auto;min-height:44px}
+.phy-graph{width:100%;border-spacing:0 2px;text-align:left;font-variant-numeric:tabular-nums;animation:fade .22s ease-out}
+.phy-graph caption{font-size:14px;text-align:left;line-height:1.65;margin:2px 0 7px}
+.phy-graph th{color:var(--secondary);font-weight:500;font-size:12px}
+.phy-graph :is(th,td){padding:5px 9px}
+.phy-graph tr>:first-child{border-radius:7px 0 0 7px;width:24%}
+.phy-graph tr>:last-child{border-radius:0 7px 7px 0;text-align:right;width:28%}
+.phy-graph .selected{background:var(--tint);font-weight:700;color:var(--accent)}
+.phy-graph i{display:block;height:9px;border-radius:0 5px 5px 0;background:var(--line-strong)}
+.phy-graph .selected i{background:var(--accent)}
+.phy-graph tbody td:first-child{white-space:nowrap}
+.phy-log{margin-top:6px;line-height:1.7}
+.phy-log summary{cursor:pointer;color:var(--accent);font-weight:600;padding-block:4px}
+.phy-log p+p{margin-top:5px}
+.phy-summary details{border-top:1px solid var(--line);padding:10px 3px}
+.phy-summary summary{font-weight:600;cursor:pointer;padding:4px 0;display:flex;align-items:center;gap:9px}
+.phy-summary summary:before{content:'▸';color:var(--muted)}
+.phy-summary details[open] summary:before{transform:rotate(90deg)}
+.phy-summary summary span+span{margin-left:auto;white-space:nowrap}
+.phy-summary p{line-height:1.8;margin-bottom:6px}
+.phy-review{margin:6px 0 8px;color:var(--accent)}
+.hit{color:var(--ok)}.shining{color:var(--warm)}
+.phy-book-head{justify-content:space-between;margin:3px 0 10px}
+.phy-book-head b{font-size:16px}
+.phy-book-head .shining{font-weight:600;font-size:13px}
+.phy-topic{display:grid;grid-template-columns:auto 1fr 54px;align-items:center;width:100%;min-height:42px;gap:12px;padding:0 5px;font-size:14px;font-weight:600;border-radius:8px}
+.phy-topic:hover,.atlas-entry:hover{background:var(--tint)}
+.phy-topic span:last-child{font:13px var(--mono);text-align:right}
+.phy-track{background:var(--line);border-radius:5px;height:6px}
+.phy-track i{display:block;background:var(--accent);height:100%;border-radius:inherit}
+#tab-atlas .btn{margin:8px 0 10px;width:100%;color:var(--accent)}
+#tab-atlas p{font-size:12px}
+#physicsAtlas{width:min(600px,95vw);padding-bottom:12px}
+#physicsAtlas .sheet-head{margin-bottom:6px}
+#atlasIntro{color:var(--muted);font-size:13px}
+.atlas-tools{margin:16px 0 12px}
+#atlasSearch{flex:1;font-size:15px}
+#atlasList{overflow:auto;max-height:min(60vh,550px);overscroll-behavior:contain;padding:0 6px 9px}
+#atlasList h3{font-size:14px;margin:12px 0 5px;color:var(--accent)}
+.atlas-entry{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:45px;gap:10px;text-align:left;border-top:1px solid var(--line);padding:8px}
+.atlas-entry span:last-child{white-space:nowrap;font-size:13px;font-weight:650}
+.version-block{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;justify-content:space-between;line-height:2}
+#updateStatus:not(:empty),#updateLink{margin-top:8px}
+#updateLink{text-decoration:none}
+body:is([data-mode=physics],[data-mode=review]) #toast.earned{bottom:auto;top:12px;top:max(12px,env(safe-area-inset-top))}
+@media(max-width:1180px){
+  .modes button{padding-inline:7px}
+  .physics-scene .horizon{padding:14px 20px 18px}
+  .physics-scene #qNote{font-size:15px}
+  .physics-scene .peak{padding-left:0}
+}
+@media(max-width:1000px){
+  .modes button{padding-inline:4px}
+  .phy-topic{min-height:44px}
+}
+@media(max-width:850px){
+  .modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .modes button{padding:5px 1px}
+}
+@media(max-width:700px){
+  .brand>svg{width:36px;height:36px}
+  .modes{margin:10px 0}
+  .modes .ic{display:block}
+  .modes button{min-height:34px;font-size:13px;gap:5px}
+  .physics-scene .horizon{padding:11px 15px 18px;gap:5px 8px}
+  .physics-scene .peak{padding:6px 0;gap:7px}
+  .physics-scene #qTier{font-size:12px;letter-spacing:.05em}
+  .physics-scene #qTarget.target{font-size:23px}
+  .physics-scene #qNote{max-width:none;font-size:14px;line-height:1.6}
+  .phy-tools,.phy-scale-head,.atlas-tools{gap:6px}
+  .phy-tools{margin-bottom:10px}
+  .phy-tools .plain{font-size:13px;padding:5px 7px}
+  .phy-tools .phy-route,.atlas-tools select{font-size:13px;padding:6px}
+  .phy-entry{gap:7px}
+  #phyInput{font-size:18px;padding:9px}
+  #phySubmit,#phyUnit{font-size:15px;padding-inline:9px}
+  #phyUnit{min-width:75px}
+  .phy-entry :is(#phyInput,#phyUnit,#phySubmit){height:46px}
+  .phy-scale{padding:8px 10px 12px}
+  #phyReadout{font-size:12px;margin:7px 0 9px}
+  .phy-rule{font-size:12px;margin-top:10px}
+  .phy-scale-head button{padding:7px;min-width:53px;min-height:38px}
+  .phy-scale-head b{font-size:13px}
+  .phy-ruler{margin-top:4px}
+  .phy-lead{gap:10px}
+  .phy-lead h3{font-size:16px}
+  .phy-lead p{font-size:12px}
+  .phy-next{font-size:14px;min-width:0;padding:7px 12px;gap:4px}
+  .phy-points{width:60px;height:60px}
+  .phy-points strong{font-size:20px}
+  .phy-points:before{inset:4px}
+  .phy-points span{font-size:10px}
+  .phy-values{gap:8px;margin-top:14px}
+  .phy-values>div{padding:9px}
+  .phy-values strong{font-size:17px}
+  .phy-meter{margin-inline:24px}
+  .phy-meter span{font-size:11px}
+  .phy-why{font-size:14px}
+  .phy-factors button{min-height:41px}
+  .phy-lab{gap:8px}
+  .phy-lab output{margin-left:0;flex:1 1 55%}
+  .phy-lab .phy-ask{min-height:42px}
+  .phy-graph :is(th,td){padding:6px 5px;font-size:12px}
+  .phy-graph tr>:first-child{width:34%}
+  .phy-graph tr>:last-child{width:39%}
+  #atlasSearch{font-size:14px;padding:10px}
+}
+@media(max-width:560px){
+  .physics-scene .horizon{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .physics-scene .peak{grid-row:3;gap:5px;padding:0}
+  .physics-scene #qTarget.target{font-size:21px}
+  .physics-scene #qTier{font-size:12px}
+  #physicsArt>svg{height:129px}
+  [data-topic=visual] #physicsArt>svg{height:158px}
+  #physicsZoom{padding:14px}
+  .phy-entry .ic,.phy-lead .ic{display:none}
+  .phy-tools .plain{padding-inline:4px;font-size:12px}
+  .phy-form .phy-route{max-width:95px}
+  .phy-next{padding-inline:11px}
+}
+@media(max-width:389px){
+  .phy-scale-head button{min-width:42px;font-size:13px;padding:6px 4px}
+  .phy-scale-head b{font-size:12px}
+  #phyScientific{gap:4px}
+  #phyFactor{font-size:13px}
+  .phy-meter span:nth-of-type(even){display:none}
+  .modes button{font-size:12px;gap:2px}
+  .modes .ic,.phy-hint .ic{display:none}
+  .phy-form .phy-tools{gap:3px}
+  .phy-form .phy-tools .plain{padding-inline:2px}
+  .phy-tools .phy-route{font-size:12px;padding:5px 3px;max-width:84px}
+  .phy-entry{gap:5px}
+  #phyUnit{min-width:56px;font-size:14px;padding-inline:4px;max-width:82px}
+  #phySubmit{font-size:13px;padding-inline:7px}
+  #phyInput::placeholder{font-size:12px}
+  .phy-values strong{font-size:16px}
+  .phy-next{padding-inline:8px}
+}

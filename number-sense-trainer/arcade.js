@@ -2,8 +2,9 @@
 (() => {
   'use strict';
   const A=window.NSApp,P=window.Puzzles,{$,now}=A;
+  const F=window.Physics,V=window.PhysicsView;
   const board=$('#panel-arcade');
-  const names={cards:'24 点',line:'数轴定位',rush:'心算冲刺',trail:'山径闯关',daily:'每日挑战',review:'错题重练'};
+  const names={physics:'物理直觉',cards:'24 点',line:'数轴定位',rush:'心算冲刺',trail:'山径闯关',daily:'每日挑战',review:'错题重练'};
   const runs=new Map();
   let s=null;
   function button(text,fn,cls='btn'){
@@ -20,11 +21,13 @@
   function cardPrompt(q){return q.values.join(' · ')}
   function prompt(q){return q.kind==='cards'?cardPrompt(q):q.expr}
   function sceneTitle(){
+    if(s.type==='physics')return '物理直觉 · '+F.routes[s.route];
     if(s.type==='trail')return '第 '+(s.level+1)+' 关 · '+P.stages[s.level];
     return names[s.type];
   }
   function header(){
     const q=s.q;
+    if(q.kind==='physics'){V.header(s);showClock();return}
     const hints={
       cards:'依次点一张牌、一个运算符、另一张牌，凑出 24',
       line:'把标记放在数值对应的位置，误差不超过全长的 8%',
@@ -77,8 +80,13 @@
     if(trail&&!trail.done)add(row(button('继续第 '+(trail.level+1)+' 关',()=>restore(trail),'btn primary')));
   }
   function start(type,arg){
-    let list,level=arg||0,seed;
-    if(type==='daily'){
+    let list,level=type==='trail'?arg||0:0,seed,route;
+    if(type==='physics'){
+      route=arg?.route||(Object.keys(A.profile.physics).length?'mix':'intro');
+      seed=A.dayKey();
+      list=F.deck(route,A.profile.physics,seed);
+      if(arg?.first)list=[F.ref(arg.first),...list.filter(q=>q.id!==arg.first)].slice(0,8);
+    }else if(type==='daily'){
       seed=A.dayKey();list=P.expedition(6,'daily:'+seed);
     }else if(type==='trail'){
       seed='route:'+level;list=P.expedition(level,seed);
@@ -98,7 +106,9 @@
         if(!list.some(t=>prompt(q)===prompt(t)))list.push(q);
       }
     }
-    s={type,level,seed,list,duration:arg,until:now()+1000*arg,index:0,score:0,right:0,streak:0,best:0,view:document.createDocumentFragment()};
+    s={type,level,seed,list,index:0,score:0,right:0,streak:0,best:0,view:document.createDocumentFragment()};
+    if(type==='rush'){s.duration=arg;s.until=now()+1000*arg}
+    if(type==='physics'){s.route=route;s.history=[]}
     runs.set(type,s);next();
   }
   function restore(run){
@@ -112,11 +122,12 @@
   }
   function enter(mode,action){
     const type=action==='map'?'trail':action||mode;
+    if(type==='physics')V.updateAtlas();
     if(s && s.type===type&&!action && !s.done){header();return}
     detach();s=null;board.replaceChildren();
     const old=runs.get(type);
     if(action==='map')map();
-    else if(old&&!old.done&&(type!=='daily'||old.seed===A.dayKey()))restore(old);
+    else if(old&&(!old.done||type==='physics')&&(type!=='daily'||old.seed===A.dayKey()))restore(old);
     else if(type==='daily'||type==='review')start(type);
     else intro(type);
   }
@@ -132,10 +143,18 @@
     if(s.type==='rush'){
       const bar=A.el('div','timer-bar');bar.append(A.el('i'));add(bar);
     }
-    const funcs={cards:drawCards,line:drawLine,choice:drawChoice,classic:drawInput,estimate:drawInput};
+    const funcs={cards:drawCards,line:drawLine,choice:drawChoice,classic:drawInput,estimate:drawInput,physics:drawPhysics};
     funcs[s.q.kind]();header();
     if(s.type!=='rush')A.showQuestion();
     if(s.type==='trail')add(row(button('返回闯关地图',()=>{detach();map()},'plain')));
+  }
+  function choosePhysics(route,first){
+    if(!s.done&&(s.index||s.locked||board.querySelector('#phyInput')?.value)&&
+       !confirm('切换题组将重新开始 8 题，已得积分和图鉴记录会保留。继续吗？'))return;
+    start('physics',{route,first});
+  }
+  function drawPhysics(){
+    V.question(board,s,choosePhysics,result=>settle(result.ok,result.user,'',result.points,result));
   }
   function drawCards(){
     const q=s.q,deck=A.el('div','deck'),ops=A.el('div','ops'),clue=text('','clue');
@@ -242,7 +261,7 @@
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};
     const box=row(inp,button('提交',submit,'btn primary'));box.className='answer-row';add(box);
   }
-  function settle(ok,user,note,points){
+  function settle(ok,user,note,points,physics){
     if(s.locked||!A.running||s.done)return;
     if(s.type==='rush'&&now()>=s.until){s.done=true;complete();return}
     s.locked=true;s.finishedAt=now();s.score+=points;
@@ -255,8 +274,17 @@
       A.profile.recovered=(A.profile.recovered||0)+1;
     }
     header();
-    A.pushLog({mode:s.type,tierName:sceneTitle(),shown:prompt(q),target:q.answer||String(+q.truth.toFixed(6)),
-      userExpr:user,ok,score:points,seconds:(s.finishedAt-s.start)/1000,streak:s.streak,wrongs:ok?0:1,question:q});
+    if(physics)V.record(s,physics);
+    A.pushLog({mode:s.type,tierName:sceneTitle(),shown:physics?F.get(q).title:prompt(q),
+      target:physics?physics.target:q.answer||String(+q.truth.toFixed(6)),
+      userExpr:user,ok,score:points,seconds:(s.finishedAt-s.start)/1000,streak:s.streak,wrongs:ok?0:1,question:q,
+      ...(physics?{revealed:physics.revealed,hints:s.hints?[1]:[]}:{} )});
+    if(physics){
+      (ok?A.sfx.good:A.sfx.hint)(s.streak);
+      if(points>=95||s.streak===3)A.burst();
+      V.feedback(board,s,physics,advance);
+      return;
+    }
     (ok?A.sfx.good:A.sfx.bad)(s.streak);
     if(ok&&(q.kind==='cards'||s.streak===3))A.burst();
     board.querySelectorAll('input,button').forEach(b=>b.disabled=true);
@@ -288,6 +316,14 @@
   }
   function summary(){
     const run=s;
+    if(s.type==='physics'){
+      V.summary(board,s,choosePhysics,()=>{
+        if(s.ranked||!s.score)return;
+        s.ranked=true;
+        A.submitRank(s.score,sceneTitle(),s.right+'/'+s.list.length+' 命中 · 最高连击 '+s.best);
+      });
+      return;
+    }
     $('#qTimer').classList.remove('urgent');
     const amount=s.type==='rush'?s.index+Number(!!s.locked):s.list.length;
     const stars=Math.max(0,s.right-2);
@@ -299,7 +335,7 @@
     if(route&&!stars)add(text('本关答对 3 题即可过关，重试时题目不变。','caption center'));
     if(daily)add(text(s.bonus?'首轮达标，额外获得 150 XP。':'今日挑战已完成。明天再来领取新题！','caption center'));
     if(s.type==='review')add(text('本轮复习结束，错题本还剩 '+A.profile.mistakes.length+' 题。','caption center'));
-    const again=button(s.type==='review'?'继续复习':'再来一局',()=>start(run.type,run.level),'btn primary');
+    const again=button(s.type==='review'?'继续复习':'再来一局',()=>start(run.type,run.type==='rush'?run.duration:run.level),'btn primary');
     const rank=button('记入排行榜',b=>{b.disabled=!!s.score;A.submitRank(s.score,sceneTitle(),s.right+'/'+amount+' 正确')});
     const controls=row(again,rank);
     if(route){
@@ -318,7 +354,7 @@
     }
   }
   document.addEventListener('keydown',e=>{
-    if(!s||s.done||!A.running||e.repeat||!board.classList.contains('active')||e.target.matches('input,textarea,select'))return;
+    if(!s||s.done||!A.running||e.repeat||e.isComposing||!board.classList.contains('active')||e.target.matches('input,textarea,select,summary,a'))return;
     if(s.locked && s.type!=='rush' && e.key==='Enter' && !e.target.matches('button')){e.preventDefault();advance();return}
     if(!s.locked && s.q.kind==='choice'&&/^[1-4]$/.test(e.key)){
       e.preventDefault();board.querySelectorAll('.choice')[+e.key-1]?.click();

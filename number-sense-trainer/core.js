@@ -641,7 +641,7 @@
   }
 
   return {
-    VERSION: '1.0.0',
+    VERSION: '1.1.0',
     CONSTANTS: CONSTANTS,
     CONST_MAP: CONST_MAP,
     FUNC_TABLE: FUNC_TABLE,

@@ -7,12 +7,20 @@ const dir = __dirname;
 const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 
 const shell = read('shell.html');
+const release = JSON.parse(read('version.json'));
+if (release.version !== require('./core').VERSION) throw Error('version.json 和 core.js 版本号不一致');
 const parts = {
   '<!--@LANDSCAPE-->': read('landscape.svg'),
   '/*@ENGINE*/': read('puzzles.js'),
   '/*@SOUND*/': read('sound.js'),
   '/*@ARCADE*/': read('arcade.js'),
   '/*@STYLES*/': read('styles.css'),
+  '/*@PHYSICS_STYLE*/': read('physics.css'),
+  '/*@PHYSICS*/': read('physics.js'),
+  '/*@PHYSICS_ART*/': read('physics-art.js'),
+  '/*@PHYSICS_VIEW*/': read('physics-view.js'),
+  '/*@RELEASE*/': 'window.NSRelease = '+JSON.stringify(release).replace(/</g,'\\u003c')+';',
+  '/*@UPDATES*/': read('updates.js'),
   '/*@CORE*/': read('core.js'),
   '/*@UI*/': read('ui.js'),
   '/*@MINI*/': read('minigames.js'),
@@ -24,11 +32,11 @@ for (const key of Object.keys(parts)) {
   if (out.indexOf(key) < 0) throw new Error('模板里找不到占位符 ' + key);
   out = out.replace(key, () => parts[key]);
 }
-if (/\/\*@(STYLES|CORE|UI|MINI|ENGINE|SOUND|ARCADE|GLOSSARY)\*\//.test(out)) throw new Error('还有占位符没被替换');
+if (Object.keys(parts).some(key=>out.includes(key))) throw new Error('还有占位符没被替换');
 
 // 粗查：内联后的脚本不能出现 </script>，否则 HTML 会被提前截断
-['core.js', 'puzzles.js', 'sound.js', 'arcade.js', 'ui.js', 'minigames.js', '../courses/glossary.js'].forEach((f) => {
-  if (read(f).toLowerCase().includes('</script')) throw new Error(f + ' 里含有 </script>，无法内联');
+Object.entries(parts).forEach(([key,content]) => {
+  if (content.toLowerCase().includes('</script')) throw new Error(key + ' 里含有 </script>，无法内联');
 });
 
 const target = path.join(dir, 'index.html');

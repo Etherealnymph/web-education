@@ -185,7 +185,7 @@ def test_import(p):
 def test_layout(p):
     for width in (320, 390, 768, 1024, 1440):
         p.set_viewport_size({'width':width,'height':860})
-        for name in ('classic','cards','line','compare','estimate','rush','trail'):
+        for name in ('classic','cards','line','compare','estimate','physics','rush','trail'):
             p.locator(f'.mode-btn[data-mode="{name}"]').evaluate('b=>b.click()')
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name,width)
     print('OK responsive layout')

@@ -8,6 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ink%22%20gradientUnits%3D%22userSpaceOnUse%22%20x2%3D%22108.91089%22%20y2%3D%2289.10891%22%3E%3Cstop%20stop-color%3D%22%23009AE4%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%236C78D2%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239F50A3%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill%3D%22url%28%23ink%29%22%20fill-rule%3D%22evenodd%22%20d%3D%22M6%2080L39%2020L58%2054L71%2033L94%2080Z%22/%3E%3C/svg%3E">
 <style>
 /*@STYLES*/
+/*@PHYSICS_STYLE*/
 </style>
 <style>
 /* guanlan-ui:begin */
@@ -131,6 +132,7 @@ SOFTWARE.
  <button class="mode-btn active" data-mode="classic"><svg class="ic classic" aria-hidden="true"><use href="#ic-classic"/></svg>原式还原</button>
  <button class="mode-btn" data-mode="compare"><svg class="ic compare" aria-hidden="true"><use href="#ic-compare"/></svg>比大小</button>
  <button class="mode-btn" data-mode="estimate"><svg class="ic estimate" aria-hidden="true"><use href="#ic-estimate"/></svg>估数挑战</button>
+ <button class="mode-btn" data-mode="physics"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>物理直觉</button>
  <button class="mode-btn" data-mode="cards"><svg class="ic cards" aria-hidden="true"><use href="#ic-cards"/></svg>24 点</button>
  <button class="mode-btn" data-mode="line"><svg class="ic line" aria-hidden="true"><use href="#ic-line"/></svg>数轴定位</button>
  <button class="mode-btn" data-mode="rush"><svg class="ic rush" aria-hidden="true"><use href="#ic-rush"/></svg>心算冲刺</button>
@@ -152,6 +154,7 @@ SOFTWARE.
         <div id="qTarget" class="target"></div>
         <div id="qNote"></div>
       </div>
+      <div id="physicsArt" hidden></div>
     </div>
    </div>
    <div class="panel active" id="panel-classic">
@@ -213,12 +216,14 @@ SOFTWARE.
       <div class="tabs" id="sideTabs">
         <button data-tab="calc" class="active">验算区</button>
         <button data-tab="hint">提示</button>
+        <button data-tab="atlas" hidden>图鉴</button>
         <button data-tab="log">记录</button>
         <button data-tab="rank">排行</button>
         <button data-tab="help">帮助</button>
       </div>
 
       <div class="tab-body">
+        <section class="tabpane" id="tab-atlas"></section>
 
         <section class="tabpane active" id="tab-calc">
           <p class="muted">支持小数、函数与常数。点击常数可填入。</p>
@@ -264,6 +269,8 @@ SOFTWARE.
         <section class="tabpane" id="tab-help">
           <h4 class="sec-title">选择训练</h4>
           <ul class="help-list">
+            <li><b>物理直觉</b>每局 8 题。输入正数或拖动数量级刻度，支持 0.06 kg、1e-6 T 等写法。单位可切换，提示免费，直接看答案得 0 分。</li>
+            <li>每题最高 100 分。偏大或偏小 2 倍约得 81 分，10 倍得 50 分，100 倍得 25 分。相差不超过 2 倍算命中，区间题按最近边界计分。答完可以改变条件做小实验。</li>
             <li>比大小每题 15 秒，按左右键选择。估数挑战允许小数，相对误差不超过 3% 算答对。</li>
             <li>24 点里先选一张牌，再点运算符和另一张牌。四张牌各用一次，除法保留分数。试试先凑出 6 × 4 或 3 × 8。</li>
             <li>数轴定位可拖动或用方向键微调。越靠近正确位置得分越高。</li>
@@ -311,6 +318,26 @@ SOFTWARE.
  <label>自动进入下一题<input type="checkbox" id="advance"></label>
  <label>减少动态效果<input type="checkbox" id="lowMotion"></label>
  <p class="muted">音乐与音效由浏览器实时合成。切换窗口或暂停时自动静音。自动下一题用于原式还原、比大小和估数。</p>
+ <div class="version-block">
+  <div>版本号 <b id="appVersion"></b><br>更新日期 <b id="appDate"></b></div>
+  <button id="checkUpdate" class="btn tiny">检查更新</button>
+ </div>
+ <div id="updateStatus" class="muted" role="status"></div>
+ <a class="btn" id="updateLink" target="_blank" rel="noopener noreferrer" hidden>前往更新 ↗</a>
+</dialog>
+<dialog id="physicsAtlas" class="sheet" aria-labelledby="atlasTitle">
+ <div class="sheet-head"><h2 id="atlasTitle">物理图鉴</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
+ <div id="atlasIntro"></div>
+ <div class="atlas-tools">
+  <input id="atlasSearch" type="search" aria-label="搜索题目" placeholder="搜鸡蛋、螺线管、太阳…">
+  <select id="atlasFilter" aria-label="筛选图鉴"></select>
+ </div>
+ <div id="atlasList"></div>
+</dialog>
+<dialog id="physicsZoom" class="sheet" aria-labelledby="zoomTitle">
+ <div class="sheet-head"><h2 id="zoomTitle"></h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
+ <div id="zoomArt"></div>
+ <p id="zoomPrompt"></p>
 </dialog>
 <dialog id="awards" class="sheet">
  <div class="sheet-head"><h2>成就手册</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic x" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
@@ -324,10 +351,23 @@ SOFTWARE.
 /*@ENGINE*/
 </script>
 <script>
+/*@PHYSICS*/
+</script>
+<script>
+/*@PHYSICS_ART*/
+</script>
+<script>
 /*@SOUND*/
 </script>
 <script>
 /*@UI*/
+</script>
+<script>
+/*@RELEASE*/
+/*@UPDATES*/
+</script>
+<script>
+/*@PHYSICS_VIEW*/
 </script>
 <script>
 /*@MINI*/

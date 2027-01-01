@@ -1,0 +1,9 @@
+{
+  "app": "number-sense-trainer",
+  "platform": "web",
+  "channel": "stable",
+  "version": "1.1.0",
+  "date": null,
+  "notes": "新增物理直觉、看图估测、单位换算、变式实验和物理图鉴。",
+  "page": "https://etherealnymph.github.io/web-education/number-sense-trainer/"
+}

@@ -340,6 +340,239 @@ footer{font-size:11px;flex-wrap:wrap;justify-content:center}
 body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* 物理直觉沿用营地配色。题图与题干占据同一块主舞台。 */
+.brand>svg{width:48px;height:48px;flex:none}
+.modes button{padding-inline:clamp(8px,1.04vw,14px)}
+.physics-scene{--sky:#124f55;--edge:#163f4c;--halo:#297d75}
+.physics-scene[data-topic=fields],.physics-scene[data-topic=waves]{--sky:#114855;--edge:#153650;--halo:#206b83}
+.physics-scene[data-topic=space],.physics-scene[data-topic=micro]{--sky:#183b56;--edge:#1b284a;--halo:#465579}
+.physics-scene .landscape{opacity:.16;filter:none}
+.physics-scene:before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 79% 61%,var(--halo),transparent 63%),linear-gradient(125deg,var(--sky),var(--edge))}
+.physics-scene .horizon{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(230px,1fr);padding:18px 26px 22px;gap:10px 12px;align-items:center;grid-template-rows:auto 1fr}
+.physics-scene .quest-head{grid-column:1/-1}
+.physics-scene .peak{align-items:flex-start;text-align:left;padding:12px 0 20px 8px;gap:12px}
+.physics-scene #qTier{font-size:14px;color:#ffe29d}
+.physics-scene #qTarget.target{font-size:clamp(24px,2.3vw,34px);font-weight:750;line-height:1.33;text-wrap:balance;letter-spacing:.01em}
+.physics-scene #qNote{font-size:16px;line-height:1.78;letter-spacing:.018em;color:#f3fcf6;text-wrap:pretty}
+#physicsArt{position:relative}
+#physicsArt>svg{display:block;width:100%;margin:auto;max-height:205px;overflow:visible}
+.phy-zoom{position:absolute;inset:0;width:100%;cursor:zoom-in;border-radius:12px}
+.phy-zoom .ic{position:absolute;right:0;top:0;width:29px;height:29px;padding:5px;border-radius:8px;background:#05293755;color:#e5fff8}
+.phy-zoom:hover .ic,.phy-zoom:focus-visible .ic{background:#092b37;color:white}
+#physicsZoom{width:min(800px,96vw)}
+#zoomArt{background:radial-gradient(ellipse at 50% 60%,#216866,#103a4c);border-radius:14px;padding:10px}
+#zoomArt svg{width:100%;display:block;max-height:64vh}
+#zoomPrompt{font-size:16px;line-height:1.75}
+.phy-guides{animation:fade .35s ease-out}
+.phy-form,.phy-result,.phy-summary{--secondary:#506a63;overflow-wrap:anywhere}
+[data-theme=dark] :is(.phy-form,.phy-result,.phy-summary){--secondary:var(--muted)}
+.phy-tools,.phy-entry,.phy-scale-head,.phy-lead,.phy-lab,.phy-factors,.phy-book-head,.atlas-tools,.version-block{display:flex;align-items:center;gap:11px}
+.phy-tools{flex-wrap:wrap;margin-bottom:18px;gap:9px}
+.phy-tools .plain{min-height:40px;font-size:14px;padding:7px 11px}
+.phy-tools .phy-book{color:var(--accent)}
+.phy-tools .phy-hint{margin-left:auto;background:var(--peach);color:var(--warm)}
+.phy-reveal{color:var(--secondary)}
+.phy-form select,.phy-summary select,.atlas-tools select{background:var(--key);color:var(--text);border-radius:10px;border:1px solid var(--line-strong);padding:9px 12px;min-height:42px;font-size:14px;cursor:pointer;font-weight:600}
+select.phy-route{color:var(--accent);background:var(--tint);border-color:transparent}
+.phy-form .phy-clue{padding:12px 15px;margin-bottom:15px;border-radius:10px;background:var(--peach);color:var(--warm);font-size:14px}
+.phy-entry{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+.phy-entry #phyInput,.phy-entry #phyUnit,.phy-entry .btn{height:52px}
+#phyInput{font:600 21px var(--mono)}
+#phyInput::placeholder{font:14px "Microsoft YaHei",sans-serif}
+#phyUnit{min-width:106px;font-size:17px;font-family:var(--mono)}
+#phySubmit{padding-inline:26px;font-size:16px}
+#phyReadout{margin:9px 0 16px;font-size:13px;min-height:20px;color:var(--secondary);font-variant-numeric:tabular-nums}
+#phyReadout.phy-error{color:var(--bad);font-weight:600}
+.phy-scale{padding:12px 16px 17px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.phy-scale-head b{font-size:14px;color:var(--accent);margin-right:auto}
+.phy-scale-head button{min-width:66px;font:600 14px var(--mono)}
+#phyScientific{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;margin-top:10px}
+#phyFactor{font:600 15px var(--mono);overflow-wrap:anywhere}
+#phyExponent{width:68px;padding:6px 4px;font-size:16px;text-align:center}
+#phySign,#phyDone{min-height:38px;min-width:38px;padding:5px 8px}
+#phySign{font-size:19px}
+#phyPower[aria-expanded=true]{background:var(--tint);color:var(--accent)}
+.phy-ruler{position:relative;padding:0 13px 19px;margin-top:10px}
+#phyRange{height:31px;margin:0;width:100%;cursor:pointer;position:relative;background:none;appearance:none;display:block;z-index:1;touch-action:pan-y}
+#phyRange::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:var(--line-strong)}
+#phyRange::-moz-range-track{height:5px;border-radius:8px;background:var(--line-strong)}
+#phyRange::-webkit-slider-thumb{appearance:none;background:var(--accent);width:20px;height:20px;border:3px solid var(--key);box-shadow:0 1px 6px #174d4650;margin-top:-7.5px;border-radius:50%}
+#phyRange::-moz-range-thumb{background:var(--accent);width:15px;height:15px;border:3px solid var(--key);box-shadow:0 1px 6px #174d4650;border-radius:50%}
+#phyRange.empty::-webkit-slider-thumb{background:var(--key);border-color:var(--accent)}
+#phyRange.empty::-moz-range-thumb{background:var(--key);border-color:var(--accent)}
+.phy-ticks{position:absolute;left:23px;right:23px;top:2px;height:26px;pointer-events:none;color:var(--secondary);border-right:1px solid var(--line-strong);background:repeating-linear-gradient(to right,var(--line-strong) 0 1px,transparent 1px calc(100% / var(--divisions))),repeating-linear-gradient(to right,var(--line-strong) 0 1px,transparent 1px calc(100% / (var(--divisions)*5))) center/100% 12px no-repeat}
+.phy-ticks span,.phy-meter span{position:absolute;transform:translateX(-50%);top:100%;white-space:nowrap;font:600 13px/22px var(--mono)}
+.phy-rule,.phy-summary .muted,.phy-result .muted{color:var(--secondary)}
+.phy-rule{margin-top:15px;font-size:13px}
+.phy-result{animation:fade .23s ease-out;scroll-margin-block:12px}
+.phy-lead{gap:15px;scroll-margin-top:14px}
+.phy-points{position:relative;width:76px;height:76px;border-radius:50%;background:conic-gradient(currentColor var(--points),var(--line) 0);display:flex;align-items:center;justify-content:center;flex:none;isolation:isolate;color:var(--warm)}
+.phy-points:before{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--card);z-index:-1}
+.phy-points strong{font:700 26px var(--mono)}
+.phy-points span{font-size:12px;margin:7px 0 0 2px}
+.phy-lead h3{font-size:20px}
+.phy-lead p{margin-top:4px;color:var(--secondary)}
+.phy-next{margin-left:auto;min-height:46px;min-width:120px;font-size:16px;flex:none}
+.phy-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 12px}
+.phy-values>div{border-radius:12px;padding:11px 16px;background:var(--paper);display:grid;gap:3px;align-content:start;font-size:13px}
+.phy-values>div+div{background:var(--tint);color:var(--accent)}
+.phy-values strong{font:700 clamp(18px,1.65vw,24px)/1.4 var(--mono)}
+.phy-meter{position:relative;margin:24px 33px 42px;background:var(--line-strong);height:6px;border-radius:6px;color:var(--secondary)}
+.phy-meter .phy-hit-zone{position:absolute;background:var(--ok);border-radius:6px;left:50%;transform:translateX(-50%);height:100%}
+.phy-meter:before{content:'';position:absolute;left:50%;height:17px;width:2px;background:var(--accent);transform:translate(-1px,-6px)}
+.phy-meter span{top:12px;font-size:12px;font-family:inherit}
+.phy-pin{position:absolute;background:var(--warm);width:18px;height:18px;border-radius:50%;transform:translate(-50%,-6px);box-shadow:0 0 0 3px var(--card);color:var(--card);font:700 18px/16px var(--mono);text-align:center}
+.phy-why{font-size:15px;line-height:1.8}
+.phy-why b{color:var(--accent);margin-right:12px}
+.phy-why a{color:var(--accent);margin-left:9px;font-size:13px;text-underline-offset:3px;display:inline-block}
+.phy-lab{flex-wrap:wrap;margin-top:17px;padding-top:15px;border-top:1px dashed var(--line-strong);font-size:13px}
+.phy-lab>span{font-weight:650}
+.phy-factors{gap:4px}
+.phy-factors button{border:1px solid var(--line-strong);border-radius:8px;font:600 14px var(--mono);padding:8px;min-width:43px}
+.phy-factors button[aria-pressed=true],.phy-factors button:hover{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+.phy-lab output{font-weight:700;color:var(--accent);margin-left:auto;font-variant-numeric:tabular-nums}
+.phy-lab p,.phy-follow{width:100%;font-size:14px;line-height:1.75}
+.phy-ask{color:var(--warm);border-color:transparent;background:var(--peach);min-height:38px}
+.phy-options{display:flex;flex-wrap:wrap;gap:8px;margin-block:9px}
+.phy-options button{font-family:var(--mono);flex:1 1 auto;min-height:44px}
+.phy-graph{width:100%;border-spacing:0 2px;text-align:left;font-variant-numeric:tabular-nums;animation:fade .22s ease-out}
+.phy-graph caption{font-size:14px;text-align:left;line-height:1.65;margin:2px 0 7px}
+.phy-graph th{color:var(--secondary);font-weight:500;font-size:12px}
+.phy-graph :is(th,td){padding:5px 9px}
+.phy-graph tr>:first-child{border-radius:7px 0 0 7px;width:24%}
+.phy-graph tr>:last-child{border-radius:0 7px 7px 0;text-align:right;width:28%}
+.phy-graph .selected{background:var(--tint);font-weight:700;color:var(--accent)}
+.phy-graph i{display:block;height:9px;border-radius:0 5px 5px 0;background:var(--line-strong)}
+.phy-graph .selected i{background:var(--accent)}
+.phy-graph tbody td:first-child{white-space:nowrap}
+.phy-log{margin-top:6px;line-height:1.7}
+.phy-log summary{cursor:pointer;color:var(--accent);font-weight:600;padding-block:4px}
+.phy-log p+p{margin-top:5px}
+.phy-summary details{border-top:1px solid var(--line);padding:10px 3px}
+.phy-summary summary{font-weight:600;cursor:pointer;padding:4px 0;display:flex;align-items:center;gap:9px}
+.phy-summary summary:before{content:'▸';color:var(--muted)}
+.phy-summary details[open] summary:before{transform:rotate(90deg)}
+.phy-summary summary span+span{margin-left:auto;white-space:nowrap}
+.phy-summary p{line-height:1.8;margin-bottom:6px}
+.phy-review{margin:6px 0 8px;color:var(--accent)}
+.hit{color:var(--ok)}.shining{color:var(--warm)}
+.phy-book-head{justify-content:space-between;margin:3px 0 10px}
+.phy-book-head b{font-size:16px}
+.phy-book-head .shining{font-weight:600;font-size:13px}
+.phy-topic{display:grid;grid-template-columns:auto 1fr 54px;align-items:center;width:100%;min-height:42px;gap:12px;padding:0 5px;font-size:14px;font-weight:600;border-radius:8px}
+.phy-topic:hover,.atlas-entry:hover{background:var(--tint)}
+.phy-topic span:last-child{font:13px var(--mono);text-align:right}
+.phy-track{background:var(--line);border-radius:5px;height:6px}
+.phy-track i{display:block;background:var(--accent);height:100%;border-radius:inherit}
+#tab-atlas .btn{margin:8px 0 10px;width:100%;color:var(--accent)}
+#tab-atlas p{font-size:12px}
+#physicsAtlas{width:min(600px,95vw);padding-bottom:12px}
+#physicsAtlas .sheet-head{margin-bottom:6px}
+#atlasIntro{color:var(--muted);font-size:13px}
+.atlas-tools{margin:16px 0 12px}
+#atlasSearch{flex:1;font-size:15px}
+#atlasList{overflow:auto;max-height:min(60vh,550px);overscroll-behavior:contain;padding:0 6px 9px}
+#atlasList h3{font-size:14px;margin:12px 0 5px;color:var(--accent)}
+.atlas-entry{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:45px;gap:10px;text-align:left;border-top:1px solid var(--line);padding:8px}
+.atlas-entry span:last-child{white-space:nowrap;font-size:13px;font-weight:650}
+.version-block{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;justify-content:space-between;line-height:2}
+#updateStatus:not(:empty),#updateLink{margin-top:8px}
+#updateLink{text-decoration:none}
+body:is([data-mode=physics],[data-mode=review]) #toast.earned{bottom:auto;top:12px;top:max(12px,env(safe-area-inset-top))}
+@media(max-width:1180px){
+  .modes button{padding-inline:7px}
+  .physics-scene .horizon{padding:14px 20px 18px}
+  .physics-scene #qNote{font-size:15px}
+  .physics-scene .peak{padding-left:0}
+}
+@media(max-width:1000px){
+  .modes button{padding-inline:4px}
+  .phy-topic{min-height:44px}
+}
+@media(max-width:850px){
+  .modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .modes button{padding:5px 1px}
+}
+@media(max-width:700px){
+  .brand>svg{width:36px;height:36px}
+  .modes{margin:10px 0}
+  .modes .ic{display:block}
+  .modes button{min-height:34px;font-size:13px;gap:5px}
+  .physics-scene .horizon{padding:11px 15px 18px;gap:5px 8px}
+  .physics-scene .peak{padding:6px 0;gap:7px}
+  .physics-scene #qTier{font-size:12px;letter-spacing:.05em}
+  .physics-scene #qTarget.target{font-size:23px}
+  .physics-scene #qNote{max-width:none;font-size:14px;line-height:1.6}
+  .phy-tools,.phy-scale-head,.atlas-tools{gap:6px}
+  .phy-tools{margin-bottom:10px}
+  .phy-tools .plain{font-size:13px;padding:5px 7px}
+  .phy-tools .phy-route,.atlas-tools select{font-size:13px;padding:6px}
+  .phy-entry{gap:7px}
+  #phyInput{font-size:18px;padding:9px}
+  #phySubmit,#phyUnit{font-size:15px;padding-inline:9px}
+  #phyUnit{min-width:75px}
+  .phy-entry :is(#phyInput,#phyUnit,#phySubmit){height:46px}
+  .phy-scale{padding:8px 10px 12px}
+  #phyReadout{font-size:12px;margin:7px 0 9px}
+  .phy-rule{font-size:12px;margin-top:10px}
+  .phy-scale-head button{padding:7px;min-width:53px;min-height:38px}
+  .phy-scale-head b{font-size:13px}
+  .phy-ruler{margin-top:4px}
+  .phy-lead{gap:10px}
+  .phy-lead h3{font-size:16px}
+  .phy-lead p{font-size:12px}
+  .phy-next{font-size:14px;min-width:0;padding:7px 12px;gap:4px}
+  .phy-points{width:60px;height:60px}
+  .phy-points strong{font-size:20px}
+  .phy-points:before{inset:4px}
+  .phy-points span{font-size:10px}
+  .phy-values{gap:8px;margin-top:14px}
+  .phy-values>div{padding:9px}
+  .phy-values strong{font-size:17px}
+  .phy-meter{margin-inline:24px}
+  .phy-meter span{font-size:11px}
+  .phy-why{font-size:14px}
+  .phy-factors button{min-height:41px}
+  .phy-lab{gap:8px}
+  .phy-lab output{margin-left:0;flex:1 1 55%}
+  .phy-lab .phy-ask{min-height:42px}
+  .phy-graph :is(th,td){padding:6px 5px;font-size:12px}
+  .phy-graph tr>:first-child{width:34%}
+  .phy-graph tr>:last-child{width:39%}
+  #atlasSearch{font-size:14px;padding:10px}
+}
+@media(max-width:560px){
+  .physics-scene .horizon{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .physics-scene .peak{grid-row:3;gap:5px;padding:0}
+  .physics-scene #qTarget.target{font-size:21px}
+  .physics-scene #qTier{font-size:12px}
+  #physicsArt>svg{height:129px}
+  [data-topic=visual] #physicsArt>svg{height:158px}
+  #physicsZoom{padding:14px}
+  .phy-entry .ic,.phy-lead .ic{display:none}
+  .phy-tools .plain{padding-inline:4px;font-size:12px}
+  .phy-form .phy-route{max-width:95px}
+  .phy-next{padding-inline:11px}
+}
+@media(max-width:389px){
+  .phy-scale-head button{min-width:42px;font-size:13px;padding:6px 4px}
+  .phy-scale-head b{font-size:12px}
+  #phyScientific{gap:4px}
+  #phyFactor{font-size:13px}
+  .phy-meter span:nth-of-type(even){display:none}
+  .modes button{font-size:12px;gap:2px}
+  .modes .ic,.phy-hint .ic{display:none}
+  .phy-form .phy-tools{gap:3px}
+  .phy-form .phy-tools .plain{padding-inline:2px}
+  .phy-tools .phy-route{font-size:12px;padding:5px 3px;max-width:84px}
+  .phy-entry{gap:5px}
+  #phyUnit{min-width:56px;font-size:14px;padding-inline:4px;max-width:82px}
+  #phySubmit{font-size:13px;padding-inline:7px}
+  #phyInput::placeholder{font-size:12px}
+  .phy-values strong{font-size:16px}
+  .phy-next{padding-inline:8px}
+}
+
 </style>
 <style>
 /* guanlan-ui:begin */
@@ -463,6 +696,7 @@ SOFTWARE.
  <button class="mode-btn active" data-mode="classic"><svg class="ic classic" aria-hidden="true"><use href="#ic-classic"/></svg>原式还原</button>
  <button class="mode-btn" data-mode="compare"><svg class="ic compare" aria-hidden="true"><use href="#ic-compare"/></svg>比大小</button>
  <button class="mode-btn" data-mode="estimate"><svg class="ic estimate" aria-hidden="true"><use href="#ic-estimate"/></svg>估数挑战</button>
+ <button class="mode-btn" data-mode="physics"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>物理直觉</button>
  <button class="mode-btn" data-mode="cards"><svg class="ic cards" aria-hidden="true"><use href="#ic-cards"/></svg>24 点</button>
  <button class="mode-btn" data-mode="line"><svg class="ic line" aria-hidden="true"><use href="#ic-line"/></svg>数轴定位</button>
  <button class="mode-btn" data-mode="rush"><svg class="ic rush" aria-hidden="true"><use href="#ic-rush"/></svg>心算冲刺</button>
@@ -550,6 +784,7 @@ SOFTWARE.
         <div id="qTarget" class="target"></div>
         <div id="qNote"></div>
       </div>
+      <div id="physicsArt" hidden></div>
     </div>
    </div>
    <div class="panel active" id="panel-classic">
@@ -611,12 +846,14 @@ SOFTWARE.
       <div class="tabs" id="sideTabs">
         <button data-tab="calc" class="active">验算区</button>
         <button data-tab="hint">提示</button>
+        <button data-tab="atlas" hidden>图鉴</button>
         <button data-tab="log">记录</button>
         <button data-tab="rank">排行</button>
         <button data-tab="help">帮助</button>
       </div>
 
       <div class="tab-body">
+        <section class="tabpane" id="tab-atlas"></section>
 
         <section class="tabpane active" id="tab-calc">
           <p class="muted">支持小数、函数与常数。点击常数可填入。</p>
@@ -662,6 +899,8 @@ SOFTWARE.
         <section class="tabpane" id="tab-help">
           <h4 class="sec-title">选择训练</h4>
           <ul class="help-list">
+            <li><b>物理直觉</b>每局 8 题。输入正数或拖动数量级刻度，支持 0.06 kg、1e-6 T 等写法。单位可切换，提示免费，直接看答案得 0 分。</li>
+            <li>每题最高 100 分。偏大或偏小 2 倍约得 81 分，10 倍得 50 分，100 倍得 25 分。相差不超过 2 倍算命中，区间题按最近边界计分。答完可以改变条件做小实验。</li>
             <li>比大小每题 15 秒，按左右键选择。估数挑战允许小数，相对误差不超过 3% 算答对。</li>
             <li>24 点里先选一张牌，再点运算符和另一张牌。四张牌各用一次，除法保留分数。试试先凑出 6 × 4 或 3 × 8。</li>
             <li>数轴定位可拖动或用方向键微调。越靠近正确位置得分越高。</li>
@@ -709,6 +948,26 @@ SOFTWARE.
  <label>自动进入下一题<input type="checkbox" id="advance"></label>
  <label>减少动态效果<input type="checkbox" id="lowMotion"></label>
  <p class="muted">音乐与音效由浏览器实时合成。切换窗口或暂停时自动静音。自动下一题用于原式还原、比大小和估数。</p>
+ <div class="version-block">
+  <div>版本号 <b id="appVersion"></b><br>更新日期 <b id="appDate"></b></div>
+  <button id="checkUpdate" class="btn tiny">检查更新</button>
+ </div>
+ <div id="updateStatus" class="muted" role="status"></div>
+ <a class="btn" id="updateLink" target="_blank" rel="noopener noreferrer" hidden>前往更新 ↗</a>
+</dialog>
+<dialog id="physicsAtlas" class="sheet" aria-labelledby="atlasTitle">
+ <div class="sheet-head"><h2 id="atlasTitle">物理图鉴</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
+ <div id="atlasIntro"></div>
+ <div class="atlas-tools">
+  <input id="atlasSearch" type="search" aria-label="搜索题目" placeholder="搜鸡蛋、螺线管、太阳…">
+  <select id="atlasFilter" aria-label="筛选图鉴"></select>
+ </div>
+ <div id="atlasList"></div>
+</dialog>
+<dialog id="physicsZoom" class="sheet" aria-labelledby="zoomTitle">
+ <div class="sheet-head"><h2 id="zoomTitle"></h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
+ <div id="zoomArt"></div>
+ <p id="zoomPrompt"></p>
 </dialog>
 <dialog id="awards" class="sheet">
  <div class="sheet-head"><h2>成就手册</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic x" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
@@ -1359,7 +1618,7 @@ SOFTWARE.
   }
 
   return {
-    VERSION: '1.0.0',
+    VERSION: '1.1.0',
     CONSTANTS: CONSTANTS,
     CONST_MAP: CONST_MAP,
     FUNC_TABLE: FUNC_TABLE,
@@ -1526,6 +1785,1009 @@ SOFTWARE.
   }
   return {seeded,shuffle,stages,expedition,choice,line,pinpoint,cards,combine,numbers,solve};
 });
+
+</script>
+<script>
+/* 数感训练场 · 物理直觉。存档只留题号和参数组序号，题面、公式与图形都取自本地题库。 */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./puzzles'));
+  else root.Physics = factory(root.Puzzles);
+})(globalThis, function (P) {
+  'use strict';
+
+  // 每行单位同量纲，系数相对于 SI。保留大小写，特别是 m 和 M。
+  const dimensions = [
+    {kg:1, g:1e-3, mg:1e-6, 'μg':1e-9, t:1e3},
+    {m:1, km:1e3, cm:.01, mm:.001, 'μm':1e-6, nm:1e-9, pm:1e-12, fm:1e-15, AU:149597870700},
+    {'m²':1, 'cm²':1e-4, 'mm²':1e-6, 'km²':1e6},
+    {'m³':1, L:1e-3, mL:1e-6, 'cm³':1e-6},
+    {s:1, min:60, h:3600, d:86400, ms:1e-3, 'μs':1e-6, ns:1e-9, ps:1e-12},
+    {'m/s':1, 'km/s':1000, 'km/h':1/3.6, 'cm/s':.01},
+    {'m/s²':1, 'cm/s²':.01},
+    {N:1, kN:1e3, mN:1e-3, 'μN':1e-6, nN:1e-9},
+    {Pa:1, kPa:1e3, MPa:1e6, bar:1e5, atm:101325},
+    {J:1, kJ:1e3, MJ:1e6, mJ:.001, 'μJ':1e-6, Wh:3600, kWh:3.6e6, eV:1.602176634e-19, meV:1.602176634e-22},
+    {W:1, kW:1e3, MW:1e6, mW:.001, 'μW':1e-6},
+    {Hz:1, kHz:1e3, MHz:1e6, GHz:1e9, THz:1e12},
+    {T:1, mT:1e-3, 'μT':1e-6, nT:1e-9, G:1e-4},
+    {'A/m':1,'kA/m':1e3,'A/cm':100,'A/mm':1e3},
+    {'V/m':1,'kV/m':1e3,'MV/m':1e6,'GV/m':1e9,'V/cm':100,'kV/cm':1e5,'MV/cm':1e8,
+     'V/mm':1e3,'kV/mm':1e6,'V/μm':1e6,'V/nm':1e9,'N/C':1},
+    {V:1,mV:1e-3,'μV':1e-6,kV:1e3},
+    {A:1,mA:1e-3,'μA':1e-6,nA:1e-9},
+    {C:1,mC:1e-3,'μC':1e-6,nC:1e-9,pC:1e-12},
+    {'Ω':1, 'kΩ':1e3, 'MΩ':1e6, 'mΩ':1e-3},
+    {F:1, mF:1e-3, 'μF':1e-6, nF:1e-9, pF:1e-12},
+    {'W/m²':1,'kW/m²':1e3,'mW/cm²':10},
+    {'kg/m³':1,'g/cm³':1000,'g/L':1},
+    {'N/m':1,'N/cm':100,'N/mm':1000},
+    {'K':1}, {'℃':1}, {'个':1}, {'倍':1}
+  ];
+  const units = new Map();
+  for (const group of dimensions) for (const u of Object.keys(group)) units.set(u, group);
+  const aliases = {
+    克:'g',千克:'kg',公斤:'kg',吨:'t',毫克:'mg',米:'m',千米:'km',公里:'km',厘米:'cm',毫米:'mm',
+    微米:'μm',纳米:'nm',米每秒:'m/s',千米每秒:'km/s',公里每小时:'km/h',毫升:'mL',升:'L',
+    秒:'s',分钟:'min',小时:'h',天:'d',牛:'N',牛顿:'N',焦:'J',焦耳:'J',瓦:'W',瓦特:'W',帕:'Pa',
+    赫兹:'Hz',伏:'V',安:'A',特斯拉:'T',微特斯拉:'μT',高斯:'G',欧姆:'Ω',度:'℃','°C':'℃',
+    ml:'mL',l:'L',千瓦时:'kWh',焦耳每秒:'W',微法:'μF',毫特斯拉:'mT',伏每米:'V/m',
+    微特:'μT',毫特:'mT','伏/米':'V/m',电子伏特:'eV',毫电子伏特:'meV'
+  };
+
+  function convert(value, from, to) {
+    const table = units.get(from);
+    if (!table || table !== units.get(to)) throw new Error('量纲不同');
+    return value * (table[from] / table[to]);
+  }
+  function choices(unit) {
+    return [unit, ...Object.keys(units.get(unit)).filter(other => other !== unit)];
+  }
+  const supers = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  function power(n) {
+    return '10' + String(n).replace(/[-\d]/g, x => x==='-'?'⁻':supers[+x]);
+  }
+  function format(value, precision=4) {
+    const rounded = Number(value.toPrecision(precision));
+    if (rounded === 0 || Math.abs(rounded) >= .001 && Math.abs(rounded) < 1e6) return String(rounded);
+    const [a, b] = rounded.toExponential().split('e');
+    return (a === '1' ? '' : a + ' × ') + power(+b);
+  }
+  function parse(raw, selected, base) {
+    // 支持全角、科学记数法、上标和粘贴带单位的量。只解析数字，绝不求值表达式。
+    const str = String(raw).trim().replace(/[０-９．＋－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0))
+      .replace(/[−–]/g,'-').replace(/µ/g,'μ').replace(/(\d)\s*[xX×*]\s*10\s*/,'$1×10')
+      .replace(/(^|×)10([⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)/,(_,p,n)=>p+'10^'+Array.from(n,c=>c==='⁻'?'-':c==='⁺'?'+':supers.indexOf(c)).join(''))
+      .replace(/^10\s*\^\s*/,'1e').replace(/×10\^\s*/,'e');
+    if (!str) return {error:'写下你的估计，或拖动下方刻度。'};
+    const m = str.match(/^\+?(\d+\.?\d*|\.\d+)(?:[eE]([+-]?\d+))?\s*([^\d.\s][^\s]*)?$/);
+    if (!m) return {error:'请输入正数，可用小数或科学记数法，如 2.5e-3。'};
+    const number = Number(m[1]+'e'+(m[2] || '0'));
+    const suffix = m[3]?.replace(/(^|\/)u/g,'$1μ').replace(/ohms?$/i,'Ω')
+      .replace(/([ms])\^?2$/,'$1²').replace(/m\^?3$/,'m³');
+    const unit = suffix ? (Object.hasOwn(aliases,suffix) ? aliases[suffix] : suffix) : selected;
+    if (!units.has(unit) || units.get(unit) !== units.get(base)) return {error:'请检查单位，可用 '+choices(base).join('、')+'。'};
+    const value = convert(number, unit, base);
+    if (!(value>0) || !Number.isFinite(value)) return {error:'这道题需要大于 0 的有限数值。'};
+    if (value < 1e-60 || value > 1e60) return {error:'数值超出范围，请检查指数或单位。'};
+    return {number, unit, value};
+  }
+  // 每差一个数量级，剩余分数减半。对有合理区间的物品，按最近的边界算。
+  function grade(q, value) {
+    if (!Number.isFinite(value) || value<=0) throw new RangeError('需要正的有限估计值');
+    const [lo,hi] = q.range || [q.answer,q.answer];
+    const target = Math.max(lo,Math.min(hi,value));
+    const log = Math.log10(value) - Math.log10(target);
+    const distance = Math.abs(log);
+    return {
+      log, factor:10**distance,
+      // 例如 1000 倍应当是 12.5 分，消除对数的浮点尾差后再舍入。
+      points:Math.round(100 * .5**distance+1e-10),
+      ok:distance <= Math.log10(2)+1e-12
+    };
+  }
+
+  const topics = {
+    life:'日常尺度', visual:'看图估测', motion:'运动与力', fields:'电与磁',
+    energy:'热与能量', waves:'声光与波', micro:'微观世界', space:'宇宙航行'
+  };
+  const routes = {mix:'万物混合', intro:'入门八题', today:'今日八题', ...topics};
+  const catalog = [];
+  const byId = new Map();
+  const g = 9.81, c = 299792458, mu0 = 4*Math.PI*1e-7, e = 1.602176634e-19;
+  const num = x => String(+x.toPrecision(10));
+  // 一个参数组对应一个可重放场景。所有答案、范围和滑尺指数均以题目的默认单位表示。
+  let topic;
+  function series(id, title, art, unit, params, make) {
+    const entry = {id, title, topic, art, unit, variants: params.map((args,v)=>{
+      const [body,answer,hint,why,extra] = make(...args);
+      return {id,title,art,topic,unit,v,body,answer,hint,why,...extra};
+    })};
+    if (byId.has(id) || !units.has(unit)) throw Error('题目配置有误 '+id);
+    byId.set(id, entry);
+    catalog.push(entry);
+  }
+  function card(id, title, art, unit, ...content) {
+    series(id,title,art,unit,[[]],()=>content);
+  }
+  // 结算后开放一项可调的物理量。只选比例律明确的量，其他参数保持不变。
+  const lab = (label,amount,unit,exponent=1,condition='') => ({lab:{label,amount,unit,exponent,condition}});
+  function experiment(q) {
+    const {amount,unit,exponent}=q.lab;
+    // 数量取整数，地球的逃逸速度模型只适用于地表或更远的起点。
+    const factors=['枚','张','层','个地球半径'].includes(unit) ? [1,2,3,4] : [.5,1,2,4];
+    return factors.map(factor=>({
+      factor,input:amount*factor,ratio:factor**exponent,output:q.answer*factor**exponent
+    }));
+  }
+  function prediction(q,rng=Math.random) {
+    const {exponent}=q.lab;
+    const change=Math.abs(exponent)===.5 ? 4 : Math.abs(exponent)>1 ? 2 : rng()<.5 ? 2 : 4;
+    const answer=change**exponent;
+    const distractors=P.shuffle(rng,[1/change,change,change**2,1].filter(k=>k!==answer));
+    return {change,answer,choices:P.shuffle(rng,[answer,...distractors.slice(0,2)])};
+  }
+
+  topic='life';
+  card('egg','一枚鸡蛋有多重？','egg','g',
+    '早餐摊上的中号鸡蛋（欧标 M 级），带壳称，质量约有多少？',58,
+    '想想一盒 10 枚装的鸡蛋，拎起来和一瓶 500 mL 的水相比怎么样？',
+    '欧标 M 级带壳蛋为 53 g 至不足 63 g。取中间的 58 g，十枚约重 0.58 kg。换成重力，一枚约受 0.57 N。',{range:[53,63],source:'egg',...lab('鸡蛋数量',1,'枚',1,'每枚按 58 g 估算')});
+  series('sheet','一张纸有多重？','paper','g',[[80],[70],[100]],gram=>[
+    `一张 A4 纸，包装标注 ${gram} g/m²。估计单张质量。`,gram*.210*.297,
+    'A4 纸的长和宽约为 30 cm 和 21 cm。',
+    `标注的是每平方米的质量。A4 面积约 1/16 m²，拿 ${gram} 除以 16 就非常接近。`,lab('纸张数',1,'张')]);
+  series('water','书包里多了多少质量？','bottle','kg',[[550],[330],[1500],[750]],ml=>[
+    `在空水壶里灌进 ${ml} mL 常温清水。只算新加的水。`,ml/1000,
+    '厨房里量水，1 mL 和 1 g 的数字几乎相同。',
+    '水的密度约为 1 kg/L。每天多带一升水，相当于多背一公斤。',lab('水量',ml,'mL')]);
+  series('room','一屋子空气有多重？','room','kg',[[5,4,3],[8,5,3],[4,3,3]],(l,w,h)=>[
+    `空房间长 ${l} m、宽 ${w} m、高 ${h} m。室温、一个标准大气压下，里面有多少质量的空气？`,l*w*h*1.2,
+    '常温常压下，每立方米空气比一升水还略重。',
+    `空气密度取 1.2 kg/m³，房间容积是 ${l*w*h} m³。能托起热气球的浮力也来自排开的空气。`,lab('房间体积',l*w*h,'m³')]);
+  series('gold','能单手提起这块金子吗？','cube','kg',[[10],[5],[15]],a=>[
+    `实心纯金立方体，棱长 ${a} cm。估算它的质量。`,19.3*a**3/1000,
+    '同样体积的金块大约是水的 19 倍重。',
+    `黄金密度约 19.3 g/cm³。这块金子体积为 ${a**3} cm³。边长翻倍，质量会变为 8 倍。`,lab('棱长',a,'cm',3)]);
+  series('pool','要装多少吨水？','tank','t',[[25,10,2],[50,25,2],[12,6,1.5]],(l,w,h)=>[
+    `长 ${l} m、宽 ${w} m 的平底泳池，水深 ${h} m。估计池水总质量。`,l*w*h,
+    '边长 1 m 的水立方体，质量约 1 吨。',
+    '长、宽和水深相乘就是立方米数。每立方米约 1000 kg，立方米数也就近似吨数。',lab('水深',h,'m')]);
+  series('coin','一叠硬币有多高？','stack','cm',[[50,1.8],[100,1.5],[20,2.2]],(n,d)=>[
+    `把 ${n} 枚厚 ${d} mm 的硬币平放叠好。整摞有多高？`,n*d/10,
+    '先想 10 枚叠起来有多高。',
+    `十枚的高度正好是 ${d} cm，乘上 ${n/10} 就行。`,lab('硬币数量',n,'枚')]);
+  series('rain','屋顶接住了多少雨？','rain','L',[[10,80],[25,40],[5,120],[50,60]],(mm,area)=>[
+    `一阵雨下了 ${mm} mm，水平屋顶面积 ${area} m²。忽略流失，能收集多少水？`,mm*area,
+    '1 平方米上铺 1 毫米厚的水，恰是一升。',
+    `${mm} mm 降雨让每平方米接到 ${mm} L 水。雨量乘面积就是总升数。`,lab('降雨量',mm,'mm')]);
+  series('foil','铝箔有多薄？','paper','μm',[[27,1],[54,1],[81,2]],(m,a)=>[
+    `面积 ${a} m² 的纯铝箔重 ${m} g。估算铝箔的厚度。`,m/a/2.7,
+    '铝的密度约 2.7 g/cm³。用质量除密度，先找体积。',
+    '1 cm³ 的金属均匀铺在 1 m² 上恰好是 1 μm 厚。把总克数除以 2.7，再除以平方米数。',lab('铺开面积',a,'m²',-1)]);
+  series('bottleFill','装满水杯要多久？','bottle','s',[[6,300],[3,500],[8,600]],(flow,ml)=>[
+    `水龙头每分钟流出 ${flow} L 水。接满一个 ${ml} mL 的空杯要几秒？`,ml*.06/flow,
+    '先想每秒能流出几毫升。',
+    `把每分钟 ${flow*1000} mL 除以 60，得到约 ${format(flow*1000/60)} mL/s。杯子容量再除以流速。`,lab('流量',flow,'L/min',-1)]);
+  series('roll','胶带拉开有多长？','roll','m',[[100,60,.1],[80,40,.08],[65,35,.04]],(d,b,h)=>[
+    `一卷紧密卷绕的胶带，外径 ${d} mm，纸芯外径 ${b} mm，带厚 ${h} mm。展开有多长？`,Math.PI*(d*d-b*b)/(4*h*1000),
+    '从侧面看，胶带占的圆环面积等于展开长度乘厚度。',
+    '圆环面积是 π(D²−d²)/4。用平方毫米除以带厚的毫米数，再除以 1000 就是米。',lab('带厚',h,'mm',-1,'胶带外径和纸芯直径不变')]);
+  series('iceberg','浮冰露出多少？','ice','cm',[[100],[50],[200]],h=>[
+    `一块高 ${h} cm 的长方体纯冰平稳浮在淡水里，顶面水平。水面上露出多高？`,h*.083,
+    '冰比水轻一点点。浮力等于整块冰的重力。',
+    '冰的密度约是淡水的 91.7%，等截面的冰块就有约 8.3% 的高度露出水面。',lab('整块高度',h,'cm')]);
+
+  // 图中尺寸直接由下列参数生成，文字替代描述可供读屏使用。
+  topic='visual';
+  series('tree','这棵树有多高？','tree','m',[[6],[4],[8],[5],[7]],n=>[
+    '树和身高 1.70 m 的徒步者站在同一平地上，离你一样远。看图估计从树根到树梢的高度。',1.7*n,
+    '沿树干向上，想象能竖着叠放几位徒步者。',
+    `图中树高约等于 ${n} 个身高。用 ${n} × 1.70 m 就能估出来。同一距离是能直接比高度的关键。`,
+    {n,alt:`树高约为身边徒步者身高的 ${n} 倍。`, ...lab('高度比（树/人）',n,'倍',1,'人的身高仍为 1.70 m')}]);
+  series('tower','灯塔的影子有多长？','shadow','m',[[3,2,5],[2,1.5,6],[4,2,4]],(shadow,h,n)=>[
+    `同一时刻，${h} m 高的标杆影长 ${shadow} m。图上两道影子按同一比例画出，估计灯塔的影长。`,shadow*n,
+    '用标杆的影子当尺，量一量长影子。',
+    `灯塔的影子是短影子的 ${n} 倍。光线平行，地面水平，塔高也约为标杆的 ${n} 倍，即 ${h*n} m。`,
+    {n,h,shadow,alt:`灯塔影长是标杆影长的 ${n} 倍。`}]);
+  series('floors','楼顶离地多高？','floors','m',[[8,3],[6,3.2],[10,3],[5,3.6]],(n,h)=>[
+    `每排窗户代表一层，层高均为 ${h} m。看图估计从地面到平屋顶的高度，忽略屋顶护栏。`,n*h,
+    '只数竖直方向有几排窗。',
+    `一共 ${n} 层，叠起来的总高就是 ${n} × ${h} m。估街景时一层楼可以粗略看作 3 m。`,
+    {n,alt:`图中的楼房有 ${n} 排窗户。`, ...lab('层高',h,'m')}]);
+  series('gauge','量筒里有多少水？','gauge','mL',[[7,20],[13,10],[9,5],[16,25]],(n,step)=>[
+    `量筒每个小格代表 ${step} mL，底线为零。看液面的最低点，估一估体积。`,n*step,
+    '每 5 格画一条长线，先找最近的长线。',
+    `液面的最低点在第 ${n} 格，体积就是 ${n} × ${step} mL。读数时视线要与液面齐平。`,
+    {n,step,alt:`液面最低点位于第 ${n} 个小格。`}]);
+  series('aquarium','鱼缸里装了多少水？','aquarium','L',[[6,60,30,40],[8,80,40,50],[4,40,25,30]],(n,l,w,h)=>[
+    `鱼缸内长 ${l} cm、宽 ${w} cm、高 ${h} cm。按图中液面估计水量，忽略缸内摆件体积。`,l*w*h*n/10000,
+    '先估装了几成。每 1000 cm³ 就是 1 L。',
+    `装满约 ${l*w*h/1000} L，液面到达缸高的 ${n} 成，所以按满缸的 ${n*10}% 算。`,
+    {n,alt:`水面达到鱼缸高度的 ${n} 成。`, ...lab('缸底面积',l*w,'cm²',1,'水深不变')}]);
+  series('scope','示波器在测多少赫兹？','scope','Hz',[[2,2],[4,2],[5,5],[2,10]],(n,ms)=>[
+    `横向每大格是 ${ms} ms。波形从左到右重复，估计信号的频率。`,1000/(n*ms),
+    '从一个波峰到下一个波峰是一个周期，注意毫秒要换成秒。',
+    `相邻波峰跨 ${n} 格，周期 T = ${n*ms} ms。每秒重复次数 f = 1/T。`,
+    {n,ms,alt:`相邻波峰相距 ${n} 个大格。`, ...lab('每格时长',ms,'ms',-1,'波形每周期跨过的格数不变')}]);
+  series('spring','弹簧有多硬？','spring','N/m',[[4,2],[3,1.2],[6,4],[5,1]],(n,m)=>[
+    `左边是原长，右边挂上 ${m} kg 砝码后静止。标尺每格 1 cm。估计弹簧的劲度系数。`,m*g*100/n,
+    '只看弹簧下端的位移。伸长量换成米，用砝码重力除以它。',
+    `弹簧伸长 ${n} cm。静止时 kΔx = mg，约 ${format(m*g,3)} N 的力除以 ${n/100} m 就得到 k。`,
+    {n,m,alt:`右侧弹簧下端比左侧低 ${n} 格。`}]);
+  series('strobe','小球飞得有多快？','strobe','m/s',[[5,20,10],[4,10,5],[6,50,20]],(n,ms,cm)=>[
+    `同一颗球每隔 ${ms} ms 曝光一次，横向标尺每小格 ${cm} cm。估计水平速度。`,n*cm*10/ms,
+    '对比相邻两次球心的位置，不要把球的直径算进去。',
+    `两次曝光间球心相隔 ${n} 格，即 ${n*cm} cm。速度等于位移除以 ${ms/1000} s。`,
+    {n,alt:`每相邻两个球心横向相隔 ${n} 小格。`, ...lab('曝光间隔',ms,'ms',-1,'每次曝光间的位移不变')}]);
+  series('bridge','这座桥跨了多远？','bridge','m',[[6,4.5],[5,4],[8,4.5]],(n,l)=>[
+    `桥面上一辆车长 ${l} m。从正侧面看，两端桥墩中心相距多远？`,l*n,
+    '把车沿桥面首尾相接，想象能排下几辆。',
+    `跨度约为 ${n} 辆车的长度。用熟悉的物体作参照，比凭空想米数容易。`,
+    {n,alt:`两桥墩中心之间约能排下 ${n} 辆车。`}]);
+  series('blocks','这堆方块有多重？','blocks','kg',[[3,2,2,200],[4,2,3,150],[3,3,3,250]],(w,d,h,m)=>[
+    `小方块码成没有空隙的长方体，每块质量 ${m} g。把看不见的也算上，总质量是多少？`,w*d*h*m/1000,
+    '从顶面数出每层块数，再乘层数。',
+    `每层 ${w} × ${d} 块，共 ${h} 层，合计 ${w*d*h} 块。克数除以 1000 就是千克数。`,
+    {w,d,h,alt:`方块堆长 ${w} 块、宽 ${d} 块、高 ${h} 块。`, ...lab('层数',h,'层')}]);
+  series('ripple','水波传播得多快？','ripple','m/s',[[3,2],[4,5],[2,4]],(n,f)=>[
+    `俯看水面，亮圈是相邻的波峰，波源每秒振动 ${f} 次。按图中标尺估计波速。`,n*.1*f,
+    '量相邻两圈的半径差，这就是波长。',
+    `相邻波峰相距约 ${n*10} cm，每秒通过 ${f} 个周期，故 v = λf。`,
+    {n,alt:`标尺每格 10 cm，相邻亮圈半径差 ${n} 格。`}]);
+  series('lever','跷跷板如何平衡？','lever','kg',[[2,4,40],[4,3,30],[3,1,15],[1,3,75]],(l,r,m)=>[
+    `左侧物块质量 ${m} kg。支点两边每格一样长，忽略木板质量。右侧要放多重的物块才平衡？`,m*l/r,
+    '从中间支点开始，数两边物块中心的格数。',
+    `平衡时两边力矩相等。左边 ${l} 格，右边 ${r} 格，用 ${m} × ${l} ÷ ${r} 就能求出右侧质量。`,
+    {l,r,m,alt:`左边力臂 ${l} 格，右边力臂 ${r} 格。`, ...lab('左侧质量',m,'kg')}]);
+
+  topic='motion';
+  series('fall','落地要多久？','drop','s',[[20],[5],[45],[80]],h=>[
+    `在地球上，把小球从 ${h} m 高处静止释放。忽略空气阻力，它多久落地？`,Math.sqrt(2*h/g),
+    '第一秒落下约 5 m，前两秒合计约 20 m。',
+    `从静止开始，h = gt²/2。把 ${h} 除以约 5 再开方，高度增加到 4 倍，用时才翻倍。`,lab('释放高度',h,'m',.5)]);
+  series('speed','一秒开出多远？','car','m',[[72],[120],[36],[90]],v=>[
+    `一辆车以 ${v} km/h 匀速行驶。一秒钟，它能向前开多远？`,v/3.6,
+    '1 小时有 3600 秒，1 千米有 1000 米。',
+    `公里每小时除以 3.6 就是米每秒。${v} km/h 相当于每秒行进约 ${format(v/3.6,3)} m。`,lab('速度',v,'km/h')]);
+  series('brake','刹车后还要滑多远？','car','m',[[72,5],[36,5],[90,6],[108,5]],(v,a)=>[
+    `小车初速 ${v} km/h，随后以 ${a} m/s² 匀减速。模型里从开始减速到完全停下，走了多远？`,Math.pow(v/3.6,2)/(2*a),
+    '匀减速到零，平均速度是初速的一半。先把初速换成 m/s。',
+    `初速 ${num(v/3.6)} m/s，除以减速度得到停车时间。用平均速度乘时间，即 s = v²/(2a)。`,lab('初速度',v,'km/h',2,'减速度不变')]);
+  series('throw','抛出的球能升多高？','drop','m',[[10],[20],[5],[15]],v=>[
+    `在地球上把球以 ${v} m/s 竖直向上抛。忽略空气阻力，最高点比出手处高多少？`,v*v/(2*g),
+    '重力让竖直速度每秒减少约 10 m/s。',
+    '到最高点时动能全部变成重力势能，mv²/2 = mgh，质量约掉了。',lab('初速度',v,'m/s',2)]);
+  series('pendulum','单摆多久来回一次？','pendulum','s',[[1],[.25],[4],[2]],l=>[
+    `地球上一个摆长 ${l} m 的单摆，小角度摆动。从左端出发再回到左端，需要多久？`,2*Math.PI*Math.sqrt(l/g),
+    '来回一次才是完整周期。摆长 1 m 的单摆，一趟约 1 秒。',
+    '小角度单摆周期 T ≈ 2π√(L/g)。摆长变成四倍，周期才变成两倍，与摆球质量无关。',lab('摆长',l,'m',.5,'摆角仍然很小')]);
+  series('eggWeight','鸡蛋受到多大重力？','egg','N',[[60],[55],[50]],m=>[
+    `质量 ${m} g 的鸡蛋静放在地球表面的秤盘上。估计它受到的重力。`,m*.001*g,
+    '1 kg 的物体在地球表面受到约 10 N 的重力。',
+    `质量要换成千克。重力 F = mg ≈ ${m*.001} × 9.81 N。秤上常见的克是质量单位。`,lab('重力加速度',g,'m/s²')]);
+  series('dive','水压增加多少？','dive','kPa',[[10],[2],[30],[5]],h=>[
+    `从淡水水面下潜到 ${h} m 深。只算水造成的压强增量，忽略水的压缩。`,g*h,
+    '想象头顶有一根一直通到水面的水柱。',
+    '水柱产生的压强是 ρgh。淡水每深 1 m 约增加 9.8 kPa，10 m 大致增加一个大气压。',lab('深度',h,'m')]);
+  series('turn','转弯时加速度多大？','turn','m/s²',[[10,20],[5,10],[20,100],[15,30]],(v,r)=>[
+    `小车以 ${v} m/s 的恒定速率沿半径 ${r} m 的圆弧行驶。向心加速度多大？`,v*v/r,
+    '方向变化也会产生加速度。速度翻倍，需要的向心加速度变为四倍。',
+    `圆周运动的向心加速度 a = v²/r，代入 ${v}² ÷ ${r}。它一直指向圆心。`,lab('速率',v,'m/s',2)]);
+  series('lift','电梯起步时有多重？','lift','N',[[60,2],[50,1],[80,1.5]],(m,a)=>[
+    `质量 ${m} kg 的人站在电梯里，电梯正以 ${a} m/s² 向上加速。地板对人的支持力多大？`,m*(g+a),
+    '向上加速时，支持力要比重力大一些。',
+    `支持力减去重力才是合力。F = m(g + a)，相当于在重力加速度 ${num(g+a)} m/s² 的星球上站着。`,lab('人体质量',m,'kg')]);
+  series('kick','接住球要用多大力？','ball','N',[[.4,20,.1],[.5,10,.2],[.2,25,.05]],(m,v,t)=>[
+    `质量 ${m} kg 的球以 ${v} m/s 水平飞来，用 ${t} s 把它接停。平均水平作用力有多大？`,m*v/t,
+    '动量变化相同，缓冲时间越长，平均力越小。',
+    `动量变化量是 ${num(m*v)} kg·m/s。平均力为动量变化量除以时间，这就是接球时手往回收的用处。`,lab('缓冲时间',t,'s',-1)]);
+  series('slide','箱子能滑出多远？','cube','m',[[4,.2],[6,.3],[5,.25]],(v,mu)=>[
+    `木箱以 ${v} m/s 滑上水平地面，动摩擦因数 ${mu}。只考虑滑动摩擦，到停下前滑行多远？`,v*v/(2*mu*g),
+    '摩擦力持续消耗动能，减速度大小约为摩擦因数乘 g。',
+    '摩擦力做的功抵消初动能，μmgs = mv²/2。同样初速和摩擦因数下，轻重不同的箱子能滑同样远。',lab('摩擦因数',mu,'',-1)]);
+  series('cart','碰上后一起多快？','cart','m/s',[[2,3,5],[1,1,6],[3,1,6]],(m,n,v)=>[
+    `${m} kg 的小车以 ${v} m/s 撞上静止的 ${n} kg 小车，两车粘在一起。水平面光滑，碰后速度多少？`,m*v/(m+n),
+    '总动量不变。碰后需要带动两辆小车。',
+    `初动量 ${m*v} kg·m/s，除以两车合计的 ${m+n} kg。粘在一起的碰撞会损失一部分动能。`,lab('初速度',v,'m/s')]);
+
+  topic='fields';
+  // 四环电阻依次编码两个有效数字、十进制倍率和容差。插图与标称阻值共用参数。
+  function resistor(ohms) {
+    const power=Math.floor(Math.log10(ohms))-1;
+    const pair=Math.round(ohms/10**power);
+    if(pair*10**power!==ohms||power<0||power>9)throw Error('无法用当前色环表示 '+ohms+' Ω');
+    const bands=[Math.floor(pair/10),pair%10,power];
+    const colors=bands.map(digit=>'黑棕红橙黄绿蓝紫灰白'[digit]).join('、');
+    return {bands,source:'bands',alt:'图中电阻的前三环为'+colors+'，表示 '+pair+' × '+10**power+' Ω。'};
+  }
+  const coils = [[1,1,2,1000],[1,.5,1,250],[4,1,3,1200],[.2,.2,.8,200]];
+  series('coil','螺线管中心的磁场有多强？','coil','mT',coils,(i,d,l,n)=>[
+    `空心螺线管通 ${i} A 电流，直径 ${d} m，长 ${l} m，均匀密绕 ${n} 匝。估算几何中心的磁感应强度 B。`,mu0*n*i/Math.hypot(l,d)*1e3,
+    '先按长螺线管估算。每米匝数乘电流，再乘 μ₀ ≈ 1.26 × 10⁻⁶ T·m/A。有限长度会让结果稍小。',
+    `薄壁线圈的中心 B ≈ μ₀NI/√(L²+D²)，D 是直径。按无限长近似会得到 ${format(mu0*n*i/l*1e3,3)} mT，再考虑两端漏磁。`,
+    {i,d,l,n,source:'coil',...lab('电流',i,'A',1,'线圈形状和匝数不变')}]);
+  series('fieldH','磁场强度 H 有多大？','coil','A/m',coils,(i,d,l,n)=>[
+    `空心螺线管直径 ${d} m，长 ${l} m，均匀密绕 ${n} 匝，通 ${i} A。估算中心的磁场强度 H，单位是 A/m。`,n*i/Math.hypot(l,d),
+    '先想每米有多少安匝。有限长螺线管还要乘一个小于 1 的系数。',
+    '薄壁均匀绕组的中心 H ≈ NI/√(L²+D²)，D 是直径。空气中 B ≈ μ₀H，前者用 T，后者用 A/m。',{i,d,l,n,source:'coil',...lab('匝数',n,'匝',1,'线圈形状和电流不变')}]);
+  series('oxide','电解电容里电场有多强？','capacitor','V/m',[[10,20],[6,15],[25,40],[5,25]],(v,d)=>[
+    `铝电解电容器的阳极氧化膜厚 ${d} nm，膜两侧电压为 ${v} V。估计膜内沿厚度方向的平均电场强度。`,v/d*1e9,
+    '电压差除以膜厚。注意纳米换成米要乘 10⁻⁹，电容外壳的尺寸用不上。',
+    `氧化铝薄膜是介质。平均场强 E = U/d，${v} V ÷ ${d} nm = ${num(v/d)} V/nm。换成每米数值就放大十亿倍。`,
+    {voltage:v,d,source:'oxide',...lab('膜厚',d,'nm',-1,'膜两侧电压不变')}]);
+  series('loop','单匝圆环能产生多强的磁场？','loop','μT',[[1,1],[2,.4],[5,2]],(i,d)=>[
+    `真空中一根细导线弯成直径 ${d} m 的单匝圆环，通 ${i} A 电流。圆心的磁感应强度有多大？`,mu0*i/d*1e6,
+    '单匝圆环中心 B 与电流成正比，与半径成反比。',
+    'B = μ₀I/(2R) = μ₀I/D。直径 1 m 的圆环每通 1 A 电流，中心只增加约 1.26 μT。',lab('直径',d,'m',-1)]);
+  series('wire','导线旁边的磁场有多强？','wire','μT',[[1,1],[10,5],[2,10],[5,2]],(i,r)=>[
+    `一根很长的直导线通 ${i} A 直流电，距导线轴线 ${r} cm。只算这根导线在空气中产生的磁感应强度。`,20*i/r,
+    '磁场绕着导线转，离得越远，同一圈分摊的磁场越弱。',
+    '长直导线外 B = μ₀I/(2πr)。记住 1 A、1 cm 对应 20 μT，就可以按比例推算。',lab('距离',r,'cm',-1)]);
+  card('earthB','指南针感受到多强的磁场？','compass','μT',
+    '远离人造磁体和电器，估算地球表面主磁场的总磁感应强度，允许不同地点的差异。',45,
+    '地磁很弱。1 A 的长直导线在 1 cm 外能产生约 20 μT，已经与它相当。',
+    '地表主磁场大约为 0.24 至 0.66 G。1 G 等于 100 μT，换算后只有几十微特斯拉。',{range:[24,66],source:'earth'});
+  series('flux','线圈中感应出多少电压？','coil','V',[[100,.01,.5,.1],[200,.02,.2,.05],[500,.01,.4,.2]],(n,a,b,t)=>[
+    `${n} 匝线圈每匝面积 ${a} m²，垂直穿过线圈平面的均匀磁场在 ${t} s 内从 0 升到 ${b} T。平均感应电动势大小是多少？`,n*a*b/t,
+    '先算单匝磁通变化量，再想它在多长时间内发生。',
+    '法拉第电磁感应定律给出 |ε| = NΔΦ/Δt。这里每匝磁通变化量是面积乘磁感应强度的变化量。',lab('变化时间',t,'s',-1)]);
+  series('plate','两块金属板之间呢？','plates','V/m',[[9,3],[12,2],[5,.5],[100,5]],(v,d)=>[
+    `平行金属板相距 ${d} mm，电压差 ${v} V。忽略边缘效应，估计板间电场强度。`,1000*v/d,
+    '相同电压挤在更短距离里，电场会更强。',
+    `均匀场 E = U/d。每毫米 ${num(v/d)} V，就是每米 ${num(1000*v/d)} V。`,lab('板间距',d,'mm',-1)]);
+  series('capacitance','两片铜箔有多大电容？','plates','pF',[[100,1],[25,.5],[50,2]],(a,d)=>[
+    `两片平行铜箔正对面积 ${a} cm²，空气间隙 ${d} mm。忽略边缘效应，估算电容量。`,8.8541878*.1*a/d,
+    '空气的介电常数近似 8.85 pF/m。把面积和间距都换成米制。',
+    '平行板电容 C ≈ ε₀A/d。正对面积越大、电极越近，电容越大。注意 1 cm² 是 10⁻⁴ m²。',lab('正对面积',a,'cm²')]);
+  series('charge','电容上存了多少电荷？','capacitor','μC',[[100,5],[470,12],[22,3],[10,9]],(uf,v)=>[
+    `一个 ${uf} μF 的理想电容充到 ${v} V。估计一个极板上电荷量的绝对值。`,uf*v,
+    '1 F 的电容每增加 1 V 电压，极板就多存 1 C 电荷。',
+    'Q = CU。用微法乘伏特，结果就是微库仑。两块极板上的电荷大小相等，符号相反。',lab('电压',v,'V')]);
+  series('capEnergy','电容存下了多少能量？','capacitor','mJ',[[1000,10],[470,5],[100,12],[220,3]],(uf,v)=>[
+    `把 ${uf} μF 电容从零充到 ${v} V。电场里储存的能量是多少？`,uf*v*v/2000,
+    '充电过程中电容电压从零升到终值，平均每库仑获得终值一半的能量。',
+    '储能 W = CU²/2。以 μF 和 V 代入得到 μJ，要换成 mJ 再除以 1000。',lab('电压',v,'V',2)]);
+  series('rc','电容充到六成要多久？','rc','ms',[[10,10],[1,10],[47,1],[2,22],[100,10]],(r,uf)=>[
+    `直流电源通过 ${r} kΩ 电阻给 ${uf} μF 空电容充电。达到最终电压的 63.2% 大约要多久？`,r*uf,
+    '63.2% 接近 1 − 1/e，正好对应一个时间常数。',
+    'RC 充电曲线为 1 − exp(−t/RC)。一个时间常数 τ = RC，用 kΩ 乘 μF 就是毫秒。',{...lab('电阻',r,'kΩ'),source:'rc'}]);
+  series('ohm','这个电阻流过多大电流？','resistor','mA',[[3.3,1],[5,2.2],[12,4.7],[9,10]],(v,r)=>[
+    `${r} kΩ 的电阻两端电压为 ${v} V。估计流过它的电流。`,v/r,
+    '一千欧的电阻，两端每伏对应一毫安。',
+    `欧姆定律 I = U/R。用伏特除以千欧，直接得到毫安，计算 ${v} ÷ ${r} 即可。`,{...resistor(r*1000),...lab('电阻',r,'kΩ',-1)}]);
+  series('heatR','电阻每秒发多少热？','resistor','W',[[10,100],[5,50],[12,24],[3,1000]],(v,r)=>[
+    `阻值 ${r} Ω 的理想电阻接在 ${v} V 恒压源两端。估算发热功率。`,v*v/r,
+    '先用欧姆定律求电流，再乘两端电压。',
+    '电功率 P = UI = U²/R。保持电阻不变，电压翻倍，电流也翻倍，发热功率变为四倍。',{...resistor(r),...lab('两端电压',v,'V',2)}]);
+  series('copper','铜线电阻有多小？','wire','Ω',[[10,1],[100,2.5],[5,2],[20,1]],(l,a)=>[
+    `室温铜线全长 ${l} m，截面积 ${a} mm²。取电阻率 1.7 × 10⁻⁸ Ω·m，估算直流电阻。`,.017*l/a,
+    '1 mm² 是 10⁻⁶ m²。线越长，阻值越大，线越粗，阻值越小。',
+    'R = ρL/A。一米长、截面为一平方毫米的铜线约为 17 mΩ。',lab('截面积',a,'mm²',-1)]);
+  series('coulomb','两个带电小球相斥多强？','charges','N',[[1,10],[2,10],[3,50],[1,30]],(uc,cm)=>[
+    `真空中两个点电荷各带 +${uc} μC，相距 ${cm} cm。静电斥力有多大？`,8.98755e9*(uc*1e-6/(cm*.01))**2,
+    '库仑常量约为 9 × 10⁹ N·m²/C²，力随距离的平方衰减。',
+    '库仑定律 F = kq₁q₂/r²。微库仑变为库仑要乘 10⁻⁶，厘米变为米要乘 10⁻²。',lab('电荷间距',cm,'cm',-2)]);
+
+  topic='energy';
+  series('tea','烧开一壶水要多久？','kettle','min',[[1,20,1500],[1.5,20,1800],[.5,25,1000]],(l,t,w)=>[
+    `${l} L 水从 ${t} ℃ 加热至 100 ℃，电水壶功率 ${w} W。假设热量全部给水，需要几分钟？`,l*4180*(100-t)/w/60,
+    '一升水升温 1 ℃ 需要约 4.2 kJ。1 kW 的壶每秒供应 1 kJ。',
+    `水吸热 Q = mcΔT，约 ${format(l*4.18*(100-t))} kJ。用能量除以功率得到秒数，再换成分钟。`,lab('水量',l,'L')]);
+  series('melt','冰块化完要吸多少热？','ice','kJ',[[100],[250],[30],[500]],m=>[
+    `在标准大气压下，让 ${m} g、0 ℃ 的纯冰恰好变成 0 ℃ 的水。吸热多少？`,m*.334,
+    '温度不变也要吸热。1 g 冰熔化约需 334 J。',
+    '熔化热 Q = mL。融化一克冰所需的热量，大致能让一克水升温 80 ℃。',lab('冰的质量',m,'g')]);
+  series('steam','变成蒸汽要多少能量？','kettle','kJ',[[100],[10],[500]],m=>[
+    `在标准大气压下，让 ${m} g 沸水全部汽化成 100 ℃ 水蒸气。需要吸收多少热量？`,m*2.26,
+    '把水变成蒸汽的汽化热约为 2.26 MJ/kg。',
+    '一克沸水变成蒸汽需要约 2.26 kJ，比把一克水从 0 ℃ 加热到 100 ℃ 的能量还要多五倍左右。',lab('沸水质量',m,'g')]);
+  series('battery','手机电池存了多少能量？','battery','Wh',[[5000,3.8],[4000,3.85],[3000,3.7]],(mah,v)=>[
+    `电池容量 ${mah} mAh，以 ${v} V 作为平均放电电压。估计从满电到放空能输出多少电能。`,mah*v/1000,
+    '先把毫安时换成安时，再乘电压。',
+    `电量是 ${mah/1000} Ah，乘 ${v} V 得到瓦时。瓦时是能量单位，1 Wh 等于 3600 J。`,lab('电池容量',mah,'mAh')]);
+  series('lamp','一度电能照多久？','lamp','h',[[10],[5],[25],[60]],w=>[
+    `一盏灯稳定消耗 ${w} W 功率。用掉 1 kWh 电能，灯能亮多少小时？`,1000/w,
+    '一度电能支撑一千瓦的电器运行一小时。',
+    '1 kWh 就是 1000 Wh，除以灯的瓦数就是小时。功率减半，续航翻倍。',lab('功率',w,'W',-1)]);
+  series('climb','爬上山要做多少功？','mountain','kJ',[[65,500],[80,1000],[55,300]],(m,h)=>[
+    `徒步者连装备共 ${m} kg，海拔净增加 ${h} m。只计重力势能的增加量，是多少？`,m*g*h/1000,
+    '粗算时，每千克上升一米增加约 10 J。',
+    '重力势能变化 ΔE ≈ mgh。走哪条路到同一高度，势能增加都一样。人体实际消耗还会更多。',lab('爬升高度',h,'m')]);
+  series('kinetic','行驶的汽车带着多少动能？','car','kJ',[[1500,72],[1000,36],[2000,108]],(m,v)=>[
+    `质量 ${m} kg 的车以 ${v} km/h 行驶。忽略车轮自转，估算相对地面的动能。`,.0005*m*(v/3.6)**2,
+    '把公里每小时除以 3.6，再把速度平方。',
+    `速度是 ${num(v/3.6)} m/s。动能 E = mv²/2，速度增至两倍，动能增至四倍。`,lab('车速',v,'km/h',2)]);
+  series('panel','太阳能板能输出多少瓦？','panel','W',[[2,20,1000],[1.5,18,800],[4,22,900]],(a,eff,sun)=>[
+    `阳光垂直照射 ${a} m² 光伏板，辐照度 ${sun} W/m²，转换效率 ${eff}%。估计输出电功率。`,a*eff*sun/100,
+    '先看板子一共接住了多少瓦的阳光。',
+    `入射功率约 ${a*sun} W，其中只有 ${eff}% 转成电能。乘面积、乘效率就得到输出。`,lab('板面积',a,'m²')]);
+  series('mix','冷热水混在一起有多热？','bottle','℃',[[1,90,2,15],[2,80,1,20],[3,60,1,10]],(a,t,b,u)=>[
+    `把 ${a} kg、${t} ℃ 的热水与 ${b} kg、${u} ℃ 的冷水混合。忽略热损失和容器吸热，最终是几摄氏度？`,(a*t+b*u)/(a+b),
+    '质量更大的那份水，在最终温度里占的权重更大。',
+    `双方比热容相同，热平衡温度就是质量加权平均值 (${a} × ${t} + ${b} × ${u}) ÷ ${a+b}。`]);
+  series('expansion','钢桥热天伸长多少？','bridge','mm',[[100,30],[50,40],[200,20]],(l,t)=>[
+    `长 ${l} m 的钢梁自由升温 ${t} ℃，线膨胀系数取 1.2 × 10⁻⁵ /℃。估算伸长量。`,.012*l*t,
+    '一米钢梁升温 1 ℃ 只伸长约 0.012 mm。',
+    '线膨胀 ΔL = αLΔT。单米变化很小，积累到整座桥就值得留出伸缩缝了。',lab('钢梁长度',l,'m')]);
+  series('engine','发动机要输出多大功率？','car','kW',[[500,20],[800,30],[350,25]],(f,v)=>[
+    `车辆匀速 ${v} m/s 行驶，总阻力 ${f} N。忽略传动损耗，发动机的机械功率是多少？`,f*v/1000,
+    '匀速时驱动力正好抵消阻力。每秒做的功就是功率。',
+    `力沿速度方向，P = Fv。每秒克服阻力做功 ${f*v} J，和每秒消耗的燃料能量还差一个效率因子。`,lab('阻力',f,'N')]);
+  series('hydro','落水能推动多大发电机？','waterfall','kW',[[2,10],[5,8],[.5,20]],(flow,h)=>[
+    `每秒有 ${flow} m³ 水流过 ${h} m 的落差。理想情况下重力势能全部转为电能，发电功率多大？`,flow*h*g,
+    '先想每秒流下多少千克水，再乘以 g 和高度。',
+    `每秒 ${flow*1000} kg 水下降 ${h} m。理想水电功率 P = ρgQh，实际还要乘上效率。`,lab('水流量',flow,'m³/s')]);
+
+  topic='waves';
+  series('thunder','闪电离你有多远？','storm','km',[[6],[3],[10],[15]],t=>[
+    `夜里看见一道闪电，${t} 秒后听见雷声。气温约 20 ℃，忽略风和光传播时间，估计距离。`,343*t/1000,
+    '空气里声音走一千米大约要 3 秒。',
+    `20 ℃ 下声速约 343 m/s，乘 ${t} s 就得到米数。雷声从闪电处传来，只走单程。`,{source:'sound',...lab('时间差',t,'s')}]);
+  series('echo','崖壁在多远的地方？','mountain','m',[[2],[.5],[1.2],[3]],t=>[
+    `面对崖壁拍手，过了 ${t} s 听到回声。空气约 20 ℃，估计你到崖壁的距离。`,343*t/2,
+    '回声从你这里出发，又回到你这里。',
+    '20 ℃ 时声速约 343 m/s，声音先到崖壁再折返。手到崖壁只有总路程的一半。',lab('回声时间',t,'s')]);
+  series('sonar','海底在多深处？','sonar','m',[[.4],[2],[1.6],[4]],t=>[
+    `船底声呐竖直向下发出脉冲，${t} s 后收到海底回波。忽略水温和盐度变化，估计水深。`,1500*t/2,
+    '海水里的声速约为空气中的四倍多。回波走了往返两趟。',
+    '海水中声速取 1500 m/s，水深就是回波时间乘声速再除以二。温度、盐度和压强都会影响声速。',{source:'sea',...lab('回波时间',t,'s')}]);
+  series('wifi','无线信号的波长有多长？','antenna','cm',[[2.4],[5],[6]],f=>[
+    `路由器发出 ${f} GHz 的电磁波，估计它在空气中的波长。`,c/(f*1e7),
+    '1 GHz 是每秒十亿次，电磁波每秒传播约三亿米。',
+    '波长 λ = c/f。以 GHz 为频率单位，直接用 30 除以频率，就能估出厘米数。',lab('频率',f,'GHz',-1)]);
+  series('radio','广播的一个波有多长？','antenna','m',[[100],[90],[106]],f=>[
+    `调频广播频率 ${f} MHz。估计电波在空气中一个周期前进的距离。`,c/(f*1e6),
+    '电波走的是光速。MHz 是每秒百万次。',
+    '用每秒约三亿米除以每秒的周期数。100 MHz 左右的调频广播，波长与一层楼的高度相当。',lab('频率',f,'MHz',-1)]);
+  series('tuning','音叉声的波长有多长？','tuning','cm',[[440],[256],[880],[1000]],f=>[
+    `音叉每秒振动 ${f} 次。在 20 ℃ 的静止空气中，声波波长是多少？`,34300/f,
+    '声速约 343 m/s。波长是一个周期内声音向前传播的距离。',
+    `λ = v/f，先算 343 ÷ ${f} 米，再乘 100 得到厘米。频率越高，波长越短。`,lab('频率',f,'Hz',-1)]);
+  series('fiber','光纤传输有多快？','fiber','ms',[[1000],[200],[50],[5000]],km=>[
+    `一段 ${km} km 的光纤，群折射率约 1.5。光信号从头到尾要多久？只算单程传播。`,km*1.5e6/c,
+    '光在这种光纤里每秒约走二十万千米。',
+    '群速度 v = c/n。每千米光纤会带来约 5 μs 的传播时间，设备处理时间还要另算。',lab('光纤长度',km,'km')]);
+  series('laser','这束光每秒振动多少次？','prism','THz',[[532],[650],[405],[1064]],nm=>[
+    `单色光的真空波长为 ${nm} nm。估计它的频率。`,c/(nm*1000),
+    '真空光速约为 3 × 10⁸ m/s，1 THz 是每秒 10¹² 次。',
+    'f = c/λ。波长用纳米表示时，拿约 300000 除以纳米数，就能得到太赫兹数。',lab('波长',nm,'nm',-1)]);
+  series('lens','透镜的焦距有多长？','lens','cm',[[2],[4],[5],[2.5]],d=>[
+    `一枚空气中的薄凸透镜，屈光力为 +${d} D。平行光聚焦在距透镜多远处？`,100/d,
+    '屈光度 D 是以米计的焦距的倒数。',
+    `平行光在焦平面会聚。焦距 f = 1/${d} m，再乘 100 就是厘米。`,lab('屈光力',d,'D',-1)]);
+  series('mirror','镜中的你有多远？','mirror','m',[[1.5],[.8],[2.2]],d=>[
+    `你离一面平面镜 ${d} m。你的眼睛到镜中对应虚像的直线距离有多远？`,2*d,
+    '像在镜面后方，与你关于镜面对称。',
+    '到镜面的距离和从镜面到虚像的距离相同。你向镜子前进一步，自己和像的间距缩短两步。',lab('人到镜面距离',d,'m')]);
+  series('string','绷紧的弦会振多快？','string','Hz',[[1,100],[.5,220],[.8,320]],(l,v)=>[
+    `两端固定的弦长 ${l} m，横波沿弦传播速度 ${v} m/s。估算基频。`,v/(2*l),
+    '基频下两端是波节，中间是唯一的波腹。一整根弦容下半个波长。',
+    `基频对应波长 2L = ${l*2} m。频率 f = v/(2L)，弦长减半时基频翻倍。`,lab('弦长',l,'m',-1)]);
+  series('intensity','走远后声音弱了多少？','ripple','倍',[[2,6],[1,4],[5,10]],(a,b)=>[
+    `自由空间里，小声源向各方向均匀辐射。从距它 ${a} m 走到 ${b} m，原处声强是新位置的几倍？`,(b/a)**2,
+    '能量摊在不断扩大的球面上，球面积与半径平方成正比。',
+    `声强随距离平方反比变化。距离变为原来的 ${b/a} 倍，同样功率分摊的面积变为原来的 ${(b/a)**2} 倍。`]);
+
+  topic='micro';
+  const hPlanck=6.62607015e-34, avogadro=6.02214076e23, electron=9.1093837e-31;
+  card('electron','一颗电子有多重？','atom','kg',
+    '估计一颗自由电子的静止质量。试试用科学记数法写下这个极小的数。',electron,
+    '氢原子质量约 1.67 × 10⁻²⁷ kg。一颗电子比它轻约 1800 倍。',
+    '电子静止质量约为 9.11 × 10⁻³¹ kg。即使将 10²⁸ 颗电子的质量相加，也只有约 9 g。',{scale:[-40,-20]});
+  card('proton','质子比电子重多少？','atom','倍',
+    '取一颗自由质子和一颗自由电子，质子的静止质量是电子的多少倍？',1836.152673,
+    '质子的质量在 10⁻²⁷ kg 附近，电子的质量接近 10⁻³⁰ kg。',
+    '质子约为电子的 1836 倍重。这也是氢原子几乎全部质量都集中在原子核的原因。');
+  card('bohr','氢原子的尺度有多小？','atom','pm',
+    '在玻尔模型中，氢原子基态电子轨道的半径约为多少？',52.917721,
+    '一个原子的直径通常在零点几纳米的尺度。1 nm = 1000 pm。',
+    '玻尔半径约 0.0529 nm。现代量子力学用概率分布描述电子，这个长度仍是原子尺度的重要参照。');
+  card('elementary','一个电子带多少电荷？','charges','C',
+    '估计单个电子所带电荷的绝对值，也就是元电荷。',e,
+    '约 6 × 10¹⁸ 个电子的电荷量合起来是 1 C。',
+    '元电荷大小约为 1.602 × 10⁻¹⁹ C，电子本身带负电。这个数是国际单位制的定义常数。',{scale:[-32,-8]});
+  series('current','每秒有多少电子通过？','wire','个',[[1],[.1],[2],[.001]],i=>[
+    `金属导线中有 ${i} A 的稳定直流电。每秒净通过横截面的电子有多少个？`,i/e,
+    '1 A 表示每秒 1 C 电荷通过。单个电子带电量大小约 1.6 × 10⁻¹⁹ C。',
+    '用每秒通过的电荷量除以元电荷。电子移动的净方向与约定电流方向相反。',{scale:[8,28],...lab('电流',i,'A')}]);
+  series('molecules','一口水里有多少个水分子？','molecule','个',[[18],[1],[10],[30]],ml=>[
+    `量出 ${ml} mL 纯水。估算其中水分子的个数。`,ml/18*avogadro,
+    '18 g 水约为 1 mol，1 mol 含约 6 × 10²³ 个分子。',
+    '1 mL 水的质量约为 1 g。克数除以 18 得到摩尔数，再乘阿伏伽德罗常量。',{scale:[12,32],...lab('体积',ml,'mL')}]);
+  series('photon','一颗光子携带多少能量？','prism','eV',[[620],[450],[530],[1550]],nm=>[
+    `真空波长 ${nm} nm 的光，一个光子的能量是多少？`,hPlanck*c/(nm*1e-9*e),
+    '把普朗克常量与光速的乘积记成约 1240 eV·nm。',
+    `E = hc/λ，约为 1240 ÷ ${nm} eV。波长越短，单个光子的能量越大。`,lab('波长',nm,'nm',-1)]);
+  series('photons','光源每秒发出多少光子？','lamp','个',[[1,500],[5,650],[2,450]],(mw,nm)=>[
+    `单色光源的输出光功率为 ${mw} mW，真空波长 ${nm} nm。估计它每秒发出的光子数。`,mw*1e-3*nm*1e-9/(hPlanck*c),
+    '可见光单个光子的能量在 10⁻¹⁹ J 量级。毫瓦表示每秒毫焦耳。',
+    '把每秒发出的能量除以单个光子的能量 hc/λ。即使功率只有毫瓦，光子数仍然非常大。',{scale:[6,26],...lab('光功率',mw,'mW')}]);
+  series('deBroglie','电子的波长有多短？','atom','nm',[[150],[100],[20]],v=>[
+    `电子从静止经过 ${v} V 电压加速。忽略相对论效应，估计它的德布罗意波长。`,hPlanck/Math.sqrt(2*electron*e*v)*1e9,
+    '电子的动能为 eU，动量 p = √(2meU)。波长是 h/p。',
+    '低速电子有一个速算式，波长约为 1.23/√U 纳米，U 用伏特。加速电压增至四倍，波长减半。',lab('加速电压',v,'V',-.5)]);
+  series('thermal','室温里的热能有多大？','molecule','eV',[[300],[293],[310]],t=>[
+    `温度 ${t} K 时，估算热能尺度 kT，用电子伏特表示。`,1.380649e-23*t/e,
+    '玻尔兹曼常量 k 约为 8.62 × 10⁻⁵ eV/K。',
+    '300 K 附近 kT 约为 26 meV。数值上除以元电荷换成热电压，就对应约 26 mV。',lab('绝对温度',t,'K')]);
+  series('cell','多少个原子能排满这条线？','blocks','个',[[1,.25],[.5,.2],[2,.3]],(mm,nm)=>[
+    `把原子沿直线排列，相邻中心间隔 ${nm} nm。长度 ${mm} mm 内大约能排下多少个？`,mm*1e6/nm,
+    '一毫米里有一百万纳米。',
+    `把两种长度化成同一单位，${mm*1e6} nm 除以 ${nm} nm。估算时可以忽略端点差一个原子的影响。`,{scale:[0,12],...lab('排列长度',mm,'mm')}]);
+  series('massEnergy','一粒沙蕴含多少静能？','cube','J',[[1],[2],[5]],mg=>[
+    `一粒沙质量为 ${mg} mg。按质能关系估算它的静能。`,mg*1e-6*c*c,
+    '1 mg 是 10⁻⁶ kg。真空光速的平方约为 9 × 10¹⁶ m²/s²。',
+    '静能 E = mc²。普通加热或化学反应只涉及总静能里极小的一部分。',{scale:[2,18],...lab('质量',mg,'mg')}]);
+
+  topic='space';
+  card('sunEscape','逃离太阳需要多快？','sun','km/s',
+    '从太阳光球层表面出发，忽略自转、阻力和其他天体引力。初速度至少多大才能逃离太阳？',617.6,
+    '地球表面的逃逸速度约为 11.2 km/s。太阳的质量约是地球的 33 万倍，半径约是 109 倍。',
+    '逃逸速度 v = √(2GM/R)。相对地球是 √(330000/109) ≈ 55 倍，约等于光速的千分之二。',{source:'sun',...lab('天体质量',1,'个太阳质量',.5,'天体半径与太阳相同')});
+  card('earthEscape','逃离地球需要多快？','earth','km/s',
+    '从地球表面出发，忽略大气、自转和其他天体引力。估算逃逸速度。',11.19,
+    '绕地球表面做圆周运动需要约 7.9 km/s，逃逸速度还要大一些。',
+    '逃逸速度是同一半径处圆轨道速度的 √2 倍。用 √(2gR)，取 R ≈ 6371 km，也能很快估出来。',{source:'planet',...lab('出发半径',1,'个地球半径',-.5,'从地心算起，地球质量不变')});
+  card('mars','在火星上跳得更高吗？','mars','m/s²',
+    '估计火星赤道附近的表面重力加速度。',3.71,
+    '火星质量约为地球的十分之一，半径约为一半。',
+    '按 g = GM/R² 估算，火星的重力加速度约是地球的 38%。相同竖直起跳速度下，跳起高度约为地球的 2.6 倍。',{source:'planet'});
+  card('orbit','地球绕太阳跑多快？','orbit','km/s',
+    '相对太阳，地球沿公转轨道运动的平均速率是多少？',29.78,
+    '可以把轨道看成半径 1.5 亿千米的圆，走完一圈要一年。',
+    '一圈约 9.4 亿千米，一年约 3156 万秒。两者相除，约为每秒 30 千米。',{source:'earth'});
+  card('sunlight','阳光在路上走多久？','sun','s',
+    '光在真空中走过 1 个天文单位，也就是地球到太阳的典型距离，需要多久？',149597870700/c,
+    '地球与太阳相隔约 1.5 亿千米，每秒光走约 30 万千米。',
+    '1 AU 除以光速约为 499 秒，也就是约 8 分 19 秒。此刻看到的太阳，是它八分多钟前的样子。',{source:'astro',...lab('传播距离',1,'AU')});
+  card('moon','月球的回信要等多久？','moon','s',
+    '从地面发出无线电信号，月面立即回传。取平均地月距离，忽略两球半径和设备延迟，多久能收到？',2*384400000/c,
+    '平均地月距离约为 38.44 万千米，信号要去一趟再回来。',
+    '无线电波在真空中以光速传播。单程约 1.28 秒，一问一答的传播时间超过两秒半。',{source:'moon',...lab('地月距离',384400,'km',1,'按单程距离计算往返时间')});
+  card('sunTemp','太阳表面有多热？','sun','K',
+    '把太阳看作一个辐射能量相同的黑体。估计它的有效温度，用开尔文作答。',5772,
+    '太阳光谱按波长计的峰值在约 500 nm 处。用维恩位移定律，λ峰 T 约为 2.9 × 10⁻³ m·K。',
+    '太阳的有效温度约为 5772 K。它描述整体辐射功率，不能拿来当太阳核心的温度。',{source:'sun'});
+  card('sunPower','太阳一秒钟发出多少能量？','sun','J',
+    '把所有方向、所有波长的电磁辐射都算上。太阳在一秒内总共辐射多少能量？',3.828e26,
+    '在地球公转轨道上，每平方米正对太阳约接到 1361 W。想象一整层半径 1 AU 的球壳。',
+    '用 4πr² 乘单位面积功率，得到太阳光度约 3.83 × 10²⁶ W。一秒辐射的焦耳数与它相同。',{scale:[10,38],source:'sun',...lab('时间',1,'s')});
+  card('earthMass','地球的质量有多大？','earth','kg',
+    '把岩石、海洋和大气都算进去，估计整颗地球的质量。',5.97217e24,
+    '地球半径约 6.37 × 10⁶ m。利用 g = GM/R² 和 G ≈ 6.67 × 10⁻¹¹（国际单位制）。',
+    '将公式改写成 M = gR²/G，约得 6 × 10²⁴ kg。或者用球体体积乘平均密度 5513 kg/m³。',{scale:[12,36],source:'planet'});
+  card('jupiter','木星的半径有多大？','jupiter','km',
+    '把木星换成体积相同的球，估算这个球的半径。',69911,
+    '木星体积约为地球的 1300 倍，地球半径约为 6371 km。',
+    '体积之比开三次方得到半径之比。木星的平均半径约为地球的 11 倍，直径接近 14 万千米。',{source:'planet'});
+  card('solarFlux','太空里的阳光有多强？','panel','W/m²',
+    '在距离太阳 1 AU 的太空中，一块正对太阳的平板每平方米接收多少辐射功率？',1361,
+    '地面晴天正午的强阳光可达每平方米约一千瓦。太空中没有大气的削弱。',
+    '太阳总功率分摊在球面上，辐照度约为 1361 W/m²。距离加倍，同样面积接收到的功率就只剩四分之一。',{source:'earth',...lab('日心距离',1,'AU',-2,'平板始终正对太阳')});
+  series('satellite','卫星多久绕地球一圈？','orbit','min',[[400],[600],[2000],[35786]],alt=>[
+    `一颗卫星在距地面 ${alt} km 的圆轨道运行，忽略大气阻力。绕地球一圈需要多少分钟？`,2*Math.PI*Math.sqrt((6371+alt)**3/398600.44)/60,
+    '先把轨道高度加上约 6371 km 的地球半径。近地卫星每秒前进约 8 km。',
+    '圆轨道周期 T = 2π√(r³/GM)，r 是到地心的距离。地球的 GM 约为 398600 km³/s²，算出秒数后再除以 60。',{source:'astro'}]);
+
+  const sources = {
+    egg:['欧盟鸡蛋质量分级','https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02023R2465-20231108'],
+    coil:['MIT · 有限长螺线管','https://web.mit.edu/viz/EM/visualizations/notes/modules/guide09_revised.pdf#page=23'],
+    bands:['Vishay · 电阻色环','https://www.vishay.com/docs/49411/resistor_color_code_calculator.pdf#page=1'],
+    oxide:['TDK · 铝电解电容结构','https://www.tdk-electronics.tdk.com/download/185386/af1debd2b2e96735fb128efc485dd086/pdf-generaltechnicalinformation.pdf#page=3'],
+    rc:['OpenStax · RC 电路','https://openstax.org/books/college-physics/pages/21-section-summary'],
+    earth:['NASA · 地球数据','https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'],
+    sun:['NASA · 太阳数据','https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html?level=1'],
+    moon:['NASA · 月球数据','https://science.nasa.gov/moon/facts/'],
+    astro:['JPL · 天文常量','https://ssd.jpl.nasa.gov/astro_par.html'],
+    planet:['JPL · 行星数据','https://ssd.jpl.nasa.gov/planets/phys_par.html'],
+    sound:['OpenStax · 声速','https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound'],
+    sea:['NOAA · 水下声速','https://oceanservice.noaa.gov/about/environmental-compliance/surveying-mapping.html'],
+    micro:['NIST · 物理常数','https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=45'],
+    tables:['OpenStax · 物性表','https://openstax.org/books/physics/pages/a-reference-tables']
+  };
+
+  const byTopic = Object.keys(topics).map(key=>catalog.filter(entry=>entry.topic===key));
+  const intro = ['egg','tree','fall','thunder','coil','battery','oxide','sunEscape'];
+  const ref = (id,v=0) => ({kind:'physics',id,v});
+  function get(question) {
+    if (question?.kind!=='physics' || !Number.isInteger(question.v)) return null;
+    return byId.get(question.id)?.variants[question.v] || null;
+  }
+  function deck(route, records={}, date='', rng=Math.random) {
+    const daily = route==='today';
+    if (daily) rng = P.seeded('physics:'+date);
+    if (route==='intro') return intro.map(id=>ref(id));
+    // 同题组优先没见过的，其次练习次数少的。今日八题不受个人记录影响。
+    function pick(entries, n) {
+      const pool = P.shuffle(rng,entries);
+      if (!daily) pool.sort((a,b)=>(records[a.id]?.plays||0)-(records[b.id]?.plays||0));
+      return pool.slice(0,n).map(entry=>{
+        const size=entry.variants.length;
+        let v=Math.floor(rng()*size);
+        if (!daily && size>1 && v===records[entry.id]?.last) v=(v+1)%size;
+        return ref(entry.id,v);
+      });
+    }
+    if (daily || route==='mix') return byTopic.flatMap(group=>pick(group,1));
+    return pick(catalog.filter(item=>item.topic===route),8);
+  }
+  // 固定的量程与作答单位联动，避免把答案设在滑条中央。框内仍可输入量程外的数。
+  const scales = {
+    kg:[-3,5],g:[-2,6],m:[-3,5],km:[-3,7],cm:[-2,6],mm:[-3,5],nm:[-4,4],pm:[-2,6],
+    s:[-3,5],min:[-3,5],ms:[-4,4],'V/m':[0,12],'A/m':[-2,6],T:[-9,3],mT:[-6,6],'μT':[-3,9],
+    'N/m':[-1,7],Hz:[-1,7],W:[-3,5],J:[-3,7],kJ:[-2,6],mJ:[-4,4],
+    'Ω':[-5,5],'个':[0,24],K:[0,8],'℃':[0,3],eV:[-5,3]
+  };
+  function scale(q,unit) {
+    const [lo,hi] = q.scale || scales[q.unit] || [-3,5];
+    const offset = Math.round(Math.log10(convert(1,q.unit,unit)));
+    return [lo+offset,hi+offset];
+  }
+  return {topics,routes,catalog,sources,ref,get,deck,grade,scale,parse,format,power,convert,choices,experiment,prediction};
+});
+
+</script>
+<script>
+/* 程序绘制的题图。320 × 190 的局部坐标，所有标注都来自受控的题库参数。 */
+(() => {
+  'use strict';
+  const cream='#fff6d7', gold='#ffce67', orange='#f38445', ink='#103b46',
+    mint='#8be6cb', blue='#53c3d5', dark='#167280', leaf='#3baf90', red='#fa795f';
+  const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const path=(d,fill,stroke='none',width=2)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+  const line=(d,color=cream,w=2)=>path(d,'none',color,w);
+  const rect=(x,y,w,h,fill,r=0,stroke='none',sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const dot=(x,y,r,fill,stroke='none',w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+  const ellipse=(x,y,rx,ry,fill,stroke='none',w=2)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+  const group=(transform,content)=>`<g transform="${transform}">${content}</g>`;
+  const move=(x,y,content,s=1)=>group(`translate(${x} ${y}) scale(${s})`,content);
+  const label=(x,y,str,color=cream,size=15)=>`<text x="${x}" y="${y}" font-weight="650" text-anchor="middle" font-size="${size}" fill="${color}">${str}</text>`;
+  const dashed=(d,color=mint,w=1.5)=>`<g stroke-dasharray="4 5">${line(d,color,w)}</g>`;
+  const arrow=(x,y,X,Y,color=gold)=>line(`M${x} ${y}L${X} ${Y}`,color,2.5)+
+    group(`translate(${X} ${Y}) rotate(${Math.atan2(Y-y,X-x)*180/Math.PI})`,path('M0 0 -10 -5 -8 0 -10 5Z',color));
+  const span=(x,y,w,msg)=>line(`M${x} ${y-4}v8m0-4h${w}m0-4v8`,gold,1.5)+label(x+w/2,y-7,msg,gold);
+  const height=(x,y,h,msg)=>line(`M${x-4} ${y}h8m-4 0v${h}m-4 0h8`,gold,1.5)+label(x+19,y+h/2+5,msg,gold,18);
+  const ground=ellipse(158,164,131,9,'#052e395c');
+  const water=(y=124)=>path(`M25 ${y}q12 -7 24 0${'t24 0'.repeat(10)}v32H25Z`,'#369fb799')+
+    line(`M25 ${y}q12 -7 24 0${'t24 0'.repeat(10)}`,'#a6fbf4',2)+line(`M45 ${y+14}h28m7 0h5m119 -2h35m5 0h12`,mint);
+  const cloud=(x,y)=>move(x,y,path('M-48 2a19 19 0 0 1 21-24 28 28 0 0 1 53 4A22 22 0 0 1 48 10H-35Q-47 10-48 2','#c3e5db')+
+    path('M-48 3q20 6 30-10 20 7 27-5 27 12 40 6l-1 16H-35Q-47 10-48 3','#75b6b5'));
+  const box=(x,y,w,h,d,a=gold,b=orange,top=cream)=>move(x,y,
+    path(`M0 0h${w}v${h}H0Z`,a)+path(`M${w} 0l${d} -${d*.62}v${h}l-${d} ${d*.62}Z`,b)+path(`M0 0l${d} -${d*.62}h${w}l-${d} ${d*.62}Z`,top));
+  const ball=(x,y,r=15)=>dot(x,y,r,'url(#physBall)')+ellipse(x-r*.33,y-r*.43,r*.28,r*.18,'#fff9d688');
+  const wheel=x=>dot(x,0,18,ink,cream,2)+dot(x,0,9,'#a0c9c4')+dot(x,0,4,dark);
+  const car=path('M-95-3v-24l32-9 26-30h65l35 31 28 9 8 22Z',gold,ink)+
+    path('M-51 -37l19-23h19v23Zm46 0v-23h29l27 23Z',dark)+path('M-94-18H96l3 14H-95Z',orange)+
+    line('M-5-31v8m10-5h8M82-22h11',cream,4)+wheel(-57)+wheel(60);
+  const person=dot(0,7,7,cream)+path('M-8 17q8-5 16 0l1 23H-9Z',gold)+
+    line('M-5 41l-2 17M5 41l2 17',cream,4)+line('M-8 19l-4 14M8 19l4 14',gold,4);
+  const defs=`<defs>
+    <radialGradient id="physShell" cx="28%" cy="20%" r="85%"><stop stop-color="#fffce3"/><stop offset=".53" stop-color="#ffda99"/><stop offset=".85" stop-color="#e89855"/><stop offset="1" stop-color="#a85330"/></radialGradient>
+    <radialGradient id="physBall" cx="30%" cy="25%" r="77%"><stop stop-color="#ffe789"/><stop offset=".7" stop-color="#fe9746"/><stop offset="1" stop-color="#d75431"/></radialGradient>
+    <radialGradient id="physSun"><stop stop-color="#fff5a0"/><stop offset=".75" stop-color="#ffc649"/><stop offset="1" stop-color="#fa752f"/></radialGradient>
+    <linearGradient id="physMetal"><stop stop-color="#184f61"/><stop offset=".25" stop-color="#488da0"/><stop offset=".65" stop-color="#195069"/><stop offset="1" stop-color="#102e47"/></linearGradient>
+    <linearGradient id="physCopper" x2="0" y2="1"><stop stop-color="#ffe49a"/><stop offset=".5" stop-color="#ff9745"/><stop offset="1" stop-color="#bb4b26"/></linearGradient>
+  </defs>`;
+  function image(q,solved){
+    const {n=6}=q;
+    switch(q.art) {
+      case 'egg':
+        return ground+ellipse(153,150,101,15,'#09354277')+
+          path('M54 123Q65 165 153 165T252 123Z','#ce7446')+ellipse(153,122,99,27,'#fff6d7')+
+          ellipse(153,123,81,18,'#edb575')+ellipse(154,131,62,11,'#bc7243')+
+          group('rotate(13 150 84)',path('M150 12C118 12 96 72 96 95C96 127 119 143 150 143S204 127 204 95C204 72 182 12 150 12Z','url(#physShell)')+
+          repeat(26,i=>dot(119+(i*29%61),51+(i*17%70),.7+i%3*.35,'#ac561b50'))+
+          line('M117 65Q123 43 137 33','#ffffff7a',6))+
+          dashed('M207 60H228l10-12')+label(272,49,(solved?window.Physics.format(q.answer,3):'?')+' '+q.unit,gold,solved?16:21)+
+          line('M63 56h16m-8 -8v16M225 92h10m-5-5v10',cream,2);
+      case 'tree': {
+        const h=144/n;
+        return ground+line('M37 164h233',mint,2)+path('M105 164l8-123h5l9 123z','#d78549')+
+          path('M115 20 69 83l17-4-34 43 63-9 67 9-36-44 15 5Z','#1a8066')+
+          path('M115 20 74 76l18-4-27 34 50-9 52 8-31-36 18 7Z','#51be86')+
+          path('M115 20 84 63l28-8 31 8Z','#acf0ac')+
+          path('M115 28 94 70l15-4-27 36 27-6-21 20 27-4Z','#299867')+
+          move(206,164-h,person,h/60)+height(40,20,144,'?')+dashed('M206 '+(164-h)+'h32')+
+          label(253,158-h,'1.70 m');
+      }
+      case 'shadow': {
+        const width=212;
+        return ground+line('M30 156h263',mint)+path('M42 156l8-108h16l8 108Z',cream)+
+          path('M45 128l25-17 2 19-28 15ZM48 85l19-13 2 14-23 14Z',red)+
+          rect(43,35,30,18,gold,2)+path('M38 35l20-15 20 15Z',red)+line('M58 156h212',gold,5)+dashed('M58 20 270 156')+
+          line(`M58 180v-${136/n}`,cream,4)+line(`M58 180h${width/n}`,gold,5)+dashed(`M58 ${180-136/n}l${width/n} ${136/n}`)+
+          label(144,182,q.shadow+' m',gold)+label(178,147,'?',gold,19);
+      }
+      case 'floors':
+        return ground+rect(94,20,122,144,dark,2,cream)+rect(216,20,29,144,ink)+rect(87,16,164,6,cream,1)+
+          repeat(n,i=>repeat(4,j=>rect(104+j*28,24+i*144/n,17,144/n-7,(i+j)%3?gold:mint,1)))+
+          height(66,20,144,'?')+line('M50 165h224',mint);
+      case 'gauge':{
+        const y=157-6.5*n;
+        return ground+rect(106,161,108,8,blue,4)+rect(120,18,80,145,'#bcfff619',7,mint)+
+          path(`M124 ${y-4}Q160 ${y+4} 196 ${y-4}V157H124Z`,'#39b9ce')+
+          line(`M124 ${y-4}Q160 ${y+4} 196 ${y-4}`,cream,2)+
+          repeat(21,i=>line(`M122 ${157-i*6.5}h${i%5?12:23}`,cream,1.6))+
+          line('M114 18h90M186 30v114','#ebfff788',4)+label(105,162,'0')+arrow(252,y,203,y)+label(267,y+6,'?',gold,19);
+      }
+      case 'aquarium':{
+        const level=151-n*12;
+        return ground+rect(57,31,206,120,'#93fff512',3,cream)+rect(59,level,202,150-level,'#2eabbc',1)+
+          line('M59 '+level+'h202',mint,3)+repeat(11,i=>line(`M58 ${31+i*12}h${i%5?9:17}`,cream,1.5))+
+          path('M146 124l-17-11v22Z',orange)+ellipse(161,124,21,11,gold)+dot(173,122,2.5,ink)+
+          repeat(3,i=>dot(186+i*7,115-i*11,2+i,'none',cream,1.4))+
+          line('M211 149q-12-18-3-24m4 24q0-22 13-28m-4 28q2-13 10-15',mint,4)+
+          rect(51,149,218,8,ink,3)+rect(52,26,216,6,cream,2);
+      }
+      case 'scope':
+        return rect(21,16,278,155,'#092f3d',12,blue)+rect(40,29,240,108,'#0f424b',3)+
+          repeat(11,i=>line(`M${40+24*i} 29v108`,'#48868c',1))+repeat(5,i=>line(`M40 ${29+27*i}h240`,'#48868c',1))+
+          line('M40 83h240',mint,1)+line('M40 83'+repeat(240,i=>`L${41+i} ${(83-39*Math.sin(Math.PI*2*(i+1)/(n*24))).toFixed(2)}`),gold,3)+
+          label(160,160,q.ms+' ms / 格')+dot(45,155,5,mint)+dot(275,155,6,orange);
+      case 'spring':{
+        const spring=(x,l)=>line(`M${x} 25v9`+repeat(8,i=>`l${i%2?30:-30} ${l/8}`)+'v9',cream,3)+line(`M${x-40} ${43+l}h52`,mint,2);
+        return rect(53,17,197,8,blue,2)+spring(108,32)+spring(230,32+n*10)+
+          line('M160 45v104',cream)+repeat(11,i=>line(`M152 ${45+i*10}h16`,cream,1.6))+
+          dashed(`M120 75h80M168 ${75+n*10}h22`)+rect(181,75+10*n,69,34,gold,5)+label(215,98+10*n,q.m+' kg',ink);
+      }
+      case 'strobe':
+        return line('M34 129h252',mint)+repeat(25,i=>line(`M${40+i*10} 130v${i%5?7:13}`,cream,1.5))+
+          repeat(5,i=>ball(40+n*10*i,97,12)+dashed(`M${40+n*10*i} 110v17`))+arrow(40,57,277,57);
+      case 'bridge':
+        return water(148)+line('M47 157V51M275 157V51',cream,8)+line('M47 51Q161 142 275 51',mint,4)+
+          repeat(11,i=>line(`M${66+19*i} ${51+182*((i+1)/12)*(1-(i+1)/12)}V135`,gold,1.5))+
+          rect(16,134,290,9,cream,3)+(solved&&q.n?'':move(149,134-18*228/(194*n),car,228/(194*n)))+
+          (q.n?span(47,36,228,'? m'):'');
+      case 'blocks':{
+        const w=q.w||4,h=q.h||3,d=q.d||2;
+        return ground+move(160-(w*37+d*20)/2,155,repeat(d,k=>repeat(h,j=>repeat(w,i=>
+          box(37*i+20*(d-k-1),-j*31-12.4*(d-k-1)-31,35,29,19,(i+j)%2?gold:'#ffc056')))));
+      }
+      case 'ripple':
+        return repeat(q.n?Math.floor(82/(n*10)):4,i=>dot(160,84,(i+1)*(q.n?n*10:16),'none',i%2?mint:blue,2.6))+
+          dot(160,84,4,gold)+(q.n?line('M160 84h100',gold)+repeat(11,i=>line(`M${160+10*i} 79v10`,gold,1.5))+label(160,180,'每格 10 cm'):'');
+      case 'lever':
+        return ground+path('M160 111l-24 51h48Z',orange)+dot(160,118,5,cream)+
+          rect(31,106,258,9,cream,4)+repeat(9,i=>line(`M${48+i*28} 106v8`,ink,2))+
+          rect(137-28*q.l,68,46,38,gold,4)+label(160-28*q.l,92,q.m+' kg',ink,13)+
+          rect(137+28*q.r,68,46,38,mint,4)+label(160+28*q.r,94,'?',ink,21);
+
+      case 'paper':
+        return ground+group('rotate(-13 160 90)',repeat(4,i=>rect(98-i*3,27-i*3,123,147,i===3?cream:'#baded3',4,ink,1.3))+
+          line('M103 51h55',orange,6)+repeat(6,i=>line(`M103 ${71+i*11}h${i===5?52:89}`,'#79acac',2)))+
+          group('rotate(34 242 102)',rect(231,40,15,107,gold,2)+rect(231,40,15,15,red,2)+path('M231 147l7.5 20 7.5-20Z',cream));
+      case 'bottle':
+        return ground+rect(106,29,55,23,cream,3)+rect(103,18,61,21,orange,5)+repeat(7,i=>line(`M${109+i*8} 23v10`,gold))+
+          path('M108 44Q79 56 79 77v70q0 14 15 14h78q15 0 15-14V77q0-21-27-33Z','#bfffff29',cream,3)+
+          path('M84 79Q113 64 147 79T182 78v68q0 10-10 10H94q-10 0-10-10Z',blue)+
+          line('M93 80v51m5 12v2','#deffef',4)+repeat(4,i=>line(`M155 ${98+i*13}h19`,cream,2))+
+          path('M231 73Q202 111 207 123a25 25 0 0 0 49 0Q260 110 231 73',mint)+line('M217 117q-3 9 6 13',cream,4);
+      case 'room':
+        return ground+box(65,60,149,100,46,dark,ink,mint)+rect(78,75,60,49,blue,2,cream,3)+
+          line('M108 75v49m-30-25h60',cream,3)+rect(158,77,39,83,gold,2)+dot(187,120,3,ink)+
+          line('M205 92h38q19-1 13-13t-16-1M210 103h57q17 2 12 11t-14 0',cream,3);
+      case 'cube':
+        return ground+box(79,57,112,104,64)+line('M92 72h31M92 79v11M234 21v22m-11-11h22',cream,4);
+      case 'tank':
+        return ground+box(37,98,181,52,66,cream,blue,mint)+path('M49 95 105 61h167l-54 34Z','#28aabb')+
+          repeat(4,i=>line(`M${62+i*41} 94l47-29`,cream,2))+line('M101 118v-19q0-14 12-14M137 118v-19q0-14 12-14M101 108h36',dark,4);
+      case 'stack':
+        return ground+repeat(3,k=>repeat(3+k*3,i=>move(77+k*82,147-i*12,
+          rect(-40,-3,80,14,orange,4)+ellipse(0,9,40,10,orange)+ellipse(0,-3,40,10,gold,cream,1.5)+
+          ellipse(0,-3,29,6,'none',orange))));
+      case 'rain':
+        return cloud(147,53)+repeat(20,i=>line(`M${88+i%10*17} ${72+Math.floor(i/10)*27+i%2*7}l-7 12`,blue,3))+
+          path('M37 157 90 123h160l37 34Z',orange)+line('M37 157h250',cream,6);
+      case 'roll':
+        return ground+ellipse(156,89,85,69,orange)+ellipse(134,86,80,69,gold,cream)+
+          repeat(6,i=>ellipse(134,86,44+6*i,36+5*i,'none','#b6642340',1.5))+
+          ellipse(134,86,36,32,ink,cream,7)+path('M139 149q62 3 108-43l38 11q-20 40-102 49Z',cream);
+      case 'ice':
+        return path('M76 85 135 22 167 59 193 40 248 85l-44 73-71 9Z',cream)+
+          path('M76 85 135 22 136 61 167 59 193 40 181 74 248 85l-44 73-71 9Z',mint)+
+          path('M76 85h172l-44 73-71 9Z',blue)+path('M76 85h88l-31 82Z',dark)+water(85)+water(120);
+      case 'drop':
+        return ground+line('M56 157h197',mint,3)+[25,42,79,136].map((y,i)=>`<g opacity="${q.id==='throw'?1-i*.2:.4+i*.2}">${ball(150,y,16)}</g>`).join('')+
+          height(79,26,130,'h')+(q.id==='throw'?arrow(210,145,210,35):arrow(210,35,210,145));
+      case 'car':
+        return ground+move(166,131,car,1.15)+line('M24 100h30M18 115h18M45 129h7',mint,3)+arrow(130,30,249,30);
+      case 'pendulum':
+        return line('M90 18h140',cream,5)+dashed('M160 18v137M84 124Q160 184 236 124')+
+          line('M160 18 206 141',gold,3)+dot(160,18,8,orange)+ball(206,141,21)+label(160,91,'L')+
+          arrow(129,123,104,111);
+      case 'dive':
+        return water(49)+path('M25 81H289V165H25Z','#3293b877')+height(66,50,109,'h')+
+          repeat(5,i=>dot(161+i*11,128-i*15,3+i%3,'none',mint,2))+ball(151,148,13)+
+          arrow(113,148,132,148)+arrow(189,148,170,148);
+      case 'turn':
+        return ellipse(155,98,119,71,'none','#0d3a46',29)+`<g stroke-dasharray="10 12">${ellipse(155,98,119,71,'none',cream,2)}</g>`+
+          dot(155,98,5,gold)+move(155,35,car,.46)+arrow(155,50,155,89)+label(169,73,'a');
+      case 'lift':
+        return line('M140 0v27m12-27v27',mint,3)+rect(85,27,122,134,ink,6,blue,6)+
+          move(146,55,person,1.65)+arrow(248,130,248,43)+label(269,85,'a');
+      case 'ball':
+        return ball(121,94,52)+line('M52 75H20M46 94H9M58 116H25M120 43q-7 50 50 62M71 108q54 3 55 36',cream,3)+arrow(192,90,281,90);
+      case 'cart':
+        return ground+[0,1].map(i=>move(35+i*149,94,rect(0,0,98,39,i?mint:gold,7)+move(20,43,wheel(0),.73)+move(78,43,wheel(0),.73))).join('')+
+          arrow(103,78,189,78)+line('M28 151h263',cream,3);
+      case 'coil': {
+        const wind=repeat(14,i=>ellipse(60+15*i,94,19,48,'none','url(#physCopper)',6));
+        return line('M18 139H60M255 45h45',orange,5)+
+          path('M60 46H255V142H60Z','#11394b66')+wind+
+          dashed('M18 94H296',cream,1.8)+dot(155,94,6,cream,ink)+arrow(155,94,216,94,cream)+
+          rect(165,55,27,26,ink,6)+label(178,75,q.id==='fieldH'?'H':'B',cream,18)+
+          (q.l?span(60,32,195,'L = '+q.l+' m')+label(162,171,'D = '+q.d+' m    ·    '+q.i+' A',gold):'');
+      }
+      case 'capacitor': {
+        const can=line('M-17 94v57M17 94v47',cream,6)+ellipse(0,103,45,11,ink)+
+          rect(-45,4,90,100,'url(#physMetal)')+ellipse(0,4,45,12,'#badbd8',cream)+
+          line('M-21 -4 20 12M21-4-20 12',dark)+path('M14 16l18-3v98l-18 3Z','#c6e6df')+
+          repeat(3,i=>line(`M18 ${35+i*27}l10-2`,ink,3))+label(-15,69,'C',cream,29);
+        if (!q.d) return ground+move(158,18,can,1.07)+label(79,146,'+',gold,24)+label(231,146,'−',mint,24);
+        return ground+move(77,23,can)+dashed('M112 47 166 25M112 110 166 158')+
+          rect(162,34,36,115,orange,3)+rect(198,34,51,115,'#fff9cd33')+rect(249,34,36,115,blue,3)+
+          repeat(3,i=>label(180,59+i*40,'+',cream,20)+label(267,59+i*40,'−',cream,20)+arrow(204,52+i*40,243,52+i*40))+
+          label(222,23,q.voltage+' V',cream)+label(222,170,q.d+' nm',gold);
+      }
+      case 'loop':
+        return ellipse(153,92,92,66,'none','url(#physCopper)',9)+dot(153,92,5,cream)+arrow(153,92,221,29)+label(221,24,'B')+
+          arrow(116,151,152,158,cream)+label(133,177,'I');
+      case 'wire':
+        return repeat(4,i=>ellipse(160,94,34+i*24,17+i*12,'none',mint,1.5))+
+          rect(147,16,26,147,'url(#physCopper)',6)+ellipse(160,16,13,6,cream)+arrow(160,125,160,56,cream)+label(185,55,'I')+
+          arrow(83,111,108,124)+arrow(243,72,211,61);
+      case 'compass':
+        return ground+dot(160,91,78,ink,gold,6)+dot(160,91,65,'none',blue,1.5)+
+          repeat(32,i=>group(`rotate(${i*11.25} 160 91)`,line(`M160 20v${i%4?5:11}`,cream)))+
+          label(160,49,'N',cream)+label(160,145,'S',cream)+group('rotate(32 160 91)',path('M160 30l14 61h-28Z',red)+path('M160 152l14-61h-28Z',cream))+
+          dot(160,91,6,gold,ink);
+      case 'plates':
+        return line('M16 91h64M239 91h66',cream,4)+rect(75,27,19,128,orange,3)+rect(226,27,19,128,blue,3)+
+          repeat(5,i=>arrow(103,42+i*25,216,42+i*25,mint))+label(48,72,'+',gold,26)+label(274,72,'−',cream,26)+span(94,174,132,'d');
+      case 'resistor': {
+        const colors=['#212226','#8b3c20','#df312d','#fa7818','#fff02a','#218045','#3370c7','#8838ac','#929393','#fff'];
+        const [a,b,p]=q.bands;
+        return ground+line('M12 92H310',cream,8)+rect(67,61,187,62,'#edb576',22)+rect(88,67,140,50,'#f7d095',15)+
+          [...q.bands.map(d=>colors[d]),'#b5862b'].map((color,i)=>rect(95+i*32+(i===3?18:0),63,14,58,color,4)).join('')+
+          arrow(103,37,216,37)+label(161,28,'I')+
+          (solved?label(160,151,''+a+b+' × '+10**p+' Ω',gold,18):'');
+      }
+      case 'rc':
+        return line('M69 79V37H253V82M253 103V151H69V101',cream,4)+line('M48 79h42M57 101h24',gold,5)+
+          rect(120,25,83,24,orange,3)+line('M224 82h58M224 103h58',blue,6)+label(162,44,'R',ink)+label(208,97,'C')+
+          label(34,79,'+',gold,20)+arrow(111,66,158,66);
+      case 'charges':
+        if(q.id==='elementary')return dot(160,94,57,blue,cream,3)+line('M132 94h56',cream,10);
+        return ball(72,91,33)+label(72,101,'+',cream,31)+ball(246,91,33)+label(246,101,'+',cream,31)+
+          span(72,153,174,'r')+arrow(35,92,6,92)+arrow(283,92,312,92);
+
+      case 'kettle':
+        return ground+line('M210 57q80-3 51 55-12 20-40 12',gold,12)+
+          path('M81 145 109 60 192 60 226 146Q230 160 207 160H99Q75 160 81 145Z',cream)+
+          path('M97 98 51 51h35l24 25Z',cream)+rect(104,48,96,13,orange,6)+
+          path('M157 48q-31-29 5-22',gold)+rect(126,76,46,67,blue,19)+repeat(3,i=>line(`M152 ${92+i*16}h12`,cream))+
+          line('M62 39q-15-11-6-27M76 37q10-11 3-22',mint,3);
+      case 'battery':
+        return ground+rect(43,49,222,97,'#173d46',15,cream,5)+rect(265,78,17,38,gold,4)+
+          repeat(5,i=>rect(54+i*41,60,35,75,i<4?mint:'#347667',6))+
+          path('M165 61 130 106h23l-15 28 47-47h-26Z',gold,ink,2.5)+label(256,32,'+',gold,20)+label(49,32,'−',cream,22);
+      case 'lamp':
+        return repeat(10,i=>group(`rotate(${i*36} 160 78)`,line('M160 5v12',gold,3)))+
+          path('M139 132q1-15-13-28a47 47 0 1 1 68 0q-13 12-13 28Z','url(#physSun)',cream,2)+
+          line('M151 133v-24l-10-37 19 17 19-17-10 37v24',orange,3)+rect(137,127,46,36,cream,9)+
+          repeat(3,i=>line(`M136 ${138+i*9}l48 -3`,dark,3));
+      case 'mountain':
+        return ground+path('M22 154 102 46 151 122 216 25 307 154Z',leaf)+path('M216 25 194 154 307 154Z',dark)+
+          path('M216 25 176 85 207 70 226 91 242 75 266 96Z',cream)+path('M102 46 69 90 94 80 114 97 129 87Z',cream)+
+          move(137,119,person,.67)+dashed('M155 143q61-20 44-34t18-18');
+      case 'panel':
+        return ground+rect(152,106,14,60,cream)+rect(114,162,90,7,cream,3)+dot(245,44,32,'url(#physSun)')+
+          group('translate(79 40) skewX(-22)',rect(0,0,198,104,blue,3,cream,4)+
+          repeat(6,i=>repeat(3,j=>rect(3+32*i,4+32*j,30,30,'#285482',4)+line(`M${18+i*32} ${6+j*32}v25`,'#83b5ce',1))));
+      case 'waterfall':
+        return path('M16 48H162L214 160H16Z',leaf)+path('M74 55H169L201 160H115Z',dark)+
+          path('M24 40H123Q202 40 210 150L160 152Q156 52 119 52H24Z',blue)+line('M54 41h65q71 0 77 106M30 48h85q47 0 55 87',mint,3)+
+          water(138)+height(246,43,95,'h');
+      case 'storm':
+        return cloud(132,58)+cloud(193,68)+path('M161 62 112 121h33l-23 54 79-79h-41l22-34Z',gold,cream,2)+
+          repeat(3,i=>line(`M${69+i*16} 94l-16 26M${219+i*16} 91l-16 26`,blue,3));
+      case 'sonar':
+        return path('M82 48h155l-28 26H102Z',orange)+rect(119,21,70,27,cream,4)+rect(135,27,36,13,blue,3)+
+          water(66)+path('M25 153q62-33 104-9t88-3q38-21 72 10v20H25Z',leaf)+
+          arrow(150,74,150,141)+arrow(176,137,176,77,mint);
+      case 'antenna':
+        return ground+line('M122 158 160 57 198 158M136 119l57 30M183 119l-55 30M147 92h26',cream,5)+
+          dot(160,56,10,gold)+repeat(3,i=>line(`M${135-i*21} ${35-i*8}q-${26+i*9} ${21+i*8} 0 ${42+i*16}M${185+i*21} ${35-i*8}q${26+i*9} ${21+i*8} 0 ${42+i*16}`,i===2?mint:gold,4));
+      case 'tuning':
+        return line('M124 25V94a36 36 0 0 0 72 0V25M160 130v36',cream,12)+
+          repeat(3,i=>line(`M${99-i*17} ${38-i*6}q-14 ${22+i*6} 0 ${44+i*12}M${221+i*17} ${38-i*6}q14 ${22+i*6} 0 ${44+i*12}`,gold,3));
+      case 'fiber':
+        return line('M30 148C123 148 120 44 229 44',blue,34)+line('M30 148C123 148 120 44 229 44',ink,26)+
+          line('M30 151 54 136 90 135 90 110 129 103 132 69 174 70 185 42 229 49',gold,3)+
+          arrow(228,49,285,49)+ellipse(30,148,8,17,mint);
+      case 'prism':
+        return path('M152 24 60 157H246Z','#98e3d255',cream,2)+line('M12 72 111 84l85 10',cream,5)+
+          [red,orange,gold,mint,blue,'#bda1ff'].map((color,i)=>line(`M194 94L300 ${97+12*i}`,color,4)).join('');
+      case 'lens':
+        return path('M151 15Q97 95 151 175Q205 95 151 15Z','#67d6e577',mint,3)+
+          repeat(3,i=>line(`M16 ${43+52*i}H151L243 95L301 ${95+(1-i)*33}`,gold))+dot(243,95,5,cream)+span(151,176,92,'f');
+      case 'mirror':
+        return rect(155,24,10,132,blue,4,cream)+move(65,62,person,1.55)+
+          '<g opacity=".54">'+move(255,62,person,1.55)+'</g>'+dashed('M66 70H255')+span(65,177,190,solved?window.Physics.format(q.answer)+' m':'?');
+      case 'string':
+        return rect(36,56,13,74,orange,4)+rect(270,56,13,74,orange,4)+line('M49 93H270',cream)+
+          line('M49 93Q160-30 270 93',gold,4)+dashed('M49 93Q160 216 270 93')+span(49,177,221,'L');
+      case 'atom':
+        if(q.id==='electron')return dot(160,94,46,blue,cream,3)+line('M137 94h46',cream,8)+dashed('M62 94H14M260 94h46M160 25V8M160 163v19');
+        return [0,60,120].map(angle=>group(`rotate(${angle} 160 95)`,ellipse(160,95,92,32,'none',mint,2)+dot(252,95,7,cream))).join('')+
+          ball(160,95,22)+dot(148,90,10,orange)+dot(166,107,12,red);
+      case 'molecule':
+        return line('M160 70 86 132M160 70 234 132',cream,13)+dot(160,70,45,red)+dot(86,132,30,cream)+dot(234,132,30,cream)+
+          label(160,80,'O',cream,32)+label(86,140,'H',dark,23)+label(234,140,'H',dark,23);
+      case 'sun':
+        return repeat(24,i=>group(`rotate(${i*15} 148 95)`,line(`M148 21v-${i%2?7:16}`,gold,2.3)))+
+          dot(148,95,67,'url(#physSun)')+repeat(7,i=>line(`M${102+i*8} ${89+i*7}q20 13 34 -7`,'#fff4b850',2))+
+          (q.id==='sunEscape'?arrow(193,47,282,18,cream)+label(260,56,solved?q.answer+' km/s':'v ?',cream,solved?15:17):'');
+      case 'orbit': case 'earth': case 'moon':
+        return dot(144,98,61,blue,cream,2)+
+          path('M90 69 113 49 132 39 157 42 156 57 141 65 143 75 117 86 124 96 114 105 95 89Z M119 104 146 99 161 115 141 139 138 154 128 144 129 123Z M161 61 179 53 199 79 183 87 178 110 164 94 171 82Z',mint)+
+          path('M184 52A61 61 0 0 1 104 144Q202 161 184 52','#0d406a77')+
+          (q.art==='orbit'?group('rotate(-17 144 98)',line('M199 66C289 76 294 140 144 140S8 76 89 66',gold)+dot(244,125,8,cream)):'')+
+          (q.art==='moon'?dot(264,41,24,cream)+dot(254,37,6,'#d6ceb0')+dot(272,49,4,'#d6ceb0')+dashed('M202 73 243 52'):'');
+      case 'mars': case 'jupiter':
+        return q.art==='mars'?dot(159,96,72,'url(#physBall)')+ellipse(126,100,16,12,'#ad442977')+ellipse(191,127,23,12,'#ad442955')+ellipse(167,66,12,10,'#ad442955'):
+          group('rotate(-15 160 95)',dot(160,95,73,'#e38b5e')+
+            ['#ffe095','#ffe6bc','#b56040','#ffe6bc','#bd6138','#ffe095','#fcb376','#ffe6bc'].map((color,i)=>{
+              const y=40+i*15,w=Math.sqrt(71**2-(95-y)**2);
+              return line(`M${160-w} ${y}q${w} 10 ${2*w} 0`,color,9);
+            }).join('')+ellipse(183,116,24,12,'#a64027',gold,3));
+      default: throw Error('缺少题图 '+q.art);
+    }
+  }
+  // Answer overlays use the same coordinates as the question.
+
+  function guides(q){
+    const {n}=q;
+    const tag=(x,y,str,w=65)=>rect(x-w/2,y-14,w,23,ink,5)+label(x,y+3,str,gold,14);
+    const result=window.Physics.format(q.answer)+' '+q.unit;
+    switch(q.art){
+      case 'tree':
+        return repeat(n-1,i=>move(206,164-(i+2)*144/n,person,144/n/60))+
+          repeat(n+1,i=>line(`M225 ${164-i*144/n}h8`,gold))+
+          dashed('M115 20h122')+tag(260,88,n+' 人',50)+tag(49,91,result,74);
+      case 'shadow':
+        return repeat(n,i=>line(`M${58+i*212/n} 150v13`,cream,2.5))+tag(172,142,result);
+      case 'floors':
+        return repeat(n,i=>label(270,97/n+164-(i+1)*144/n,i+1,cream,12))+tag(66,92,result,67);
+      case 'gauge':
+        return tag(256,157-6.5*n,result,80);
+      case 'aquarium':
+        return dashed(`M263 ${151-n*12}h19`)+height(280,151-n*12,n*12,'')+tag(205,14,(10*n)+'%',54);
+      case 'scope':
+        return rect(40,29,n*24,108,'#ffe89624')+span(40,29,n*24,'')+
+          tag(40+n*12,15,n*q.ms+' ms',54);
+      case 'spring':
+        return line(`M160 75v${n*10}`,gold,4)+tag(267,76+n*5,n+' cm',61);
+      case 'strobe':
+        return span(40,159,n*10,'')+tag(40+n*5,177,n+' 格',47);
+      case 'bridge':
+        return repeat(n,i=>move(47+(i+.5)*228/n,134-18*228/(194*n),car,228/(194*n)))+
+          tag(160,28,result,71);
+      case 'blocks':
+        return tag(160,21,q.w+' × '+q.d+' × '+q.h,108);
+      case 'ripple':
+        return span(160+10*n,113,10*n,'')+tag(160+15*n,133,n*10+' cm',64);
+      case 'lever':
+        return span(160-q.l*28,135,q.l*28,'')+span(160,135,q.r*28,'')+
+          tag(160-q.l*14-12,153,q.l+' 格',47)+tag(172+q.r*14,153,q.r+' 格',47)+tag(160+q.r*28,87,result,64);
+      default: return '';
+    }
+  }
+  window.PhysicsArt=(q,solved=false)=>{
+    const overlay=solved&&q.topic==='visual'?`<g class="phy-guides">${guides(q)}</g>`:'';
+    return `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${defs}${image(q,solved)}${overlay}</svg>`;
+  };
+})();
 
 </script>
 <script>
@@ -1742,6 +3004,9 @@ SOFTWARE.
     if(value)$('#resumeBtn').focus({preventScroll:true});
   }
   function banner(title,headline,note,index,length,seconds,score,streak){
+    $('.vista').classList.remove('physics-scene');
+    $('#physicsArt').hidden=true;
+    $('#physicsArt').replaceChildren();
     $('#qProgress').textContent=length?'第 '+index+' / '+length+' 题':title;
     $('#steps').innerHTML=Array.from({length},(_,i)=>'<i class="'+(i+1<index?'past':i+1===index?'current':'')+'"></i>').join('');
     $('#qTier').textContent=title;
@@ -1769,6 +3034,7 @@ SOFTWARE.
   }
   function validQuestion(q){
     if(!q || typeof q!=='object')return false;
+    if(q.kind==='physics')return !!window.Physics.get(q);
     if(q.kind==='cards')return typeof q.answer==='string' && Array.isArray(q.values) &&
       q.values.length===4 && q.values.every(n=>Number.isInteger(n)&&n>0&&n<=13);
     if(typeof q.expr!=='string')return false;
@@ -1780,6 +3046,15 @@ SOFTWARE.
       q.options.length<=4 && q.options.every(x=>typeof x==='string') && q.options.includes(q.answer);
   }
   function normalize(){
+    const book=profile.physics||{};
+    profile.physics={};
+    for(const {id,variants} of window.Physics.catalog){
+      const item=book[id];
+      if(item&&Number.isSafeInteger(item.plays)&&item.plays>=1&&Number.isInteger(item.best)&&
+        item.best>=0&&item.best<=100&&Number.isInteger(item.last)&&variants[item.last]){
+        profile.physics[id]={plays:item.plays,best:item.best,last:item.last,hit:item.hit===true,predicted:item.predicted===true};
+      }
+    }
     profile.mistakes=Array.isArray(profile.mistakes)?profile.mistakes.filter(validQuestion).slice(0,60):[];
     profile.stars=Array.isArray(profile.stars)?Array.from(profile.stars.slice(0,12),n=>Number.isInteger(n)&&n>=0&&n<=3?n:0):[];
     if(!profile.modes||typeof profile.modes!=='object')profile.modes={};
@@ -2350,14 +3625,18 @@ SOFTWARE.
     list.innerHTML = logs.slice(0, 60).map(function (e) {
       var okCls = e.ok ? 'ok' : 'no';
       var title = e.ok ? '✓ 答对' : (e.revealed ? '✗ 看了答案' : '✗ 未解出');
+      const scene=window.Physics.get(e.question);
+      if(scene) title=e.revealed?'看了答案':e.ok?'✓ 命中':'未命中';
+      const review=scene?'<details class="phy-log"><summary>回看题目和解法</summary><p>'+
+        esc(scene.body+(scene.alt?' '+scene.alt:''))+'</p><p>'+esc(scene.why)+'</p></details>':'';
       return '<div class="log-item ' + okCls + '">' +
         '<div class="top"><span class="expr">' + esc(e.shown || '') + '</span><span>' + title + (e.score ? ' +' + Number(e.score) : '') + '</span></div>' +
-        '<div class="expr">' + esc(e.target || '') + '</div>' +
+        '<div class="expr">' + (scene?'参考 ':'') + esc(e.target || '') + '</div>' +
         '<div class="meta">' + esc(e.tierName || '') + ' · 你的答案 ' + esc(e.userExpr || '—') +
         ' · ' + (e.seconds ? Number(e.seconds).toFixed(1) + 's' : '—') +
         (e.wrongs ? ' · 错 ' + Number(e.wrongs) + ' 次' : '') +
         (e.hints && e.hints.length ? ' · 提示 ' + Number(e.hints.length) + ' 次' : '') +
-        ' · ' + dateText(e.ts) + '</div></div>';
+        ' · ' + dateText(e.ts) + '</div>' + review + '</div>';
     }).join('');
   }
 
@@ -2395,6 +3674,7 @@ SOFTWARE.
   /* ---------------- 模式切换 ---------------- */
   function setMode(mode, action) {
     if(manualPause)pause(false);
+    const previous=S.mode;
     if(action==='daily'||action==='review')mode=action;
     syncClock(mode);
     $('#dailyBtn').setAttribute('aria-pressed',String(mode==='daily'));
@@ -2412,6 +3692,10 @@ SOFTWARE.
       else classicHeader();
     }else if(basic) window.MiniGames.enter(mode);
     else window.Arcade.enter(mode,action);
+    $('#sideTabs [data-tab="atlas"]').hidden=mode!=='physics';
+    $('#sideTabs [data-tab="hint"]').hidden=mode==='physics';
+    if(mode==='physics'&&previous!==mode)switchTab('atlas');
+    if(mode!=='physics'&&$('#tab-atlas').classList.contains('active'))switchTab('calc');
     if(mode!=='classic'&& $('#tab-hint').classList.contains('active'))switchTab('calc');
     $('#sideTabs [data-tab="hint"]').disabled=mode!=='classic';
     runCalc();
@@ -2439,7 +3723,10 @@ SOFTWARE.
         ['第一步','答对第一题',profile.solved>0],['小步快跑','单局连续答对 5 题',profile.bestStreak>=5],
         ['多面手','在 5 种训练中得分',Object.keys(profile.modes).length>=5],['登山家','通过 6 道山径关卡',profile.stars.filter(Boolean).length>=6],
         ['再来一次','重练并解决一道错题',profile.recovered>0],['每日一练','完成一次每日挑战',!!profile.daily],
-        ['满天星','山径闯关收集 36 颗星',profile.stars.reduce((a,b)=>a+b,0)>=36],['万分俱乐部','累计总分达到 10000',S.totalScore>=10000]
+        ['满天星','山径闯关收集 36 颗星',profile.stars.reduce((a,b)=>a+b,0)>=36],['万分俱乐部','累计总分达到 10000',S.totalScore>=10000],
+        ['火眼金睛','5 道不同的物理题拿到至少 95 分',Object.values(profile.physics).filter(item=>item.best>=95).length>=5],
+        ['举一反三','猜对 5 道不同物理题的追问',Object.values(profile.physics).filter(item=>item.predicted).length>=5],
+        ['万物有数','物理直觉的 8 个主题都命中过',new Set(window.Physics.catalog.filter(q=>profile.physics[q.id]?.hit).map(q=>q.topic)).size===8]
       ];
   }
   let previousAwards;
@@ -2447,11 +3734,11 @@ SOFTWARE.
     const current=awards().filter(a=>a[2]).map(a=>a[0]);
     const unlocked=reset?[]:current.filter(name=>!previousAwards.has(name));
     previousAwards=new Set(current);
-    $('#awardsBtn').title='成就手册 · '+current.length+' / 8';
+    $('#awardsBtn').title='成就手册 · '+current.length+' / '+awards().length;
     if(unlocked.length)toast('★　解锁成就　'+unlocked.join(' · '),'earned');
   }
   function showQuestion(){
-    if(matchMedia('(max-width:1000px)').matches && $('.vista').getBoundingClientRect().top<0)
+    if((matchMedia('(max-width:1000px)').matches||$('.physics-scene')) && $('.vista').getBoundingClientRect().top<0)
       $('.vista').scrollIntoView({block:'start'});
   }
   function bindCamp(){
@@ -2632,6 +3919,10 @@ SOFTWARE.
     });
 
     setMode('classic');
+    if(location.hash==='#physics')setMode('physics');
+    window.addEventListener('hashchange',()=>{
+      if(location.hash==='#physics'&&S.mode!=='physics')setMode('physics');
+    });
   }
 
   // 供小游戏模块复用
@@ -2645,6 +3936,535 @@ SOFTWARE.
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+</script>
+<script>
+window.NSRelease = {"app":"number-sense-trainer","platform":"web","channel":"stable","version":"1.1.0","date":null,"notes":"新增物理直觉、看图估测、单位换算、变式实验和物理图鉴。","page":"https://etherealnymph.github.io/web-education/number-sense-trainer/"};
+/* 仅在用户点击时查询项目的 Web 发布清单。更新入口只指向本地配置的项目地址。 */
+(() => {
+  'use strict';
+  const local=window.NSRelease, $=window.NSApp.$;
+  const button=$('#checkUpdate'), status=$('#updateStatus'), link=$('#updateLink');
+  const dateOK=date=>typeof date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10)===date;
+  function parts(v) {
+    if (typeof v!=='string'||!/^\d+(\.\d+){1,2}$/.test(v)) throw Error('invalid version');
+    const result=v.split('.').map(Number);
+    if (!result.every(Number.isSafeInteger)) throw Error('invalid version');
+    return result;
+  }
+  function newer(remote,installed) {
+    const a=parts(remote), b=parts(installed);
+    for (let i=0;i<3;i++) {
+      const diff=(a[i]||0)-(b[i]||0);
+      if (diff) return diff>0;
+    }
+    return false;
+  }
+  $('#appVersion').textContent=window.NS.VERSION||'待确认';
+  $('#appDate').textContent=dateOK(local.date)?local.date:'待确认';
+  button.onclick=async()=>{
+    if (button.disabled) return;
+    link.hidden=true;
+    if (!local.page) {status.textContent='尚未配置更新源。';return}
+    button.disabled=true;
+    button.textContent='检查中…';
+    status.textContent='正在查询 Web 正式版…';
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),7000);
+    try {
+      const response=await fetch(new URL('version.json',local.page),{signal:controller.signal,cache:'no-store',credentials:'omit'});
+      if (!response.ok) throw Error('release unavailable');
+      const remote=await response.json();
+      if (remote?.app!==local.app || remote.platform!==local.platform || remote.channel!==local.channel ||
+          (remote.date!==null && !dateOK(remote.date)) ||
+          (remote.notes!=null && typeof remote.notes!=='string')) throw Error('invalid release');
+      if (newer(remote.version,window.NS.VERSION)) {
+        status.textContent='发现新版本 '+remote.version+' · 发布日期 '+(remote.date||'待确认')+(remote.notes?'。'+remote.notes:'');
+        link.href=local.page;
+        link.hidden=false;
+      } else {
+        status.textContent='已是最新版本';
+        if (remote.version===window.NS.VERSION && dateOK(remote.date)) $('#appDate').textContent=remote.date;
+      }
+      button.textContent='检查更新';
+    } catch {
+      status.textContent='检查失败，请检查网络或稍后重试。';
+      button.textContent='重试';
+    } finally {
+      clearTimeout(timer);
+      button.disabled=false;
+    }
+  };
+})();
+
+</script>
+<script>
+/* 物理直觉共享闯关引擎的时钟、存档、错题重练和结算。 */
+(() => {
+  'use strict';
+  const A=window.NSApp,F=window.Physics,{$,el}=A;
+  const atlas=$('#physicsAtlas'), filter=$('#atlasFilter'), search=$('#atlasSearch');
+  const records=()=>A.profile.physics;
+  const format=(n,u)=>F.format(n)+' '+u;
+  const forTopic=topic=>F.catalog.filter(q=>q.topic===topic);
+  const text=(value,cls='')=>el('span',cls,value);
+  const icon=name=>`<svg class="ic" aria-hidden="true"><use href="#ic-${name}"/></svg>`;
+  function button(label,activate,cls='btn') {
+    const b=el('button',cls,label);
+    b.type='button';
+    b.onclick=event=>{if(A.running)activate(b,event)};
+    return b;
+  }
+  function header(s){
+    const q=F.get(s.q);
+    const name=(s.type==='review'?'错题重练':'物理直觉')+'　/　'+F.topics[q.topic];
+    A.banner(name,q.title,q.body,s.index+1,s.list.length,'不限时',s.score,s.streak);
+    const art=$('#physicsArt');
+    art.hidden=false;
+    art.innerHTML=window.PhysicsArt(q,s.locked);
+    const zoom=button('',()=>{
+      $('#zoomTitle').textContent=q.title;
+      $('#zoomPrompt').textContent=q.body+(s.locked?'　'+q.why:'');
+      const large=$('#zoomArt');
+      large.innerHTML=window.PhysicsArt(q,s.locked).replaceAll('phys','detail');
+      large.setAttribute('role','img');
+      large.setAttribute('aria-label',q.alt||q.title);
+      $('#physicsZoom').showModal();
+    },'phy-zoom');
+    zoom.setAttribute('aria-label','放大题图'+(q.alt?'。'+q.alt:''));
+    zoom.title='放大题图';
+    zoom.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>';
+    art.append(zoom);
+    $('.vista').classList.add('physics-scene');
+    $('.vista').dataset.topic=q.topic;
+  }
+
+  // 物理图鉴。只显示题名和个人最佳分，没有作答时看不到参考答案。
+  let choose;
+  const keywords={
+    egg:'一个鸡蛋的重量 鸡蛋质量', tree:'一棵树的高度 树高',
+    coil:'螺线管中心磁场强度 磁感应强度 B',fieldH:'螺线管中心磁场强度 H',
+    oxide:'电解电容器内部电场强度 氧化铝',sunEscape:'太阳逃逸速度 第二宇宙速度',
+    earthEscape:'地球逃逸速度 第二宇宙速度',scope:'示波器频率',earthB:'地磁场'
+  };
+  function renderAtlas(){
+    const box=$('#atlasList'),term=search.value.trim().toLowerCase();
+    box.replaceChildren();
+    for(const [id,topic] of Object.entries(F.topics)){
+      if (filter.value!=='all'&&filter.value!=='new'&&filter.value!=='weak'&&id!==filter.value)continue;
+      const entries=forTopic(id).filter(item=>{
+        const stat=records()[item.id];
+        if (filter.value==='new'&&stat||filter.value==='weak'&&(!stat||stat.hit))return false;
+        const haystack=[topic,item.title,item.variants[0].body,item.unit,keywords[item.id]].join(' ').toLowerCase();
+        return term.split(/\s+/).every(word=>haystack.includes(word));
+      });
+      if(!entries.length)continue;
+      box.append(el('h3','',topic+' · '+entries.length));
+      for(const item of entries){
+        const b=el('button','atlas-entry'),stat=records()[item.id];
+        b.append(text(item.title),text(stat?stat.best+' 分':'未尝试',stat?.best>=95?'shining':stat?.hit?'hit':'muted'));
+        b.onclick=()=>{atlas.close();choose(item.topic,item.id)};
+        box.append(b);
+      }
+    }
+    if(!box.childElementCount)box.append(el('p','muted','这里还没有题目，试试其他关键词或筛选。'));
+    box.scrollTop=0;
+  }
+  for(const [key,title] of Object.entries({all:'全部主题',new:'未尝试',weak:'未命中',...F.topics}))filter.add(new Option(title,key));
+  search.oninput=filter.onchange=renderAtlas;
+  function openAtlas(topic='all'){
+    if(!A.running)return;
+    search.value='';filter.value=topic;
+    $('#atlasIntro').textContent='点一道题，从它开始一局 8 题的主题练习。';
+    renderAtlas();
+    atlas.showModal();
+  }
+  function updateAtlas(){
+    const book=records(), stats=Object.values(book), box=$('#tab-atlas');
+    const count=stats.filter(r=>r.hit).length;
+    const head=el('div','phy-book-head');
+    head.append(el('b','','已命中 '+count+' / '+F.catalog.length),text('★ '+stats.filter(r=>r.best>=95).length+' 道精准','shining'));
+    box.replaceChildren(head);
+    for (const [topic,label] of Object.entries(F.topics)){
+      const items=forTopic(topic), hits=items.filter(q=>book[q.id]?.hit).length;
+      const row=button('',()=>openAtlas(topic),'phy-topic');
+      const track=el('span','phy-track');
+      track.append(el('i'));track.firstChild.style.width=100*hits/items.length+'%';
+      row.append(text(label),track,text(hits+' / '+items.length));
+      box.append(row);
+    }
+    const explore=button('搜索题目',()=>openAtlas());
+    box.append(explore,el('p','muted','每题 95 分点亮一颗星。已猜对 '+stats.filter(r=>r.predicted).length+' 道不同题的追问。'));
+  }
+  function routeSelect(s,selectRoute){
+    const select=el('select','phy-route');
+    select.setAttribute('aria-label','切换物理题组');
+    for(const [id,name] of Object.entries(F.routes))select.add(new Option(name,id));
+    select.value=s.route;
+    select.onchange=()=>{
+      const id=select.value;
+      select.value=s.route;
+      if(A.running)selectRoute(id);
+    };
+    return select;
+  }
+  let lastNext;
+  function question(board,s,change,submit){
+    if(s.type==='physics')choose=change;
+    const q=F.get(s.q);
+    const form=el('form','phy-form');
+    const tools=el('div','phy-tools');
+    if(s.type==='physics'){
+      tools.append(routeSelect(s,change),button('物理图鉴',()=>openAtlas(),'plain phy-book'));
+    }else tools.append(text('原题重练 · 命中即可移出错题本','muted'));
+    const hint=button('',b=>{
+      s.hints=1;clue.hidden=!clue.hidden;
+      b.setAttribute('aria-expanded',String(!clue.hidden));
+      b.innerHTML=icon('hint')+(clue.hidden?'提示':'收起提示');
+      A.sfx.hint();
+    },'plain phy-hint');
+    hint.innerHTML=icon('hint')+'提示';
+    hint.setAttribute('aria-expanded','false');
+    hint.setAttribute('aria-controls','phyClue');
+    const reveal=button('看答案 · 0 分',(_,event)=>{
+      // 下一题和看答案在小屏上可能重叠。连点同一位置时保住新题的作答机会。
+      if(event.detail && lastNext && event.timeStamp-lastNext.time<450 &&
+        Math.hypot(event.clientX-lastNext.x,event.clientY-lastNext.y)<30)return;
+      send(true);
+    },'plain phy-reveal');
+    tools.append(hint,reveal);
+    const clue=el('div','phy-clue',q.hint);
+    clue.hidden=true;clue.id='phyClue';
+    form.append(tools,clue);
+    form.insertAdjacentHTML('beforeend',`
+      <div class="phy-entry">
+        <input id="phyInput" aria-label="我的物理估计值" aria-describedby="qTarget qNote phyReadout" type="text" inputmode="decimal" placeholder="写下你的估计" autocomplete="off" spellcheck="false" maxlength="48">
+        <select id="phyUnit" aria-label="选择物理单位"></select>
+        <button id="phySubmit" class="btn primary">提交估计 ${icon('arrow')}</button>
+      </div>
+      <div id="phyReadout" class="muted" role="status"></div>
+      <div class="phy-scale">
+        <div class="phy-scale-head">
+          <b>数量级滑尺</b>
+          <button type="button" class="btn tiny" id="phyPower" aria-label="输入十次幂指数" aria-controls="phyScientific" aria-expanded="false">×10ⁿ</button>
+          <button type="button" class="btn tiny" id="phyDown">÷ 10</button><button type="button" class="btn tiny" id="phyUp">× 10</button>
+        </div>
+        <div id="phyScientific" hidden>
+          <span id="phyFactor"></span>
+          <button type="button" id="phySign" class="btn tiny" aria-label="切换指数正负号"></button>
+          <input id="phyExponent" inputmode="numeric" type="text" maxlength="2" placeholder="指数" aria-label="指数绝对值" autocomplete="off">
+          <button type="button" class="btn tiny" id="phyDone">完成</button>
+        </div>
+        <div class="phy-ruler">
+          <input id="phyRange" type="range" step="0.005" aria-label="按数量级估计">
+          <div class="phy-ticks" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="phy-rule">输入数值或拖动滑尺，越接近得分越高。相差不超过 2 倍算命中，差 10 倍得 50 分。</div>`);
+    board.append(form);
+    const input=$('#phyInput'),unit=$('#phyUnit'),range=$('#phyRange'),readout=$('#phyReadout');
+    const ticks=$('.phy-ticks',form);
+    const power=$('#phyPower'),scientific=$('#phyScientific'),exponent=$('#phyExponent'),sign=$('#phySign');
+    for(const symbol of F.choices(q.unit))unit.add(new Option(symbol,symbol));
+    const read=()=>F.parse(input.value,unit.value,q.unit);
+    function ruler(){
+      const [lo,hi]=F.scale(q,unit.value);
+      range.min=lo;range.max=hi;
+      ticks.replaceChildren();
+      const count=(hi-lo)===3?3:4;
+      for(let i=0;i<=count;i++){
+        const n=Math.round(lo+(hi-lo)*i/count),mark=text(n===0?'1':n===1?'10':n===2?'100':F.power(n));
+        mark.style.left=100*(n-lo)/(hi-lo)+'%';
+        ticks.append(mark);
+      }
+      ticks.style.setProperty('--divisions',hi-lo);
+    }
+    function showError(msg){
+      readout.textContent=msg;
+      readout.className='phy-error';
+      input.setAttribute('aria-invalid','true');
+    }
+    function preview(){
+      const r=read();
+      input.removeAttribute('aria-invalid');
+      readout.className='muted';
+      range.classList.toggle('empty',!!r.error);
+      if(r.error){
+        readout.textContent='可输入小数、1e-6 或带单位的数值。';
+        range.value=(+range.min+ +range.max)/2;
+        range.setAttribute('aria-valuetext','尚未估计');
+        return;
+      }
+      if(unit.value!==r.unit){unit.value=r.unit;ruler()}
+      const n=Math.log10(r.number);
+      range.value=n;
+      range.setAttribute('aria-valuetext',format(r.number,r.unit));
+      const converted=r.unit===q.unit?F.choices(q.unit)[1]:q.unit;
+      const other=converted?' ≈ '+format(F.convert(r.number,r.unit,converted),converted):'';
+      readout.textContent=format(r.number,r.unit)+other+((n<+range.min||n>+range.max)?' · 超出滑尺范围，仍可提交':'');
+    }
+    // 手机十进制键盘通常没有 e 和负号。指数编辑器只改同一个答案框，提交始终使用框中显示的数。
+    let factor;
+    function endPower(){
+      scientific.hidden=true;
+      power.setAttribute('aria-expanded','false');
+    }
+    function applyPower(){
+      exponent.value=exponent.value.replace(/[^0-9]/g,'');
+      input.value=factor+(+exponent.value?'e'+(sign.textContent==='−'?'-':'')+Number(exponent.value):'');
+      preview();
+    }
+    power.onclick=()=>{
+      if(!scientific.hidden){endPower();return}
+      const r=read();
+      if(r.error&&input.value.trim()){showError(r.error);return}
+      const [a,n]=(r.number||1).toExponential().split('e');
+      factor=a;
+      exponent.value=+n===0?'':String(Math.abs(+n));
+      sign.textContent=+n<0||(+n===0 && +range.max<0)?'−':'+';
+      $('#phyFactor').textContent=factor+' × 10 ^';
+      power.setAttribute('aria-expanded','true');
+      scientific.hidden=false;
+      exponent.focus();exponent.select();
+    };
+    sign.onclick=()=>{sign.textContent=sign.textContent==='+'?'−':'+';applyPower();exponent.focus()};
+    exponent.oninput=applyPower;
+    $('#phyDone').onclick=()=>{endPower();power.focus({preventScroll:true})};
+    exponent.onkeydown=e=>{
+      if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();endPower();input.focus({preventScroll:true})}
+    };
+    function setNumber(number){
+      endPower();
+      input.value=String(+number.toPrecision(10));
+      preview();
+    }
+    unit.onchange=()=>{
+      endPower();
+      const r=read();
+      if(!r.error)input.value=String(r.number);
+      ruler();preview();A.sfx.type();
+    };
+    input.oninput=()=>{endPower();preview()};
+    input.onkeydown=e=>{
+      if(e.isComposing)return;
+      if(e.key==='Escape'){endPower();input.value='';preview()}
+      if(e.key==='Enter'&&e.repeat)e.preventDefault();
+    };
+    range.oninput=()=>setNumber(+Math.pow(10,+range.value).toPrecision(3));
+    // 点中初始游标时滑条的值没变，浏览器不会派发 input。
+    range.onpointerup=()=>{if(range.classList.contains('empty'))range.oninput()};
+    range.onchange=()=>A.sfx.type();
+    function shift(factor){
+      const r=read();
+      if(r.error&&input.value.trim()){showError(r.error);return}
+      const num=(r.number||1)*factor;
+      if(F.parse(String(num),unit.value,q.unit).error){showError('已到输入范围边界。');return}
+      setNumber(num);A.sfx.type();
+    }
+    $('#phyUp').onclick=()=>shift(10);$('#phyDown').onclick=()=>shift(.1);
+    function send(revealed){
+      if(s.locked||!A.running)return;
+      const r=read();
+      if(!revealed&&r.error){showError(r.error);input.focus({preventScroll:true});return}
+      const target=q.range?q.range.join(' – ')+' '+q.unit:format(q.answer,q.unit);
+      if(revealed)submit({points:0,ok:false,user:'未作答',revealed:true,target});
+      else submit({...F.grade(q,r.value),unit:r.unit,user:format(r.number,r.unit),value:r.value,target, revealed:false});
+    }
+    form.onsubmit=e=>{e.preventDefault();send(false)};
+    ruler();preview();
+    if(!matchMedia('(pointer:coarse)').matches)input.focus({preventScroll:true});
+  }
+
+  function record(s,result){
+    const book=records(), q=F.get(s.q), old=book[q.id];
+    book[q.id]={
+      plays:(old?.plays||0)+1, best:Math.max(old?.best||0,result.points),
+      last:s.q.v, hit:!!old?.hit||result.ok, predicted:!!old?.predicted
+    };
+    if(s.type==='physics')s.history.push(result);
+    updateAtlas();
+  }
+  function direction(r){
+    if(r.revealed)return '已看答案 · 留待重练';
+    if(Math.abs(r.log)<1e-10)return '正中目标';
+    if(r.factor<1.1)return (r.log>0?'高出 ':'低了 ')+F.format(Math.abs(10**r.log-1)*100,2)+'%';
+    const factor=F.format(r.factor,3);
+    return r.log>0?'偏高 · 估计是参考的 '+factor+' 倍':'偏低 · 参考是估计的 '+factor+' 倍';
+  }
+  function meter(result){
+    const line=el('div','phy-meter');
+    // 量级差大时扩大比例尺，保持估计点、绿色命中区及参考线在同一对数坐标上。
+    const step=Math.max(1,Math.ceil(Math.abs(result.log)/2-1e-10)), perDecade=25/step;
+    const labels=step===1?['1/100','1/10','参考','10 倍','100 倍']:
+      [-2,-1,0,1,2].map(k=>k===0?'参考':F.power(k*step)+' 倍');
+    line.setAttribute('aria-hidden','true');
+    const hitZone=el('i','phy-hit-zone');
+    hitZone.style.width=2*Math.log10(2)*perDecade+'%';
+    line.append(hitZone);
+    labels.forEach((v,i)=>{
+      const t=text(v);
+      t.style.left=25*i+'%';
+      line.append(t);
+    });
+    const mark=el('i','phy-pin');
+    mark.style.left=Math.min(100,Math.max(0,50+result.log*perDecade))+'%';
+    line.append(mark);
+    return line;
+  }
+  function experiment(q,result){
+    const {label,exponent,amount,unit,condition}=q.lab;
+    const box=el('div','phy-lab'), output=el('output'), choices=el('div','phy-factors');
+    const values=F.experiment(q);
+    const showInput=n=>format(n,unit).trim();
+    const powerName={1:'',2:'的平方',3:'的立方',0.5:'的平方根'}[Math.abs(exponent)];
+    const relation='结果与'+label+powerName+(exponent>0?'成正比':'成反比');
+    const graph=el('table','phy-graph');
+    graph.hidden=true;
+    const caption=graph.createCaption();
+    caption.textContent=relation+'。'+(condition?condition+'。':'');
+    const head=graph.createTHead().insertRow();
+    for(const title of [label,'相对大小','结果'])head.append(el('th','',title));
+    const body=graph.createTBody();
+    const maxRatio=Math.max(...values.map(v=>v.ratio));
+    function showLab(){
+      const feedback=box.closest('.phy-result');
+      const target=feedback.offsetHeight+24<=innerHeight?feedback:box;
+      target.scrollIntoView({block:'nearest'});
+    }
+    for(const {input,ratio,output:value} of values){
+      const row=body.insertRow(),cell=el('td'),bar=el('i');
+      bar.style.width=100*ratio/maxRatio+'%';
+      cell.append(bar);
+      cell.setAttribute('aria-label','原来的 '+F.format(ratio,3)+' 倍');
+      row.append(el('td','',showInput(input)),cell,el('td','',format(value,q.unit)));
+    }
+    function update(factor,inspect=true){
+      const index=values.findIndex(v=>v.factor===factor);
+      const {input,ratio,output:value}=values[index];
+      for(let i=0;i<values.length;i++){
+        choices.children[i].setAttribute('aria-pressed',String(i===index));
+        body.rows[i].classList.toggle('selected',i===index);
+      }
+      output.textContent=(inspect?showInput(input)+' → ':'')+format(value,q.unit)+
+        (factor===1?'':' · 原来的 '+F.format(ratio,3)+' 倍');
+      if(inspect&&graph.hidden){
+        graph.hidden=false;
+        showLab();
+      }
+    }
+    for(const {factor} of values){
+      const b=button('×'+factor,()=>{update(factor);A.sfx.move()},'');
+      b.value=factor;b.setAttribute('aria-label',label+'变为原来的 '+factor+' 倍');
+      choices.append(b);
+    }
+    box.append(text('试一试 · 改变'+label),choices,output);
+    const ask=button('追问一题',()=>{
+      const {change,answer,choices:options}=F.prediction(q);
+      const prompt=el('div','phy-follow');
+      prompt.append(el('b','',(condition||'其他条件不变')+'。'+label+'从 '+showInput(amount)+' 变为 '+
+        showInput(amount*change)+'（原来的 '+change+' 倍），结果约是多少？'));
+      const responses=el('div','phy-options');
+      prompt.append(responses,text('不计入本局分数','muted'));
+      box.replaceChildren(prompt);
+      for(const ratio of options){
+        const b=button(format(q.answer*ratio,q.unit),()=>{
+          if(result.prediction!==undefined)return;
+          result.prediction=ratio===answer;
+          if(result.prediction){
+            records()[q.id].predicted=true;
+            A.saveProfile();A.checkAwards();updateAtlas();A.sfx.good();
+          }else A.sfx.hint();
+          const msg=(result.prediction?'猜对了！':'你选了 '+format(q.answer*ratio,q.unit)+'。')+
+            label+'变为 '+change+' 倍，结果变为 '+F.format(answer)+' 倍，约为 '+format(q.answer*answer,q.unit)+'。';
+          const note=el('p',result.prediction?'hit':'shining',msg);
+          note.setAttribute('role','status');note.tabIndex=-1;
+          box.replaceChildren(note,text('再试试 · '+label),choices,output,graph);
+          update(change);
+          note.focus({preventScroll:true});
+          showLab();
+        },'btn');
+        responses.append(b);
+      }
+      responses.firstChild.focus({preventScroll:true});
+      prompt.scrollIntoView({block:'nearest'});
+    },'btn tiny phy-ask');
+    box.append(ask,graph);
+    update(1,false);
+    return box;
+  }
+  function feedback(board,s,r,advance){
+    const q=F.get(s.q);
+    const box=el('div','phy-result');
+    const lead=el('div','phy-lead');
+    lead.setAttribute('role','status');
+    const disk=el('div','phy-points'+(r.ok?' hit':''));
+    disk.style.setProperty('--points',r.points+'%');
+    disk.append(el('strong','',r.points),text('分'));
+    const score=el('div');
+    const title=r.revealed?'看看怎么估':r.points>=95?'精准命中':r.ok?'命中！':r.points>=50?'数量级接近':'记下这个量级';
+    score.append(el('h3','',title+(s.streak>1?' · '+s.streak+' 连击':'')),el('p','',direction(r)));
+    lead.append(disk,score);
+    const next=button(s.index===s.list.length-1?'查看成绩':'下一题',(_,event)=>{
+      lastNext={time:event.timeStamp,x:event.clientX,y:event.clientY};
+      advance();
+    },'btn primary phy-next');
+    next.insertAdjacentHTML('beforeend',icon('arrow'));
+    lead.append(next);
+    const compare=el('div','phy-values');
+    const target=el('div');
+    target.append(text(q.range?'参考区间':'参考值'),el('strong','',r.target));
+    if(r.unit&&q.unit!==r.unit){
+      const converted=(q.range||[q.answer]).map(n=>F.format(F.convert(n,q.unit,r.unit))).join(' – ');
+      target.append(text('≈ '+converted+' '+r.unit,'muted'));
+    }
+    const user=el('div');
+    user.append(text('你的估计'),el('strong','',r.user));
+    if(r.unit&&q.unit!==r.unit)user.append(text('≈ '+format(r.value,q.unit),'muted'));
+    compare.append(user,target);
+    box.append(lead,compare);
+    if(!r.revealed)box.append(meter(r));
+    const explanation=el('div','phy-why');
+    explanation.append(el('b','','怎么估'),document.createTextNode(q.why));
+    const ref=q.source||(q.topic==='micro'?'micro':['room','gold','foil','iceberg','melt','tea','steam'].includes(q.id)?'tables':null);
+    if(ref){
+      const [name,href]=F.sources[ref],link=el('a','',name+' ↗');
+      link.href=href;link.target='_blank';link.rel='noopener noreferrer';
+      explanation.append(link);
+    }
+    box.append(explanation);
+    if(q.lab)box.append(experiment(q,r));
+    board.replaceChildren(box);
+    next.focus({preventScroll:true});
+    if(lead.getBoundingClientRect().top<0 || next.getBoundingClientRect().bottom>innerHeight)lead.scrollIntoView({block:'start'});
+  }
+  function summary(board,s,again,rank){
+    const n=s.list.length;
+    A.banner('物理直觉 · '+F.routes[s.route],s.score+' / '+n*100+' 分','命中 '+s.right+' / '+n+' 题　·　最高连击 '+s.best,0,0,'已结束',s.score,s.streak);
+    const box=el('div','phy-summary'),tools=el('div','phy-tools');
+    const save=button('记入排行榜',b=>{rank();b.disabled=true});
+    save.disabled=!!s.ranked||!s.score;
+    const nextRoute=s.route==='intro'?'mix':s.route;
+    tools.append(button(s.route==='intro'?'挑战混合题':s.route==='today'?'重玩今日题':'再来一局',()=>again(nextRoute),'btn primary'),
+      save,routeSelect(s,again),button('图鉴',()=>openAtlas(),'plain'));
+    const high=s.history.filter(r=>r.log>1e-10).length,low=s.history.filter(r=>r.log< -1e-10).length;
+    const predicted=s.history.filter(r=>r.prediction!==undefined);
+    const extra=predicted.length?'追问猜对 '+predicted.filter(r=>r.prediction).length+' / '+predicted.length+' 题。':'';
+    box.append(tools,el('p','muted','估高 '+high+' 题，估低 '+low+' 题。'+extra+'点开题目可复盘。'));
+    if(s.right<n&&A.profile.mistakes.some(m=>m.kind==='physics'&&s.list.some(q=>q.id===m.id&&q.v===m.v)))
+      box.append(button('去错题重练',()=>A.setMode('trail','review'),'plain phy-review'));
+    s.list.forEach((ref,i)=>{
+      const q=F.get(ref),r=s.history[i],row=el('details'),label=el('summary');
+      label.append(text(q.title),text((r.revealed?'看了答案 · ':!r.ok?(r.log>0?'偏高':'偏低')+' · ':'')+r.points+' 分',r.ok?'hit':'shining'));
+      row.append(label,el('p','muted',q.body),el('p','','估计 '+r.user+'　·　参考 '+r.target+'　·　'+direction(r)),el('p','muted',q.why));
+      box.append(row);
+    });
+    board.replaceChildren(box);
+    A.showQuestion();
+    tools.firstChild.focus({preventScroll:true});
+  }
+  window.PhysicsView={header,question,record,feedback,summary,updateAtlas};
 })();
 
 </script>
@@ -2782,8 +4602,9 @@ SOFTWARE.
 (() => {
   'use strict';
   const A=window.NSApp,P=window.Puzzles,{$,now}=A;
+  const F=window.Physics,V=window.PhysicsView;
   const board=$('#panel-arcade');
-  const names={cards:'24 点',line:'数轴定位',rush:'心算冲刺',trail:'山径闯关',daily:'每日挑战',review:'错题重练'};
+  const names={physics:'物理直觉',cards:'24 点',line:'数轴定位',rush:'心算冲刺',trail:'山径闯关',daily:'每日挑战',review:'错题重练'};
   const runs=new Map();
   let s=null;
   function button(text,fn,cls='btn'){
@@ -2800,11 +4621,13 @@ SOFTWARE.
   function cardPrompt(q){return q.values.join(' · ')}
   function prompt(q){return q.kind==='cards'?cardPrompt(q):q.expr}
   function sceneTitle(){
+    if(s.type==='physics')return '物理直觉 · '+F.routes[s.route];
     if(s.type==='trail')return '第 '+(s.level+1)+' 关 · '+P.stages[s.level];
     return names[s.type];
   }
   function header(){
     const q=s.q;
+    if(q.kind==='physics'){V.header(s);showClock();return}
     const hints={
       cards:'依次点一张牌、一个运算符、另一张牌，凑出 24',
       line:'把标记放在数值对应的位置，误差不超过全长的 8%',
@@ -2857,8 +4680,13 @@ SOFTWARE.
     if(trail&&!trail.done)add(row(button('继续第 '+(trail.level+1)+' 关',()=>restore(trail),'btn primary')));
   }
   function start(type,arg){
-    let list,level=arg||0,seed;
-    if(type==='daily'){
+    let list,level=type==='trail'?arg||0:0,seed,route;
+    if(type==='physics'){
+      route=arg?.route||(Object.keys(A.profile.physics).length?'mix':'intro');
+      seed=A.dayKey();
+      list=F.deck(route,A.profile.physics,seed);
+      if(arg?.first)list=[F.ref(arg.first),...list.filter(q=>q.id!==arg.first)].slice(0,8);
+    }else if(type==='daily'){
       seed=A.dayKey();list=P.expedition(6,'daily:'+seed);
     }else if(type==='trail'){
       seed='route:'+level;list=P.expedition(level,seed);
@@ -2878,7 +4706,9 @@ SOFTWARE.
         if(!list.some(t=>prompt(q)===prompt(t)))list.push(q);
       }
     }
-    s={type,level,seed,list,duration:arg,until:now()+1000*arg,index:0,score:0,right:0,streak:0,best:0,view:document.createDocumentFragment()};
+    s={type,level,seed,list,index:0,score:0,right:0,streak:0,best:0,view:document.createDocumentFragment()};
+    if(type==='rush'){s.duration=arg;s.until=now()+1000*arg}
+    if(type==='physics'){s.route=route;s.history=[]}
     runs.set(type,s);next();
   }
   function restore(run){
@@ -2892,11 +4722,12 @@ SOFTWARE.
   }
   function enter(mode,action){
     const type=action==='map'?'trail':action||mode;
+    if(type==='physics')V.updateAtlas();
     if(s && s.type===type&&!action && !s.done){header();return}
     detach();s=null;board.replaceChildren();
     const old=runs.get(type);
     if(action==='map')map();
-    else if(old&&!old.done&&(type!=='daily'||old.seed===A.dayKey()))restore(old);
+    else if(old&&(!old.done||type==='physics')&&(type!=='daily'||old.seed===A.dayKey()))restore(old);
     else if(type==='daily'||type==='review')start(type);
     else intro(type);
   }
@@ -2912,10 +4743,18 @@ SOFTWARE.
     if(s.type==='rush'){
       const bar=A.el('div','timer-bar');bar.append(A.el('i'));add(bar);
     }
-    const funcs={cards:drawCards,line:drawLine,choice:drawChoice,classic:drawInput,estimate:drawInput};
+    const funcs={cards:drawCards,line:drawLine,choice:drawChoice,classic:drawInput,estimate:drawInput,physics:drawPhysics};
     funcs[s.q.kind]();header();
     if(s.type!=='rush')A.showQuestion();
     if(s.type==='trail')add(row(button('返回闯关地图',()=>{detach();map()},'plain')));
+  }
+  function choosePhysics(route,first){
+    if(!s.done&&(s.index||s.locked||board.querySelector('#phyInput')?.value)&&
+       !confirm('切换题组将重新开始 8 题，已得积分和图鉴记录会保留。继续吗？'))return;
+    start('physics',{route,first});
+  }
+  function drawPhysics(){
+    V.question(board,s,choosePhysics,result=>settle(result.ok,result.user,'',result.points,result));
   }
   function drawCards(){
     const q=s.q,deck=A.el('div','deck'),ops=A.el('div','ops'),clue=text('','clue');
@@ -3022,7 +4861,7 @@ SOFTWARE.
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};
     const box=row(inp,button('提交',submit,'btn primary'));box.className='answer-row';add(box);
   }
-  function settle(ok,user,note,points){
+  function settle(ok,user,note,points,physics){
     if(s.locked||!A.running||s.done)return;
     if(s.type==='rush'&&now()>=s.until){s.done=true;complete();return}
     s.locked=true;s.finishedAt=now();s.score+=points;
@@ -3035,8 +4874,17 @@ SOFTWARE.
       A.profile.recovered=(A.profile.recovered||0)+1;
     }
     header();
-    A.pushLog({mode:s.type,tierName:sceneTitle(),shown:prompt(q),target:q.answer||String(+q.truth.toFixed(6)),
-      userExpr:user,ok,score:points,seconds:(s.finishedAt-s.start)/1000,streak:s.streak,wrongs:ok?0:1,question:q});
+    if(physics)V.record(s,physics);
+    A.pushLog({mode:s.type,tierName:sceneTitle(),shown:physics?F.get(q).title:prompt(q),
+      target:physics?physics.target:q.answer||String(+q.truth.toFixed(6)),
+      userExpr:user,ok,score:points,seconds:(s.finishedAt-s.start)/1000,streak:s.streak,wrongs:ok?0:1,question:q,
+      ...(physics?{revealed:physics.revealed,hints:s.hints?[1]:[]}:{} )});
+    if(physics){
+      (ok?A.sfx.good:A.sfx.hint)(s.streak);
+      if(points>=95||s.streak===3)A.burst();
+      V.feedback(board,s,physics,advance);
+      return;
+    }
     (ok?A.sfx.good:A.sfx.bad)(s.streak);
     if(ok&&(q.kind==='cards'||s.streak===3))A.burst();
     board.querySelectorAll('input,button').forEach(b=>b.disabled=true);
@@ -3068,6 +4916,14 @@ SOFTWARE.
   }
   function summary(){
     const run=s;
+    if(s.type==='physics'){
+      V.summary(board,s,choosePhysics,()=>{
+        if(s.ranked||!s.score)return;
+        s.ranked=true;
+        A.submitRank(s.score,sceneTitle(),s.right+'/'+s.list.length+' 命中 · 最高连击 '+s.best);
+      });
+      return;
+    }
     $('#qTimer').classList.remove('urgent');
     const amount=s.type==='rush'?s.index+Number(!!s.locked):s.list.length;
     const stars=Math.max(0,s.right-2);
@@ -3079,7 +4935,7 @@ SOFTWARE.
     if(route&&!stars)add(text('本关答对 3 题即可过关，重试时题目不变。','caption center'));
     if(daily)add(text(s.bonus?'首轮达标，额外获得 150 XP。':'今日挑战已完成。明天再来领取新题！','caption center'));
     if(s.type==='review')add(text('本轮复习结束，错题本还剩 '+A.profile.mistakes.length+' 题。','caption center'));
-    const again=button(s.type==='review'?'继续复习':'再来一局',()=>start(run.type,run.level),'btn primary');
+    const again=button(s.type==='review'?'继续复习':'再来一局',()=>start(run.type,run.type==='rush'?run.duration:run.level),'btn primary');
     const rank=button('记入排行榜',b=>{b.disabled=!!s.score;A.submitRank(s.score,sceneTitle(),s.right+'/'+amount+' 正确')});
     const controls=row(again,rank);
     if(route){
@@ -3098,7 +4954,7 @@ SOFTWARE.
     }
   }
   document.addEventListener('keydown',e=>{
-    if(!s||s.done||!A.running||e.repeat||!board.classList.contains('active')||e.target.matches('input,textarea,select'))return;
+    if(!s||s.done||!A.running||e.repeat||e.isComposing||!board.classList.contains('active')||e.target.matches('input,textarea,select,summary,a'))return;
     if(s.locked && s.type!=='rush' && e.key==='Enter' && !e.target.matches('button')){e.preventDefault();advance();return}
     if(!s.locked && s.q.kind==='choice'&&/^[1-4]$/.test(e.key)){
       e.preventDefault();board.querySelectorAll('.choice')[+e.key-1]?.click();
@@ -3210,7 +5066,7 @@ SOFTWARE.
     computing: section("数字逻辑与嵌入式", "从逻辑门到时序电路，用开发板面板理解硬件接口。", [
       ["逻辑织机", "logic-loom/index.html", "搭建数字逻辑并逐关验证"],
       ["ESP32-C3 面板", "esp32c3-panel/index.html", "开发板引脚与接口实验"],
-      ["模块资料", "portal/modules.html", "开发板资料与 SDK 入口"],
+      ["模块资料", "../web-projects/portal/modules.html", "开发板资料与 SDK 入口"],
     ], [
       ["与非门", "NAND gate", "仅当所有输入为高电平时输出低电平。"],
       ["组合逻辑", "Combinational logic", "输出由当前输入决定的逻辑电路。"],
